@@ -118,73 +118,130 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="icBuscar" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\icBuscar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="icEmpleado" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\icEmpleado.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="icQR" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\icQR.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="icBasurero" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\icBasurero.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="icBebida" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\icBebida.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="icAceptar" type="System.Resources.ResXFileRef, System.Windows.Forms">
+  <data name="icAceptar2" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\icAceptar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="icAgregar" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\icAgregar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="icRemoverImagen" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\icRemoverImagen.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="icLimpiar" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\icLimpiar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="icGaleria" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\icGaleria.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="icFlashDesactivado" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\icFlashDesactivado.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="icPlato" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\icPlato.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="icEditar" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\icEditar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="icHamburguesa" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\icHamburguesa.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="icIniciarSesion1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icIniciarSesion.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="icCancelar" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\icCancelar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="icCancelarRedondo" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\icCancelarRedondo.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="icBuscar" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icBuscar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="icCalendario" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\icCalendario.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="icConfiguracion" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icConfiguracion.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="icProveedor" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\icProveedor.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="icBebida" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icBebida.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="icCamara" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\icCamara.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="icPersona" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\icPersona.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="icCancelarRedondo" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icCancelarRedondo.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="icGuardar" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\icGuardar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="icEmpleado" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icEmpleado.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icUsuario" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icUsuario.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icGaleria" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icGaleria.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icMenu" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icMenu.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="icCategorias" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\icCategorias.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="icPersona" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icPersona.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icCancelar1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icCancelar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icAceptar" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icAceptar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icAceptar1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icAceptar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icFlashDesactivado" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icFlashDesactivado.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icIngrediente" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icIngrediente.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icActualizarPassword" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icActualizarPassword.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icEditar" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icEditar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icRemoverImagen" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icRemoverImagen.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icCalendario" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icCalendario.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icHamburguesa" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icHamburguesa.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icPlato" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icPlato.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icCancelarRedondo1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icCancelarRedondo.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icReceta" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icReceta.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icQR" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icQR.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icEditar1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icEditar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="icProducto" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\icProducto.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icLlave" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icLlave.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icInicio" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icInicio.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icCerrarSesion" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icCerrarSesion.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icGuardar1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icGuardar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icProveedor" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icProveedor.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icGuardar" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icGuardar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icIniciarSesion" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icIniciarSesion.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icCancelar2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icCancelar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icAgregar" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icAgregar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icBasurero" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icBasurero.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icLimpiar" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icLimpiar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="icCamion" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icCamion.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

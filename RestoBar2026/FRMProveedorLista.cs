@@ -45,17 +45,18 @@ namespace RestoBar2026
 
                 if (!a.capvestpro)
                 {
-                    DTGLista.Rows[DTGLista.Rows.Count - 1].DefaultCellStyle.BackColor = Color.OrangeRed;
+                    DTGLista.Rows[DTGLista.Rows.Count - 1].DefaultCellStyle.BackColor = Color.Salmon;
                     DTGLista.Rows[DTGLista.Rows.Count - 1].DefaultCellStyle.ForeColor = Color.White;
                 }
 
                 DTGLista[0, DTGLista.Rows.Count - 1].Value = a.papvcodpro;
-                DTGLista[1, DTGLista.Rows.Count - 1].Value = a.capvrazsoc;
-                DTGLista[2, DTGLista.Rows.Count - 1].Value = a.capvnitpro;
-                DTGLista[3, DTGLista.Rows.Count - 1].Value = a.capvbannom;
-                DTGLista[4, DTGLista.Rows.Count - 1].Value = a.capvnumcue;
-                DTGLista[5, DTGLista.Rows.Count - 1].Value = a.capvnomcon;
-                DTGLista[6, DTGLista.Rows.Count - 1].Value = a.capvtelcon;
+                DTGLista[1, DTGLista.Rows.Count - 1].Value = a.capvestpro;
+                DTGLista[2, DTGLista.Rows.Count - 1].Value = a.capvrazsoc;
+                DTGLista[3, DTGLista.Rows.Count - 1].Value = a.capvnitpro;
+                DTGLista[4, DTGLista.Rows.Count - 1].Value = a.capvbannom;
+                DTGLista[5, DTGLista.Rows.Count - 1].Value = a.capvnumcue;
+                DTGLista[6, DTGLista.Rows.Count - 1].Value = a.capvnomcon;
+                DTGLista[7, DTGLista.Rows.Count - 1].Value = a.capvtelcon;
 
             }
 

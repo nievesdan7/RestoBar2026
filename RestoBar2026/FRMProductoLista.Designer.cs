@@ -29,11 +29,6 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
@@ -42,19 +37,6 @@
             this.BTN_Buscar = new DevComponents.DotNetBar.ButtonX();
             this.TXTFiltrar = new DevComponents.DotNetBar.Controls.TextBoxX();
             this.IIN_Filas = new DevComponents.Editors.IntegerInput();
-            this.DTGLista = new DevComponents.DotNetBar.Controls.DataGridViewX();
-            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column2 = new DevComponents.DotNetBar.Controls.DataGridViewCheckBoxXColumn();
-            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column11 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column5 = new DevComponents.DotNetBar.Controls.DataGridViewCheckBoxXColumn();
-            this.Column8 = new DevComponents.DotNetBar.Controls.DataGridViewIntegerInputColumn();
-            this.Column9 = new DevComponents.DotNetBar.Controls.DataGridViewDoubleInputColumn();
-            this.Column6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column10 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column7 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column12 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.EPN_Opciones = new DevComponents.DotNetBar.ExpandablePanel();
             this.BTN_Reporte = new DevComponents.DotNetBar.ButtonX();
             this.BTNEliminar = new DevComponents.DotNetBar.ButtonX();
@@ -64,12 +46,25 @@
             this.modificarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.inhabilitarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.habilitarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.DTGLista = new System.Windows.Forms.DataGridView();
+            this.Column9 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column10 = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column11 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column3 = new DevComponents.DotNetBar.Controls.DataGridViewIntegerInputColumn();
+            this.Column6 = new DevComponents.DotNetBar.Controls.DataGridViewIntegerInputColumn();
+            this.Column7 = new DevComponents.DotNetBar.Controls.DataGridViewDoubleInputColumn();
+            this.Column13 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column14 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.expandablePanel1.SuspendLayout();
             this.groupPanelBusqueda.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.IIN_Filas)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.DTGLista)).BeginInit();
             this.EPN_Opciones.SuspendLayout();
             this.CMSMenu.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.DTGLista)).BeginInit();
             this.SuspendLayout();
             // 
             // expandablePanel1
@@ -81,9 +76,9 @@
             this.expandablePanel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.expandablePanel1.HideControlsWhenCollapsed = true;
             this.expandablePanel1.Location = new System.Drawing.Point(80, 0);
-            this.expandablePanel1.Margin = new System.Windows.Forms.Padding(4);
+            this.expandablePanel1.Margin = new System.Windows.Forms.Padding(5, 3, 5, 3);
             this.expandablePanel1.Name = "expandablePanel1";
-            this.expandablePanel1.Size = new System.Drawing.Size(1172, 99);
+            this.expandablePanel1.Size = new System.Drawing.Size(1152, 99);
             this.expandablePanel1.Style.Alignment = System.Drawing.StringAlignment.Center;
             this.expandablePanel1.Style.BackColor1.ColorSchemePart = DevComponents.DotNetBar.eColorSchemePart.PanelBackground;
             this.expandablePanel1.Style.Border = DevComponents.DotNetBar.eBorderType.SingleLine;
@@ -109,7 +104,7 @@
             this.groupPanelBusqueda.Controls.Add(this.IIN_Filas);
             this.groupPanelBusqueda.DisabledBackColor = System.Drawing.Color.Empty;
             this.groupPanelBusqueda.Location = new System.Drawing.Point(8, 32);
-            this.groupPanelBusqueda.Margin = new System.Windows.Forms.Padding(4);
+            this.groupPanelBusqueda.Margin = new System.Windows.Forms.Padding(5, 3, 5, 3);
             this.groupPanelBusqueda.Name = "groupPanelBusqueda";
             this.groupPanelBusqueda.Size = new System.Drawing.Size(386, 58);
             // 
@@ -150,8 +145,8 @@
             this.BTN_Buscar.Image = global::RestoBar2026.Properties.Resources.icBuscar;
             this.BTN_Buscar.ImageFixedSize = new System.Drawing.Size(20, 20);
             this.BTN_Buscar.ImagePosition = DevComponents.DotNetBar.eImagePosition.Top;
-            this.BTN_Buscar.Location = new System.Drawing.Point(344, 4);
-            this.BTN_Buscar.Margin = new System.Windows.Forms.Padding(4);
+            this.BTN_Buscar.Location = new System.Drawing.Point(344, 3);
+            this.BTN_Buscar.Margin = new System.Windows.Forms.Padding(5, 3, 5, 3);
             this.BTN_Buscar.Name = "BTN_Buscar";
             this.BTN_Buscar.Size = new System.Drawing.Size(22, 22);
             this.BTN_Buscar.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled;
@@ -168,11 +163,11 @@
             this.TXTFiltrar.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.TXTFiltrar.DisabledBackColor = System.Drawing.Color.White;
             this.TXTFiltrar.ForeColor = System.Drawing.Color.Black;
-            this.TXTFiltrar.Location = new System.Drawing.Point(124, 4);
-            this.TXTFiltrar.Margin = new System.Windows.Forms.Padding(4);
+            this.TXTFiltrar.Location = new System.Drawing.Point(123, 3);
+            this.TXTFiltrar.Margin = new System.Windows.Forms.Padding(5, 3, 5, 3);
             this.TXTFiltrar.Name = "TXTFiltrar";
             this.TXTFiltrar.PreventEnterBeep = true;
-            this.TXTFiltrar.Size = new System.Drawing.Size(212, 22);
+            this.TXTFiltrar.Size = new System.Drawing.Size(213, 22);
             this.TXTFiltrar.TabIndex = 13;
             this.TXTFiltrar.WatermarkText = "Datos a Buscar...";
             // 
@@ -186,8 +181,8 @@
             this.IIN_Filas.BackgroundStyle.CornerType = DevComponents.DotNetBar.eCornerType.Square;
             this.IIN_Filas.ButtonFreeText.Shortcut = DevComponents.DotNetBar.eShortcut.F2;
             this.IIN_Filas.Increment = 10;
-            this.IIN_Filas.Location = new System.Drawing.Point(9, 4);
-            this.IIN_Filas.Margin = new System.Windows.Forms.Padding(4);
+            this.IIN_Filas.Location = new System.Drawing.Point(9, 3);
+            this.IIN_Filas.Margin = new System.Windows.Forms.Padding(5, 3, 5, 3);
             this.IIN_Filas.MaxValue = 1000;
             this.IIN_Filas.MinValue = 0;
             this.IIN_Filas.Name = "IIN_Filas";
@@ -195,199 +190,6 @@
             this.IIN_Filas.Size = new System.Drawing.Size(107, 22);
             this.IIN_Filas.TabIndex = 10;
             this.IIN_Filas.Value = 50;
-            // 
-            // DTGLista
-            // 
-            this.DTGLista.AllowUserToAddRows = false;
-            this.DTGLista.AllowUserToDeleteRows = false;
-            this.DTGLista.AllowUserToResizeColumns = false;
-            this.DTGLista.AllowUserToResizeRows = false;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.OldLace;
-            this.DTGLista.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            this.DTGLista.BackgroundColor = System.Drawing.Color.White;
-            this.DTGLista.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.DTGLista.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle2.Padding = new System.Windows.Forms.Padding(5);
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DTGLista.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
-            this.DTGLista.ColumnHeadersHeight = 30;
-            this.DTGLista.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            this.DTGLista.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.Column1,
-            this.Column2,
-            this.Column3,
-            this.Column11,
-            this.Column4,
-            this.Column5,
-            this.Column8,
-            this.Column9,
-            this.Column6,
-            this.Column10,
-            this.Column7,
-            this.Column12});
-            this.DTGLista.Cursor = System.Windows.Forms.Cursors.Default;
-            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle7.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle7.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle7.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle7.Padding = new System.Windows.Forms.Padding(5);
-            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.DTGLista.DefaultCellStyle = dataGridViewCellStyle7;
-            this.DTGLista.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.DTGLista.EnableHeadersVisualStyles = false;
-            this.DTGLista.GridColor = System.Drawing.SystemColors.Control;
-            this.DTGLista.Location = new System.Drawing.Point(80, 99);
-            this.DTGLista.Margin = new System.Windows.Forms.Padding(4);
-            this.DTGLista.MultiSelect = false;
-            this.DTGLista.Name = "DTGLista";
-            this.DTGLista.ReadOnly = true;
-            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle8.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle8.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle8.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle8.Padding = new System.Windows.Forms.Padding(5);
-            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DTGLista.RowHeadersDefaultCellStyle = dataGridViewCellStyle8;
-            this.DTGLista.RowHeadersVisible = false;
-            this.DTGLista.RowTemplate.Height = 30;
-            this.DTGLista.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.DTGLista.Size = new System.Drawing.Size(1172, 321);
-            this.DTGLista.TabIndex = 84;
-            this.DTGLista.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DTGLista_CellDoubleClick);
-            // 
-            // Column1
-            // 
-            this.Column1.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.Column1.HeaderText = "Codigo";
-            this.Column1.Name = "Column1";
-            this.Column1.ReadOnly = true;
-            this.Column1.Visible = false;
-            // 
-            // Column2
-            // 
-            this.Column2.Checked = true;
-            this.Column2.CheckState = System.Windows.Forms.CheckState.Indeterminate;
-            this.Column2.CheckValue = null;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.Column2.DefaultCellStyle = dataGridViewCellStyle3;
-            this.Column2.HeaderText = "Estado";
-            this.Column2.MinimumWidth = 70;
-            this.Column2.Name = "Column2";
-            this.Column2.ReadOnly = true;
-            this.Column2.Width = 70;
-            // 
-            // Column3
-            // 
-            this.Column3.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            this.Column3.HeaderText = "Cod. Bar.";
-            this.Column3.MinimumWidth = 120;
-            this.Column3.Name = "Column3";
-            this.Column3.ReadOnly = true;
-            this.Column3.Width = 120;
-            // 
-            // Column11
-            // 
-            this.Column11.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            this.Column11.HeaderText = "Nombre";
-            this.Column11.MinimumWidth = 170;
-            this.Column11.Name = "Column11";
-            this.Column11.ReadOnly = true;
-            this.Column11.Width = 170;
-            // 
-            // Column4
-            // 
-            this.Column4.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            this.Column4.HeaderText = "Categoría";
-            this.Column4.MinimumWidth = 120;
-            this.Column4.Name = "Column4";
-            this.Column4.ReadOnly = true;
-            this.Column4.Width = 120;
-            // 
-            // Column5
-            // 
-            this.Column5.Checked = true;
-            this.Column5.CheckState = System.Windows.Forms.CheckState.Indeterminate;
-            this.Column5.CheckValue = "N";
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.Column5.DefaultCellStyle = dataGridViewCellStyle4;
-            this.Column5.HeaderText = "Con. Inv.";
-            this.Column5.MinimumWidth = 70;
-            this.Column5.Name = "Column5";
-            this.Column5.ReadOnly = true;
-            this.Column5.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.Column5.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            this.Column5.Width = 70;
-            // 
-            // Column8
-            // 
-            this.Column8.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            // 
-            // 
-            // 
-            this.Column8.BackgroundStyle.Class = "DataGridViewNumericBorder";
-            this.Column8.BackgroundStyle.CornerType = DevComponents.DotNetBar.eCornerType.Square;
-            dataGridViewCellStyle5.Format = "N2";
-            dataGridViewCellStyle5.NullValue = null;
-            this.Column8.DefaultCellStyle = dataGridViewCellStyle5;
-            this.Column8.HeaderText = "Stock";
-            this.Column8.MinimumWidth = 80;
-            this.Column8.Name = "Column8";
-            this.Column8.ReadOnly = true;
-            this.Column8.Width = 80;
-            // 
-            // Column9
-            // 
-            // 
-            // 
-            // 
-            this.Column9.BackgroundStyle.Class = "DataGridViewNumericBorder";
-            this.Column9.BackgroundStyle.CornerType = DevComponents.DotNetBar.eCornerType.Square;
-            dataGridViewCellStyle6.Format = "N2";
-            dataGridViewCellStyle6.NullValue = null;
-            this.Column9.DefaultCellStyle = dataGridViewCellStyle6;
-            this.Column9.HeaderText = "Precio";
-            this.Column9.Increment = 1D;
-            this.Column9.MinimumWidth = 80;
-            this.Column9.Name = "Column9";
-            this.Column9.ReadOnly = true;
-            this.Column9.Width = 80;
-            // 
-            // Column6
-            // 
-            this.Column6.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            this.Column6.HeaderText = "Marca";
-            this.Column6.MinimumWidth = 100;
-            this.Column6.Name = "Column6";
-            this.Column6.ReadOnly = true;
-            // 
-            // Column10
-            // 
-            this.Column10.HeaderText = "Volumen";
-            this.Column10.Name = "Column10";
-            this.Column10.ReadOnly = true;
-            // 
-            // Column7
-            // 
-            this.Column7.HeaderText = "Uni. Med.";
-            this.Column7.Name = "Column7";
-            this.Column7.ReadOnly = true;
-            // 
-            // Column12
-            // 
-            this.Column12.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.Column12.HeaderText = "Descripción";
-            this.Column12.Name = "Column12";
-            this.Column12.ReadOnly = true;
             // 
             // EPN_Opciones
             // 
@@ -403,9 +205,9 @@
             this.EPN_Opciones.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.EPN_Opciones.HideControlsWhenCollapsed = true;
             this.EPN_Opciones.Location = new System.Drawing.Point(0, 0);
-            this.EPN_Opciones.Margin = new System.Windows.Forms.Padding(4);
+            this.EPN_Opciones.Margin = new System.Windows.Forms.Padding(5, 3, 5, 3);
             this.EPN_Opciones.Name = "EPN_Opciones";
-            this.EPN_Opciones.Size = new System.Drawing.Size(80, 420);
+            this.EPN_Opciones.Size = new System.Drawing.Size(80, 419);
             this.EPN_Opciones.Style.Alignment = System.Drawing.StringAlignment.Center;
             this.EPN_Opciones.Style.BackColor1.ColorSchemePart = DevComponents.DotNetBar.eColorSchemePart.PanelBackground;
             this.EPN_Opciones.Style.Border = DevComponents.DotNetBar.eBorderType.SingleLine;
@@ -430,10 +232,10 @@
             this.BTN_Reporte.Image = global::RestoBar2026.Properties.Resources.icCalendario;
             this.BTN_Reporte.ImageFixedSize = new System.Drawing.Size(60, 60);
             this.BTN_Reporte.ImagePosition = DevComponents.DotNetBar.eImagePosition.Top;
-            this.BTN_Reporte.Location = new System.Drawing.Point(0, 301);
-            this.BTN_Reporte.Margin = new System.Windows.Forms.Padding(4);
+            this.BTN_Reporte.Location = new System.Drawing.Point(0, 302);
+            this.BTN_Reporte.Margin = new System.Windows.Forms.Padding(5, 3, 5, 3);
             this.BTN_Reporte.Name = "BTN_Reporte";
-            this.BTN_Reporte.Size = new System.Drawing.Size(80, 89);
+            this.BTN_Reporte.Size = new System.Drawing.Size(80, 90);
             this.BTN_Reporte.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled;
             this.BTN_Reporte.TabIndex = 8;
             this.BTN_Reporte.Text = "&Reporte";
@@ -447,9 +249,9 @@
             this.BTNEliminar.ImageFixedSize = new System.Drawing.Size(60, 60);
             this.BTNEliminar.ImagePosition = DevComponents.DotNetBar.eImagePosition.Top;
             this.BTNEliminar.Location = new System.Drawing.Point(0, 212);
-            this.BTNEliminar.Margin = new System.Windows.Forms.Padding(4);
+            this.BTNEliminar.Margin = new System.Windows.Forms.Padding(5, 3, 5, 3);
             this.BTNEliminar.Name = "BTNEliminar";
-            this.BTNEliminar.Size = new System.Drawing.Size(80, 89);
+            this.BTNEliminar.Size = new System.Drawing.Size(80, 90);
             this.BTNEliminar.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled;
             this.BTNEliminar.TabIndex = 7;
             this.BTNEliminar.Text = "&Eliminar";
@@ -464,7 +266,7 @@
             this.BTN_Modificar.ImageFixedSize = new System.Drawing.Size(60, 60);
             this.BTN_Modificar.ImagePosition = DevComponents.DotNetBar.eImagePosition.Top;
             this.BTN_Modificar.Location = new System.Drawing.Point(0, 122);
-            this.BTN_Modificar.Margin = new System.Windows.Forms.Padding(4);
+            this.BTN_Modificar.Margin = new System.Windows.Forms.Padding(5, 3, 5, 3);
             this.BTN_Modificar.Name = "BTN_Modificar";
             this.BTN_Modificar.Size = new System.Drawing.Size(80, 90);
             this.BTN_Modificar.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled;
@@ -481,7 +283,7 @@
             this.BTN_Registrar.ImageFixedSize = new System.Drawing.Size(60, 60);
             this.BTN_Registrar.ImagePosition = DevComponents.DotNetBar.eImagePosition.Top;
             this.BTN_Registrar.Location = new System.Drawing.Point(0, 32);
-            this.BTN_Registrar.Margin = new System.Windows.Forms.Padding(4);
+            this.BTN_Registrar.Margin = new System.Windows.Forms.Padding(5, 3, 5, 3);
             this.BTN_Registrar.Name = "BTN_Registrar";
             this.BTN_Registrar.Size = new System.Drawing.Size(80, 90);
             this.BTN_Registrar.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled;
@@ -519,11 +321,167 @@
             this.habilitarToolStripMenuItem.Text = "&Habilitar";
             this.habilitarToolStripMenuItem.Click += new System.EventHandler(this.habilitarToolStripMenuItem_Click);
             // 
+            // DTGLista
+            // 
+            this.DTGLista.AllowUserToAddRows = false;
+            this.DTGLista.AllowUserToDeleteRows = false;
+            this.DTGLista.AllowUserToResizeColumns = false;
+            this.DTGLista.AllowUserToResizeRows = false;
+            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.MenuBar;
+            this.DTGLista.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
+            this.DTGLista.BackgroundColor = System.Drawing.Color.White;
+            this.DTGLista.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.DTGLista.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            this.DTGLista.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.Gainsboro;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.Gainsboro;
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.DTGLista.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            this.DTGLista.ColumnHeadersHeight = 35;
+            this.DTGLista.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.DTGLista.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.Column9,
+            this.Column10,
+            this.Column2,
+            this.Column1,
+            this.Column11,
+            this.Column3,
+            this.Column6,
+            this.Column7,
+            this.Column13,
+            this.Column14,
+            this.Column4,
+            this.Column5});
+            this.DTGLista.ContextMenuStrip = this.CMSMenu;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle6.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(50)))), ((int)(((byte)(50)))));
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.DTGLista.DefaultCellStyle = dataGridViewCellStyle6;
+            this.DTGLista.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.DTGLista.EnableHeadersVisualStyles = false;
+            this.DTGLista.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(240)))));
+            this.DTGLista.Location = new System.Drawing.Point(80, 99);
+            this.DTGLista.MultiSelect = false;
+            this.DTGLista.Name = "DTGLista";
+            this.DTGLista.ReadOnly = true;
+            this.DTGLista.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            this.DTGLista.RowHeadersVisible = false;
+            this.DTGLista.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.DisableResizing;
+            this.DTGLista.RowTemplate.Height = 35;
+            this.DTGLista.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.DTGLista.Size = new System.Drawing.Size(1152, 320);
+            this.DTGLista.TabIndex = 121;
+            // 
+            // Column9
+            // 
+            this.Column9.HeaderText = "Código";
+            this.Column9.Name = "Column9";
+            this.Column9.ReadOnly = true;
+            this.Column9.Visible = false;
+            // 
+            // Column10
+            // 
+            this.Column10.HeaderText = "Estado";
+            this.Column10.Name = "Column10";
+            this.Column10.ReadOnly = true;
+            this.Column10.Width = 60;
+            // 
+            // Column2
+            // 
+            this.Column2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.Column2.HeaderText = "Cod. Bar.";
+            this.Column2.Name = "Column2";
+            this.Column2.ReadOnly = true;
+            // 
+            // Column1
+            // 
+            this.Column1.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.Column1.HeaderText = "Nombre";
+            this.Column1.Name = "Column1";
+            this.Column1.ReadOnly = true;
+            // 
+            // Column11
+            // 
+            this.Column11.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.Column11.HeaderText = "Categoría";
+            this.Column11.Name = "Column11";
+            this.Column11.ReadOnly = true;
+            // 
+            // Column3
+            // 
+            // 
+            // 
+            // 
+            this.Column3.BackgroundStyle.Class = "DataGridViewNumericBorder";
+            this.Column3.BackgroundStyle.CornerType = DevComponents.DotNetBar.eCornerType.Square;
+            this.Column3.HeaderText = "Con. Inv.";
+            this.Column3.Name = "Column3";
+            this.Column3.ReadOnly = true;
+            // 
+            // Column6
+            // 
+            // 
+            // 
+            // 
+            this.Column6.BackgroundStyle.Class = "DataGridViewNumericBorder";
+            this.Column6.BackgroundStyle.CornerType = DevComponents.DotNetBar.eCornerType.Square;
+            this.Column6.HeaderText = "Stock";
+            this.Column6.Name = "Column6";
+            this.Column6.ReadOnly = true;
+            // 
+            // Column7
+            // 
+            // 
+            // 
+            // 
+            this.Column7.BackgroundStyle.Class = "DataGridViewNumericBorder";
+            this.Column7.BackgroundStyle.CornerType = DevComponents.DotNetBar.eCornerType.Square;
+            this.Column7.HeaderText = "Precio";
+            this.Column7.Increment = 1D;
+            this.Column7.Name = "Column7";
+            this.Column7.ReadOnly = true;
+            // 
+            // Column13
+            // 
+            this.Column13.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.Column13.HeaderText = "Marca";
+            this.Column13.Name = "Column13";
+            this.Column13.ReadOnly = true;
+            // 
+            // Column14
+            // 
+            this.Column14.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.Column14.HeaderText = "Volumen";
+            this.Column14.Name = "Column14";
+            this.Column14.ReadOnly = true;
+            // 
+            // Column4
+            // 
+            this.Column4.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.Column4.HeaderText = "Unid. Med.";
+            this.Column4.Name = "Column4";
+            this.Column4.ReadOnly = true;
+            // 
+            // Column5
+            // 
+            this.Column5.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.Column5.HeaderText = "Descripción";
+            this.Column5.Name = "Column5";
+            this.Column5.ReadOnly = true;
+            // 
             // FRMProductoLista
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1252, 420);
+            this.ClientSize = new System.Drawing.Size(1232, 419);
             this.ControlBox = false;
             this.Controls.Add(this.DTGLista);
             this.Controls.Add(this.expandablePanel1);
@@ -531,16 +489,16 @@
             this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            this.Margin = new System.Windows.Forms.Padding(4);
+            this.Margin = new System.Windows.Forms.Padding(5, 3, 5, 3);
             this.Name = "FRMProductoLista";
             this.Text = "frmProductoLista";
             this.Load += new System.EventHandler(this.FRMProductoLista_Load);
             this.expandablePanel1.ResumeLayout(false);
             this.groupPanelBusqueda.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.IIN_Filas)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.DTGLista)).EndInit();
             this.EPN_Opciones.ResumeLayout(false);
             this.CMSMenu.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.DTGLista)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -552,7 +510,6 @@
         private DevComponents.DotNetBar.ButtonX BTN_Buscar;
         private DevComponents.DotNetBar.Controls.TextBoxX TXTFiltrar;
         private DevComponents.Editors.IntegerInput IIN_Filas;
-        private DevComponents.DotNetBar.Controls.DataGridViewX DTGLista;
         private DevComponents.DotNetBar.ExpandablePanel EPN_Opciones;
         private DevComponents.DotNetBar.ButtonX BTN_Modificar;
         private DevComponents.DotNetBar.ButtonX BTN_Registrar;
@@ -560,19 +517,20 @@
         private System.Windows.Forms.ToolStripMenuItem modificarToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem inhabilitarToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem habilitarToolStripMenuItem;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
-        private DevComponents.DotNetBar.Controls.DataGridViewCheckBoxXColumn Column2;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column11;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column4;
-        private DevComponents.DotNetBar.Controls.DataGridViewCheckBoxXColumn Column5;
-        private DevComponents.DotNetBar.Controls.DataGridViewIntegerInputColumn Column8;
-        private DevComponents.DotNetBar.Controls.DataGridViewDoubleInputColumn Column9;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column6;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column10;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column7;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column12;
         private DevComponents.DotNetBar.ButtonX BTN_Reporte;
         private DevComponents.DotNetBar.ButtonX BTNEliminar;
+        private System.Windows.Forms.DataGridView DTGLista;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column9;
+        private System.Windows.Forms.DataGridViewCheckBoxColumn Column10;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column11;
+        private DevComponents.DotNetBar.Controls.DataGridViewIntegerInputColumn Column3;
+        private DevComponents.DotNetBar.Controls.DataGridViewIntegerInputColumn Column6;
+        private DevComponents.DotNetBar.Controls.DataGridViewDoubleInputColumn Column7;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column13;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column14;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column4;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column5;
     }
 }

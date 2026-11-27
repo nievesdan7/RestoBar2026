@@ -19,12 +19,15 @@ namespace RestoBar2026
         public bool seleccionadoOK = false;
         private String nombreMin = "categoría";
         private String nombreMas = "Categoría";
+
+        
         #endregion
 
         #region Constructor
         public FRMCategoriaLista()
         {
             InitializeComponent();
+            
         }
         #endregion
 
@@ -43,7 +46,7 @@ namespace RestoBar2026
 
                 if (!a.cacpestcat)
                 {
-                    DTGLista.Rows[DTGLista.Rows.Count - 1].DefaultCellStyle.BackColor = Color.OrangeRed;
+                    DTGLista.Rows[DTGLista.Rows.Count - 1].DefaultCellStyle.BackColor = Color.Salmon;
                     DTGLista.Rows[DTGLista.Rows.Count - 1].DefaultCellStyle.ForeColor = Color.White;
                 }
                 
@@ -143,6 +146,30 @@ namespace RestoBar2026
 
             }
         }
+        private void CMSMenu_Opening(object sender, CancelEventArgs e)
+        {
+            if (DTGLista.SelectedRows.Count > 0)
+            {
+                categoria.pacpcodcat = DTGLista.SelectedRows[0].Cells[0].Value.ToString();
+                if (categoria.ObtenerDatos())
+                {
+                    if (categoria.cacpestcat)
+                    {
+                        CMSMenu.Items[1].Visible = true;
+                        CMSMenu.Items[2].Visible = false;
+                    }
+                    else
+                    {
+                        CMSMenu.Items[1].Visible = false;
+                        CMSMenu.Items[2].Visible = true;
+                    }
+                }
+            }
+            else
+            {
+                e.Cancel = true;
+            }
+        }
         private void DTGLista_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0)
@@ -183,4 +210,5 @@ namespace RestoBar2026
         #endregion
 
     }
+
 }

@@ -400,12 +400,14 @@ namespace RestoBar2026
                     producto.capdmarpro = CMBMarca.Text;
                     producto.capdvolpro = (decimal)DINVolumen.Value;
                     producto.capdunimed = CMBUnidadMedida.Text;
+                    producto.capdconinv = true;
                 }
                 else {
                     producto.capdcodbar = "S/C";
                     producto.capdmarpro = "S/M";
                     producto.capdvolpro = 0.00m;
                     producto.capdunimed = "S/uM";
+                    producto.capdconinv = false;
                 }
 
                 producto.capdpreven = (decimal)DINPrecioVenta.Value;

@@ -20,6 +20,12 @@ namespace CapaAD
         private NpgsqlConnection Conexion;
         private NpgsqlCommand Comando;
 
+        public String GetComandoSQL()
+        {
+            return this.Comando.CommandText;
+        }
+
+
         /// <summary>
         /// Crea una instancia de la clase CLConexionPGSQL con parametros de conexión
         /// </summary>
@@ -241,7 +247,7 @@ namespace CapaAD
         /// <param name="valor">El valor del parámetro.</param>
         public void AsignarParametroCadena(string nombre, string valor)
         {
-            AsignarParametro(nombre, "'", valor);
+            AsignarParametro(nombre, "'", (valor ?? "").Replace("'", "''"));
         }
 
         /// <summary>
@@ -387,6 +393,20 @@ namespace CapaAD
             foreach (byte b in bytes)
                 res += (char)b;
             return res;
+        }
+
+        /// <summary>Ejecuta insert/update/delete y devuelve filas afectadas (-1 si hubo error).</summary>
+        public int EjecutarNoConsulta()
+        {
+            try
+            {
+                return this.Comando.ExecuteNonQuery();
+            }
+            catch (Exception Ex)
+            {
+                Log(Ex.Message);
+                return -1;
+            }
         }
     }
 }

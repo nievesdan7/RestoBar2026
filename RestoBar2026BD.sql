@@ -1,6 +1,4 @@
 
-
-
 CREATE TABLE public.xnumcor (
     pxnctipcor VARCHAR(25) NOT NULL,
     cxncnumcor NUMERIC(9, 0),

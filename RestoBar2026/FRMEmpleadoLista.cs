@@ -34,26 +34,30 @@ namespace RestoBar2026
             lista_empleados.Clear();
 
             lista_empleados = empleado.Lista("(caeltipemp like '%" + TXTFiltrar.Text + "%' or " +
-                                             "caelfecing like '%" + TXTFiltrar.Text + "%' or " +
-                                             "caelfecsal like '%" + TXTFiltrar.Text + "%' or " +
-                                             "caelsalemp like '%" + TXTFiltrar.Text + "%') limit " +
-                                               IIN_Filas.Value.ToString()
-                                               );
+                                             "caelfecing::text like '%" + TXTFiltrar.Text + "%' or " +
+                                             "caelfecsal::text like '%" + TXTFiltrar.Text + "%' or " +
+                                             "caelsalemp::text like '%" + TXTFiltrar.Text + "%') limit " +
+                                             IINFilas.Value.ToString()
+                                             );
             foreach (aemplea a in lista_empleados)
             {
                 DTGLista.Rows.Add();
 
                 if (!a.caelestemp)
                 {
-                    DTGLista.Rows[DTGLista.Rows.Count - 1].DefaultCellStyle.BackColor = Color.OrangeRed;
+                    DTGLista.Rows[DTGLista.Rows.Count - 1].DefaultCellStyle.BackColor = Color.Salmon;
                     DTGLista.Rows[DTGLista.Rows.Count - 1].DefaultCellStyle.ForeColor = Color.White;
+                }
+                else {
+                    DTGLista.Rows[DTGLista.Rows.Count - 1].DefaultCellStyle.ForeColor = Color.Black;
                 }
 
                 DTGLista[0, DTGLista.Rows.Count - 1].Value = a.paelcodemp;
-                DTGLista[1, DTGLista.Rows.Count - 1].Value = a.caeltipemp;
-                DTGLista[2, DTGLista.Rows.Count - 1].Value = a.caelfecing;
-                DTGLista[3, DTGLista.Rows.Count - 1].Value = a.caelfecsal;
-                DTGLista[4, DTGLista.Rows.Count - 1].Value = a.caelsalemp;             
+                DTGLista[1, DTGLista.Rows.Count - 1].Value = a.caelestemp;
+                DTGLista[2, DTGLista.Rows.Count - 1].Value = a.caeltipemp;
+                DTGLista[3, DTGLista.Rows.Count - 1].Value = a.caelfecing;
+                DTGLista[4, DTGLista.Rows.Count - 1].Value = a.caelfecsal;
+                DTGLista[5, DTGLista.Rows.Count - 1].Value = a.caelsalemp;             
 
             }
 
@@ -61,7 +65,7 @@ namespace RestoBar2026
         #endregion
 
         #region Eventos
-        private void FRMProductoLista_Load(object sender, EventArgs e)
+        private void FRMEmpleadoLista_Load(object sender, EventArgs e)
         {
             ActualizarGrid();
         }

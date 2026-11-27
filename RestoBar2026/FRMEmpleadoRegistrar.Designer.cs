@@ -30,16 +30,17 @@
         {
             this.GPPanelProducto = new DevComponents.DotNetBar.Controls.GroupPanel();
             this.GPBebida = new DevComponents.DotNetBar.Controls.GroupPanel();
+            this.CMBTipoEmpleado = new DevComponents.DotNetBar.Controls.ComboBoxEx();
+            this.COCINERO = new DevComponents.Editors.ComboItem();
+            this.BARTENDER = new DevComponents.Editors.ComboItem();
+            this.MESERO = new DevComponents.Editors.ComboItem();
+            this.ADMIN = new DevComponents.Editors.ComboItem();
             this.SWBEstado = new DevComponents.DotNetBar.Controls.SwitchButton();
             this.LBLEstado = new DevComponents.DotNetBar.LabelX();
             this.DINSalario = new DevComponents.Editors.DoubleInput();
             this.labelX5 = new DevComponents.DotNetBar.LabelX();
             this.DTIFechaSalida = new DevComponents.Editors.DateTimeAdv.DateTimeInput();
             this.DTIFechaIngreso = new DevComponents.Editors.DateTimeAdv.DateTimeInput();
-            this.CMBTipoEmpleado = new DevComponents.DotNetBar.Controls.ComboBoxEx();
-            this.comboItem1 = new DevComponents.Editors.ComboItem();
-            this.comboItem2 = new DevComponents.Editors.ComboItem();
-            this.comboItem3 = new DevComponents.Editors.ComboItem();
             this.GPPersona = new DevComponents.DotNetBar.Controls.GroupPanel();
             this.TXTTipoDocumento = new DevComponents.DotNetBar.Controls.TextBoxX();
             this.TXTTipoPersona = new DevComponents.DotNetBar.Controls.TextBoxX();
@@ -55,6 +56,7 @@
             this.BTNLimpiar = new DevComponents.DotNetBar.ButtonX();
             this.BTNGrabar = new DevComponents.DotNetBar.ButtonX();
             this.BLTAyuda = new DevComponents.DotNetBar.BalloonTip();
+            this.CAJERO = new DevComponents.Editors.ComboItem();
             this.GPPanelProducto.SuspendLayout();
             this.GPBebida.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DINSalario)).BeginInit();
@@ -114,13 +116,13 @@
             this.GPBebida.BackColor = System.Drawing.Color.Gainsboro;
             this.GPBebida.CanvasColor = System.Drawing.SystemColors.Control;
             this.GPBebida.ColorSchemeStyle = DevComponents.DotNetBar.eDotNetBarStyle.Office2007;
+            this.GPBebida.Controls.Add(this.CMBTipoEmpleado);
             this.GPBebida.Controls.Add(this.SWBEstado);
             this.GPBebida.Controls.Add(this.LBLEstado);
             this.GPBebida.Controls.Add(this.DINSalario);
             this.GPBebida.Controls.Add(this.labelX5);
             this.GPBebida.Controls.Add(this.DTIFechaSalida);
             this.GPBebida.Controls.Add(this.DTIFechaIngreso);
-            this.GPBebida.Controls.Add(this.CMBTipoEmpleado);
             this.GPBebida.DisabledBackColor = System.Drawing.Color.Empty;
             this.GPBebida.Location = new System.Drawing.Point(9, 188);
             this.GPBebida.Name = "GPBebida";
@@ -153,7 +155,46 @@
             // 
             // 
             this.GPBebida.StyleMouseOver.CornerType = DevComponents.DotNetBar.eCornerType.Square;
-            this.GPBebida.TabIndex = 1;
+            this.GPBebida.TabIndex = 0;
+            // 
+            // CMBTipoEmpleado
+            // 
+            this.CMBTipoEmpleado.DisplayMember = "Text";
+            this.CMBTipoEmpleado.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.CMBTipoEmpleado.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.CMBTipoEmpleado.ForeColor = System.Drawing.Color.Black;
+            this.CMBTipoEmpleado.FormattingEnabled = true;
+            this.CMBTipoEmpleado.ItemHeight = 16;
+            this.CMBTipoEmpleado.Items.AddRange(new object[] {
+            this.COCINERO,
+            this.BARTENDER,
+            this.MESERO,
+            this.ADMIN,
+            this.CAJERO});
+            this.CMBTipoEmpleado.Location = new System.Drawing.Point(6, 23);
+            this.CMBTipoEmpleado.Name = "CMBTipoEmpleado";
+            this.CMBTipoEmpleado.Size = new System.Drawing.Size(180, 22);
+            this.CMBTipoEmpleado.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled;
+            this.CMBTipoEmpleado.TabIndex = 25;
+            this.CMBTipoEmpleado.WatermarkText = "Tipo de Empleado";
+            // 
+            // COCINERO
+            // 
+            this.COCINERO.Text = "COCINERO";
+            this.COCINERO.Value = "";
+            // 
+            // BARTENDER
+            // 
+            this.BARTENDER.Text = "BARTENDER";
+            this.BARTENDER.Value = "";
+            // 
+            // MESERO
+            // 
+            this.MESERO.Text = "MESERO";
+            // 
+            // ADMIN
+            // 
+            this.ADMIN.Text = "ADMIN";
             // 
             // SWBEstado
             // 
@@ -161,8 +202,6 @@
             // 
             // 
             this.SWBEstado.BackgroundStyle.CornerType = DevComponents.DotNetBar.eCornerType.Square;
-            this.BLTAyuda.SetBalloonCaption(this.SWBEstado, "Ayuda");
-            this.BLTAyuda.SetBalloonText(this.SWBEstado, "Estado del Empleado");
             this.SWBEstado.Location = new System.Drawing.Point(192, 3);
             this.SWBEstado.Name = "SWBEstado";
             this.SWBEstado.OffBackColor = System.Drawing.Color.OrangeRed;
@@ -176,7 +215,9 @@
             this.SWBEstado.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled;
             this.SWBEstado.SwitchBackColor = System.Drawing.Color.Silver;
             this.SWBEstado.SwitchBorderColor = System.Drawing.Color.Silver;
-            this.SWBEstado.TabIndex = 0;
+            this.SWBEstado.TabIndex = 1;
+            this.SWBEstado.Value = true;
+            this.SWBEstado.ValueObject = "Y";
             this.SWBEstado.ValueChanged += new System.EventHandler(this.SWBEstado_ValueChanged);
             // 
             // LBLEstado
@@ -192,7 +233,7 @@
             this.LBLEstado.Name = "LBLEstado";
             this.LBLEstado.Size = new System.Drawing.Size(70, 14);
             this.LBLEstado.TabIndex = 20;
-            this.LBLEstado.Text = "Deshabilitado";
+            this.LBLEstado.Text = "Habilitado";
             // 
             // DINSalario
             // 
@@ -201,8 +242,6 @@
             // 
             this.DINSalario.BackgroundStyle.Class = "DateTimeInputBackground";
             this.DINSalario.BackgroundStyle.CornerType = DevComponents.DotNetBar.eCornerType.Square;
-            this.BLTAyuda.SetBalloonCaption(this.DINSalario, "Ayuda");
-            this.BLTAyuda.SetBalloonText(this.DINSalario, "Salario del Empleado");
             this.DINSalario.ButtonFreeText.Shortcut = DevComponents.DotNetBar.eShortcut.F2;
             this.DINSalario.Increment = 1D;
             this.DINSalario.InputMouseWheelEnabled = false;
@@ -210,7 +249,7 @@
             this.DINSalario.Name = "DINSalario";
             this.DINSalario.ShowUpDown = true;
             this.DINSalario.Size = new System.Drawing.Size(125, 22);
-            this.DINSalario.TabIndex = 4;
+            this.DINSalario.TabIndex = 6;
             // 
             // labelX5
             // 
@@ -223,7 +262,7 @@
             this.labelX5.Location = new System.Drawing.Point(192, 51);
             this.labelX5.Name = "labelX5";
             this.labelX5.Size = new System.Drawing.Size(51, 22);
-            this.labelX5.TabIndex = 3;
+            this.labelX5.TabIndex = 5;
             this.labelX5.Text = "Salario:";
             this.labelX5.TextAlignment = System.Drawing.StringAlignment.Far;
             // 
@@ -234,8 +273,6 @@
             // 
             this.DTIFechaSalida.BackgroundStyle.Class = "DateTimeInputBackground";
             this.DTIFechaSalida.BackgroundStyle.CornerType = DevComponents.DotNetBar.eCornerType.Square;
-            this.BLTAyuda.SetBalloonCaption(this.DTIFechaSalida, "Ayuda");
-            this.BLTAyuda.SetBalloonText(this.DTIFechaSalida, "Fecha de Salida de Empleado");
             this.DTIFechaSalida.ButtonDropDown.Shortcut = DevComponents.DotNetBar.eShortcut.AltDown;
             this.DTIFechaSalida.ButtonDropDown.Visible = true;
             this.DTIFechaSalida.Enabled = false;
@@ -273,7 +310,7 @@
             this.DTIFechaSalida.Name = "DTIFechaSalida";
             this.DTIFechaSalida.Size = new System.Drawing.Size(180, 22);
             this.DTIFechaSalida.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled;
-            this.DTIFechaSalida.TabIndex = 2;
+            this.DTIFechaSalida.TabIndex = 3;
             this.DTIFechaSalida.WatermarkText = "Fecha de Salida";
             // 
             // DTIFechaIngreso
@@ -283,8 +320,6 @@
             // 
             this.DTIFechaIngreso.BackgroundStyle.Class = "DateTimeInputBackground";
             this.DTIFechaIngreso.BackgroundStyle.CornerType = DevComponents.DotNetBar.eCornerType.Square;
-            this.BLTAyuda.SetBalloonCaption(this.DTIFechaIngreso, "Ayuda");
-            this.BLTAyuda.SetBalloonText(this.DTIFechaIngreso, "Fecha de Ingreso de Empleado");
             this.DTIFechaIngreso.ButtonDropDown.Shortcut = DevComponents.DotNetBar.eShortcut.AltDown;
             this.DTIFechaIngreso.ButtonDropDown.Visible = true;
             this.DTIFechaIngreso.IsPopupCalendarOpen = false;
@@ -322,46 +357,12 @@
             this.DTIFechaIngreso.Name = "DTIFechaIngreso";
             this.DTIFechaIngreso.Size = new System.Drawing.Size(180, 22);
             this.DTIFechaIngreso.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled;
-            this.DTIFechaIngreso.TabIndex = 3;
+            this.DTIFechaIngreso.TabIndex = 4;
             this.DTIFechaIngreso.WatermarkText = "Fecha de Ingreso";
-            // 
-            // CMBTipoEmpleado
-            // 
-            this.BLTAyuda.SetBalloonCaption(this.CMBTipoEmpleado, "Ayuda");
-            this.BLTAyuda.SetBalloonText(this.CMBTipoEmpleado, "Tipo de Empleado");
-            this.CMBTipoEmpleado.DisplayMember = "Text";
-            this.CMBTipoEmpleado.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            this.CMBTipoEmpleado.ForeColor = System.Drawing.Color.Black;
-            this.CMBTipoEmpleado.FormattingEnabled = true;
-            this.CMBTipoEmpleado.ItemHeight = 16;
-            this.CMBTipoEmpleado.Items.AddRange(new object[] {
-            this.comboItem1,
-            this.comboItem2,
-            this.comboItem3});
-            this.CMBTipoEmpleado.Location = new System.Drawing.Point(6, 23);
-            this.CMBTipoEmpleado.Name = "CMBTipoEmpleado";
-            this.CMBTipoEmpleado.Size = new System.Drawing.Size(180, 22);
-            this.CMBTipoEmpleado.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled;
-            this.CMBTipoEmpleado.TabIndex = 1;
-            this.CMBTipoEmpleado.WatermarkText = "Tipo de Empleado";
-            // 
-            // comboItem1
-            // 
-            this.comboItem1.Text = "COCINERO";
-            // 
-            // comboItem2
-            // 
-            this.comboItem2.Text = "MESERO";
-            // 
-            // comboItem3
-            // 
-            this.comboItem3.Text = "BARTENDER";
             // 
             // GPPersona
             // 
             this.GPPersona.BackColor = System.Drawing.Color.Gainsboro;
-            this.BLTAyuda.SetBalloonCaption(this.GPPersona, "Ayuda");
-            this.BLTAyuda.SetBalloonText(this.GPPersona, "Datos de la Persona que Será un Empleado");
             this.GPPersona.CanvasColor = System.Drawing.Color.Black;
             this.GPPersona.ColorSchemeStyle = DevComponents.DotNetBar.eDotNetBarStyle.Office2007;
             this.GPPersona.Controls.Add(this.TXTTipoDocumento);
@@ -418,6 +419,7 @@
             this.TXTTipoDocumento.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
             this.TXTTipoDocumento.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.TXTTipoDocumento.DisabledBackColor = System.Drawing.Color.White;
+            this.TXTTipoDocumento.Enabled = false;
             this.TXTTipoDocumento.ForeColor = System.Drawing.Color.Black;
             this.TXTTipoDocumento.Location = new System.Drawing.Point(6, 51);
             this.TXTTipoDocumento.Multiline = true;
@@ -438,6 +440,7 @@
             this.TXTTipoPersona.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
             this.TXTTipoPersona.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.TXTTipoPersona.DisabledBackColor = System.Drawing.Color.White;
+            this.TXTTipoPersona.Enabled = false;
             this.TXTTipoPersona.ForeColor = System.Drawing.Color.Black;
             this.TXTTipoPersona.Location = new System.Drawing.Point(6, 23);
             this.TXTTipoPersona.Multiline = true;
@@ -455,8 +458,6 @@
             // 
             // 
             this.LBLAgregarPersona.BackgroundStyle.CornerType = DevComponents.DotNetBar.eCornerType.Square;
-            this.BLTAyuda.SetBalloonCaption(this.LBLAgregarPersona, "Ayuda");
-            this.BLTAyuda.SetBalloonText(this.LBLAgregarPersona, "Enlace para Agregar una Persona a este Panel");
             this.LBLAgregarPersona.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LBLAgregarPersona.ForeColor = System.Drawing.Color.OrangeRed;
             this.LBLAgregarPersona.Location = new System.Drawing.Point(267, 3);
@@ -478,6 +479,7 @@
             this.TXTCorreoElectronico.Border.Class = "TextBoxBorder";
             this.TXTCorreoElectronico.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
             this.TXTCorreoElectronico.DisabledBackColor = System.Drawing.Color.White;
+            this.TXTCorreoElectronico.Enabled = false;
             this.TXTCorreoElectronico.ForeColor = System.Drawing.Color.Black;
             this.TXTCorreoElectronico.Location = new System.Drawing.Point(192, 136);
             this.TXTCorreoElectronico.Multiline = true;
@@ -498,6 +500,7 @@
             this.TXTTelefono.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
             this.TXTTelefono.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.TXTTelefono.DisabledBackColor = System.Drawing.Color.White;
+            this.TXTTelefono.Enabled = false;
             this.TXTTelefono.ForeColor = System.Drawing.Color.Black;
             this.TXTTelefono.Location = new System.Drawing.Point(6, 136);
             this.TXTTelefono.Multiline = true;
@@ -518,6 +521,7 @@
             this.TXTNumeroDocumento.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
             this.TXTNumeroDocumento.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.TXTNumeroDocumento.DisabledBackColor = System.Drawing.Color.White;
+            this.TXTNumeroDocumento.Enabled = false;
             this.TXTNumeroDocumento.ForeColor = System.Drawing.Color.Black;
             this.TXTNumeroDocumento.Location = new System.Drawing.Point(6, 79);
             this.TXTNumeroDocumento.Multiline = true;
@@ -538,6 +542,7 @@
             this.TXTDireccion.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
             this.TXTDireccion.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.TXTDireccion.DisabledBackColor = System.Drawing.Color.White;
+            this.TXTDireccion.Enabled = false;
             this.TXTDireccion.ForeColor = System.Drawing.Color.Black;
             this.TXTDireccion.Location = new System.Drawing.Point(6, 108);
             this.TXTDireccion.Multiline = true;
@@ -558,6 +563,7 @@
             this.TXTApellidoMaterno.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
             this.TXTApellidoMaterno.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.TXTApellidoMaterno.DisabledBackColor = System.Drawing.Color.White;
+            this.TXTApellidoMaterno.Enabled = false;
             this.TXTApellidoMaterno.ForeColor = System.Drawing.Color.Black;
             this.TXTApellidoMaterno.Location = new System.Drawing.Point(192, 79);
             this.TXTApellidoMaterno.Multiline = true;
@@ -578,6 +584,7 @@
             this.TXTApellidoPaterno.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
             this.TXTApellidoPaterno.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.TXTApellidoPaterno.DisabledBackColor = System.Drawing.Color.White;
+            this.TXTApellidoPaterno.Enabled = false;
             this.TXTApellidoPaterno.ForeColor = System.Drawing.Color.Black;
             this.TXTApellidoPaterno.Location = new System.Drawing.Point(192, 51);
             this.TXTApellidoPaterno.Multiline = true;
@@ -598,6 +605,7 @@
             this.TXTNombres.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
             this.TXTNombres.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.TXTNombres.DisabledBackColor = System.Drawing.Color.White;
+            this.TXTNombres.Enabled = false;
             this.TXTNombres.ForeColor = System.Drawing.Color.Black;
             this.TXTNombres.Location = new System.Drawing.Point(192, 23);
             this.TXTNombres.Multiline = true;
@@ -619,7 +627,7 @@
             this.BTNSalir.Name = "BTNSalir";
             this.BTNSalir.Size = new System.Drawing.Size(125, 44);
             this.BTNSalir.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled;
-            this.BTNSalir.TabIndex = 4;
+            this.BTNSalir.TabIndex = 3;
             this.BTNSalir.Text = "&Salir";
             this.BTNSalir.Click += new System.EventHandler(this.BTN_Salir_Click);
             // 
@@ -633,7 +641,7 @@
             this.BTNLimpiar.Name = "BTNLimpiar";
             this.BTNLimpiar.Size = new System.Drawing.Size(123, 44);
             this.BTNLimpiar.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled;
-            this.BTNLimpiar.TabIndex = 3;
+            this.BTNLimpiar.TabIndex = 2;
             this.BTNLimpiar.Text = "&Limpiar";
             this.BTNLimpiar.Click += new System.EventHandler(this.BTN_Limpiar_Click);
             // 
@@ -647,9 +655,13 @@
             this.BTNGrabar.Name = "BTNGrabar";
             this.BTNGrabar.Size = new System.Drawing.Size(125, 44);
             this.BTNGrabar.Style = DevComponents.DotNetBar.eDotNetBarStyle.StyleManagerControlled;
-            this.BTNGrabar.TabIndex = 2;
+            this.BTNGrabar.TabIndex = 1;
             this.BTNGrabar.Text = "&Grabar";
             this.BTNGrabar.Click += new System.EventHandler(this.BTNGrabar_Click);
+            // 
+            // CAJERO
+            // 
+            this.CAJERO.Text = "CAJERO";
             // 
             // FRMEmpleadoRegistrar
             // 
@@ -691,9 +703,6 @@
         private DevComponents.DotNetBar.Controls.TextBoxX TXTCorreoElectronico;
         private DevComponents.DotNetBar.Controls.TextBoxX TXTTelefono;
         private DevComponents.Editors.DateTimeAdv.DateTimeInput DTIFechaIngreso;
-        private DevComponents.DotNetBar.Controls.ComboBoxEx CMBTipoEmpleado;
-        private DevComponents.Editors.ComboItem comboItem1;
-        private DevComponents.Editors.ComboItem comboItem2;
         private DevComponents.DotNetBar.Controls.SwitchButton SWBEstado;
         private DevComponents.DotNetBar.LabelX LBLEstado;
         private DevComponents.Editors.DoubleInput DINSalario;
@@ -702,7 +711,12 @@
         private DevComponents.DotNetBar.LabelX LBLAgregarPersona;
         private DevComponents.DotNetBar.Controls.TextBoxX TXTTipoDocumento;
         private DevComponents.DotNetBar.Controls.TextBoxX TXTTipoPersona;
-        private DevComponents.Editors.ComboItem comboItem3;
         private DevComponents.DotNetBar.BalloonTip BLTAyuda;
+        private DevComponents.DotNetBar.Controls.ComboBoxEx CMBTipoEmpleado;
+        private DevComponents.Editors.ComboItem COCINERO;
+        private DevComponents.Editors.ComboItem BARTENDER;
+        private DevComponents.Editors.ComboItem MESERO;
+        private DevComponents.Editors.ComboItem ADMIN;
+        private DevComponents.Editors.ComboItem CAJERO;
     }
 }

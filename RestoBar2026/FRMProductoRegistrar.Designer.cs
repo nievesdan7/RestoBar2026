@@ -476,7 +476,6 @@
             this.CMBNombreProducto.TabIndex = 2;
             this.CMBNombreProducto.WatermarkText = "Nombre del Producto";
             this.CMBNombreProducto.Enter += new System.EventHandler(this.CMBCategoria_Enter);
-            this.CMBNombreProducto.KeyDown += new System.Windows.Forms.KeyEventHandler(this.CMBNombreProducto_KeyDown);
             this.CMBNombreProducto.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.CMBNombreProducto_KeyPress);
             // 
             // CMBCategoria
@@ -772,7 +771,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.Snow;
+            this.BackColor = System.Drawing.Color.Black;
             this.ClientSize = new System.Drawing.Size(642, 426);
             this.Controls.Add(this.GPPanelProducto);
             this.DoubleBuffered = true;

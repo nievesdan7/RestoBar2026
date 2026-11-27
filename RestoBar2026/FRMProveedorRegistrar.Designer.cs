@@ -30,6 +30,12 @@
         {
             this.GPPanelProducto = new DevComponents.DotNetBar.Controls.GroupPanel();
             this.GPBebida = new DevComponents.DotNetBar.Controls.GroupPanel();
+            this.TXTTelefonoContacto = new DevComponents.DotNetBar.Controls.TextBoxX();
+            this.TXTNombreContacto = new DevComponents.DotNetBar.Controls.TextBoxX();
+            this.TXTNumeroBanco = new DevComponents.DotNetBar.Controls.TextBoxX();
+            this.TXTNombreBanco = new DevComponents.DotNetBar.Controls.TextBoxX();
+            this.TXTNIT = new DevComponents.DotNetBar.Controls.TextBoxX();
+            this.TXTRazonSocial = new DevComponents.DotNetBar.Controls.TextBoxX();
             this.SWBEstado = new DevComponents.DotNetBar.Controls.SwitchButton();
             this.LBLEstado = new DevComponents.DotNetBar.LabelX();
             this.GPPersona = new DevComponents.DotNetBar.Controls.GroupPanel();
@@ -46,12 +52,6 @@
             this.BTNSalir = new DevComponents.DotNetBar.ButtonX();
             this.BTNLimpiar = new DevComponents.DotNetBar.ButtonX();
             this.BTNGrabar = new DevComponents.DotNetBar.ButtonX();
-            this.TXTRazonSocial = new DevComponents.DotNetBar.Controls.TextBoxX();
-            this.TXTNIT = new DevComponents.DotNetBar.Controls.TextBoxX();
-            this.TXTNombreBanco = new DevComponents.DotNetBar.Controls.TextBoxX();
-            this.TXTNumeroBanco = new DevComponents.DotNetBar.Controls.TextBoxX();
-            this.TXTNombreContacto = new DevComponents.DotNetBar.Controls.TextBoxX();
-            this.TXTTelefonoContacto = new DevComponents.DotNetBar.Controls.TextBoxX();
             this.GPPanelProducto.SuspendLayout();
             this.GPBebida.SuspendLayout();
             this.GPPersona.SuspendLayout();
@@ -100,7 +100,7 @@
             // 
             // 
             this.GPPanelProducto.StyleMouseOver.CornerType = DevComponents.DotNetBar.eCornerType.Square;
-            this.GPPanelProducto.TabIndex = 1;
+            this.GPPanelProducto.TabIndex = 0;
             this.GPPanelProducto.Text = "Proveedor";
             // 
             // GPBebida
@@ -149,6 +149,126 @@
             // 
             this.GPBebida.StyleMouseOver.CornerType = DevComponents.DotNetBar.eCornerType.Square;
             this.GPBebida.TabIndex = 1;
+            // 
+            // TXTTelefonoContacto
+            // 
+            this.TXTTelefonoContacto.BackColor = System.Drawing.Color.White;
+            // 
+            // 
+            // 
+            this.TXTTelefonoContacto.Border.Class = "TextBoxBorder";
+            this.TXTTelefonoContacto.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
+            this.TXTTelefonoContacto.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
+            this.TXTTelefonoContacto.DisabledBackColor = System.Drawing.Color.White;
+            this.TXTTelefonoContacto.ForeColor = System.Drawing.Color.Black;
+            this.TXTTelefonoContacto.Location = new System.Drawing.Point(192, 81);
+            this.TXTTelefonoContacto.Multiline = true;
+            this.TXTTelefonoContacto.Name = "TXTTelefonoContacto";
+            this.TXTTelefonoContacto.PreventEnterBeep = true;
+            this.TXTTelefonoContacto.Size = new System.Drawing.Size(180, 23);
+            this.TXTTelefonoContacto.TabIndex = 6;
+            this.TXTTelefonoContacto.WatermarkText = "Teléfono de Contacto";
+            this.TXTTelefonoContacto.KeyDown += new System.Windows.Forms.KeyEventHandler(this.TXTNumeroBanco_KeyDown);
+            // 
+            // TXTNombreContacto
+            // 
+            this.TXTNombreContacto.BackColor = System.Drawing.Color.White;
+            // 
+            // 
+            // 
+            this.TXTNombreContacto.Border.Class = "TextBoxBorder";
+            this.TXTNombreContacto.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
+            this.TXTNombreContacto.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
+            this.TXTNombreContacto.DisabledBackColor = System.Drawing.Color.White;
+            this.TXTNombreContacto.ForeColor = System.Drawing.Color.Black;
+            this.TXTNombreContacto.Location = new System.Drawing.Point(6, 81);
+            this.TXTNombreContacto.Multiline = true;
+            this.TXTNombreContacto.Name = "TXTNombreContacto";
+            this.TXTNombreContacto.PreventEnterBeep = true;
+            this.TXTNombreContacto.Size = new System.Drawing.Size(180, 23);
+            this.TXTNombreContacto.TabIndex = 5;
+            this.TXTNombreContacto.WatermarkText = "Nombre de Contacto";
+            this.TXTNombreContacto.KeyDown += new System.Windows.Forms.KeyEventHandler(this.TXTNombreBanco_KeyDown);
+            // 
+            // TXTNumeroBanco
+            // 
+            this.TXTNumeroBanco.BackColor = System.Drawing.Color.White;
+            // 
+            // 
+            // 
+            this.TXTNumeroBanco.Border.Class = "TextBoxBorder";
+            this.TXTNumeroBanco.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
+            this.TXTNumeroBanco.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
+            this.TXTNumeroBanco.DisabledBackColor = System.Drawing.Color.White;
+            this.TXTNumeroBanco.ForeColor = System.Drawing.Color.Black;
+            this.TXTNumeroBanco.Location = new System.Drawing.Point(192, 52);
+            this.TXTNumeroBanco.Multiline = true;
+            this.TXTNumeroBanco.Name = "TXTNumeroBanco";
+            this.TXTNumeroBanco.PreventEnterBeep = true;
+            this.TXTNumeroBanco.Size = new System.Drawing.Size(180, 23);
+            this.TXTNumeroBanco.TabIndex = 4;
+            this.TXTNumeroBanco.WatermarkText = "Número de Cuenta";
+            this.TXTNumeroBanco.KeyDown += new System.Windows.Forms.KeyEventHandler(this.TXTNumeroBanco_KeyDown);
+            // 
+            // TXTNombreBanco
+            // 
+            this.TXTNombreBanco.BackColor = System.Drawing.Color.White;
+            // 
+            // 
+            // 
+            this.TXTNombreBanco.Border.Class = "TextBoxBorder";
+            this.TXTNombreBanco.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
+            this.TXTNombreBanco.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
+            this.TXTNombreBanco.DisabledBackColor = System.Drawing.Color.White;
+            this.TXTNombreBanco.ForeColor = System.Drawing.Color.Black;
+            this.TXTNombreBanco.Location = new System.Drawing.Point(6, 52);
+            this.TXTNombreBanco.Multiline = true;
+            this.TXTNombreBanco.Name = "TXTNombreBanco";
+            this.TXTNombreBanco.PreventEnterBeep = true;
+            this.TXTNombreBanco.Size = new System.Drawing.Size(180, 23);
+            this.TXTNombreBanco.TabIndex = 3;
+            this.TXTNombreBanco.WatermarkText = "Nombre de Banco";
+            this.TXTNombreBanco.KeyDown += new System.Windows.Forms.KeyEventHandler(this.TXTNombreBanco_KeyDown);
+            // 
+            // TXTNIT
+            // 
+            this.TXTNIT.BackColor = System.Drawing.Color.White;
+            // 
+            // 
+            // 
+            this.TXTNIT.Border.Class = "TextBoxBorder";
+            this.TXTNIT.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
+            this.TXTNIT.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
+            this.TXTNIT.DisabledBackColor = System.Drawing.Color.White;
+            this.TXTNIT.ForeColor = System.Drawing.Color.Black;
+            this.TXTNIT.Location = new System.Drawing.Point(192, 23);
+            this.TXTNIT.Multiline = true;
+            this.TXTNIT.Name = "TXTNIT";
+            this.TXTNIT.PreventEnterBeep = true;
+            this.TXTNIT.Size = new System.Drawing.Size(180, 23);
+            this.TXTNIT.TabIndex = 2;
+            this.TXTNIT.WatermarkText = "NIT";
+            this.TXTNIT.KeyDown += new System.Windows.Forms.KeyEventHandler(this.TXTNIT_KeyDown);
+            // 
+            // TXTRazonSocial
+            // 
+            this.TXTRazonSocial.BackColor = System.Drawing.Color.White;
+            // 
+            // 
+            // 
+            this.TXTRazonSocial.Border.Class = "TextBoxBorder";
+            this.TXTRazonSocial.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
+            this.TXTRazonSocial.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
+            this.TXTRazonSocial.DisabledBackColor = System.Drawing.Color.White;
+            this.TXTRazonSocial.ForeColor = System.Drawing.Color.Black;
+            this.TXTRazonSocial.Location = new System.Drawing.Point(6, 23);
+            this.TXTRazonSocial.Multiline = true;
+            this.TXTRazonSocial.Name = "TXTRazonSocial";
+            this.TXTRazonSocial.PreventEnterBeep = true;
+            this.TXTRazonSocial.Size = new System.Drawing.Size(180, 23);
+            this.TXTRazonSocial.TabIndex = 1;
+            this.TXTRazonSocial.WatermarkText = "Razón Social";
+            this.TXTRazonSocial.KeyDown += new System.Windows.Forms.KeyEventHandler(this.TXTNombreBanco_KeyDown);
             // 
             // SWBEstado
             // 
@@ -246,6 +366,7 @@
             this.TXTTipoDocumento.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
             this.TXTTipoDocumento.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.TXTTipoDocumento.DisabledBackColor = System.Drawing.Color.White;
+            this.TXTTipoDocumento.Enabled = false;
             this.TXTTipoDocumento.ForeColor = System.Drawing.Color.Black;
             this.TXTTipoDocumento.Location = new System.Drawing.Point(6, 51);
             this.TXTTipoDocumento.Multiline = true;
@@ -266,6 +387,7 @@
             this.TXTTipoPersona.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
             this.TXTTipoPersona.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.TXTTipoPersona.DisabledBackColor = System.Drawing.Color.White;
+            this.TXTTipoPersona.Enabled = false;
             this.TXTTipoPersona.ForeColor = System.Drawing.Color.Black;
             this.TXTTipoPersona.Location = new System.Drawing.Point(6, 23);
             this.TXTTipoPersona.Multiline = true;
@@ -304,6 +426,7 @@
             this.TXTCorreoElectronico.Border.Class = "TextBoxBorder";
             this.TXTCorreoElectronico.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
             this.TXTCorreoElectronico.DisabledBackColor = System.Drawing.Color.White;
+            this.TXTCorreoElectronico.Enabled = false;
             this.TXTCorreoElectronico.ForeColor = System.Drawing.Color.Black;
             this.TXTCorreoElectronico.Location = new System.Drawing.Point(192, 136);
             this.TXTCorreoElectronico.Multiline = true;
@@ -324,6 +447,7 @@
             this.TXTTelefono.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
             this.TXTTelefono.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.TXTTelefono.DisabledBackColor = System.Drawing.Color.White;
+            this.TXTTelefono.Enabled = false;
             this.TXTTelefono.ForeColor = System.Drawing.Color.Black;
             this.TXTTelefono.Location = new System.Drawing.Point(6, 136);
             this.TXTTelefono.Multiline = true;
@@ -344,6 +468,7 @@
             this.TXTNumeroDocumento.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
             this.TXTNumeroDocumento.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.TXTNumeroDocumento.DisabledBackColor = System.Drawing.Color.White;
+            this.TXTNumeroDocumento.Enabled = false;
             this.TXTNumeroDocumento.ForeColor = System.Drawing.Color.Black;
             this.TXTNumeroDocumento.Location = new System.Drawing.Point(6, 79);
             this.TXTNumeroDocumento.Multiline = true;
@@ -364,6 +489,7 @@
             this.TXTDireccion.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
             this.TXTDireccion.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.TXTDireccion.DisabledBackColor = System.Drawing.Color.White;
+            this.TXTDireccion.Enabled = false;
             this.TXTDireccion.ForeColor = System.Drawing.Color.Black;
             this.TXTDireccion.Location = new System.Drawing.Point(6, 108);
             this.TXTDireccion.Multiline = true;
@@ -384,6 +510,7 @@
             this.TXTApellidoMaterno.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
             this.TXTApellidoMaterno.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.TXTApellidoMaterno.DisabledBackColor = System.Drawing.Color.White;
+            this.TXTApellidoMaterno.Enabled = false;
             this.TXTApellidoMaterno.ForeColor = System.Drawing.Color.Black;
             this.TXTApellidoMaterno.Location = new System.Drawing.Point(192, 79);
             this.TXTApellidoMaterno.Multiline = true;
@@ -404,6 +531,7 @@
             this.TXTApellidoPaterno.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
             this.TXTApellidoPaterno.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.TXTApellidoPaterno.DisabledBackColor = System.Drawing.Color.White;
+            this.TXTApellidoPaterno.Enabled = false;
             this.TXTApellidoPaterno.ForeColor = System.Drawing.Color.Black;
             this.TXTApellidoPaterno.Location = new System.Drawing.Point(192, 51);
             this.TXTApellidoPaterno.Multiline = true;
@@ -424,6 +552,7 @@
             this.TXTNombres.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
             this.TXTNombres.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.TXTNombres.DisabledBackColor = System.Drawing.Color.White;
+            this.TXTNombres.Enabled = false;
             this.TXTNombres.ForeColor = System.Drawing.Color.Black;
             this.TXTNombres.Location = new System.Drawing.Point(192, 23);
             this.TXTNombres.Multiline = true;
@@ -476,126 +605,6 @@
             this.BTNGrabar.TabIndex = 2;
             this.BTNGrabar.Text = "&Grabar";
             this.BTNGrabar.Click += new System.EventHandler(this.BTNGrabar_Click);
-            // 
-            // TXTRazonSocial
-            // 
-            this.TXTRazonSocial.BackColor = System.Drawing.Color.White;
-            // 
-            // 
-            // 
-            this.TXTRazonSocial.Border.Class = "TextBoxBorder";
-            this.TXTRazonSocial.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
-            this.TXTRazonSocial.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
-            this.TXTRazonSocial.DisabledBackColor = System.Drawing.Color.White;
-            this.TXTRazonSocial.ForeColor = System.Drawing.Color.Black;
-            this.TXTRazonSocial.Location = new System.Drawing.Point(6, 23);
-            this.TXTRazonSocial.Multiline = true;
-            this.TXTRazonSocial.Name = "TXTRazonSocial";
-            this.TXTRazonSocial.PreventEnterBeep = true;
-            this.TXTRazonSocial.Size = new System.Drawing.Size(180, 23);
-            this.TXTRazonSocial.TabIndex = 21;
-            this.TXTRazonSocial.WatermarkText = "Razón Social";
-            this.TXTRazonSocial.KeyDown += new System.Windows.Forms.KeyEventHandler(this.TXTNombreBanco_KeyDown);
-            // 
-            // TXTNIT
-            // 
-            this.TXTNIT.BackColor = System.Drawing.Color.White;
-            // 
-            // 
-            // 
-            this.TXTNIT.Border.Class = "TextBoxBorder";
-            this.TXTNIT.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
-            this.TXTNIT.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
-            this.TXTNIT.DisabledBackColor = System.Drawing.Color.White;
-            this.TXTNIT.ForeColor = System.Drawing.Color.Black;
-            this.TXTNIT.Location = new System.Drawing.Point(192, 23);
-            this.TXTNIT.Multiline = true;
-            this.TXTNIT.Name = "TXTNIT";
-            this.TXTNIT.PreventEnterBeep = true;
-            this.TXTNIT.Size = new System.Drawing.Size(180, 23);
-            this.TXTNIT.TabIndex = 22;
-            this.TXTNIT.WatermarkText = "NIT";
-            this.TXTNIT.KeyDown += new System.Windows.Forms.KeyEventHandler(this.TXTNIT_KeyDown);
-            // 
-            // TXTNombreBanco
-            // 
-            this.TXTNombreBanco.BackColor = System.Drawing.Color.White;
-            // 
-            // 
-            // 
-            this.TXTNombreBanco.Border.Class = "TextBoxBorder";
-            this.TXTNombreBanco.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
-            this.TXTNombreBanco.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
-            this.TXTNombreBanco.DisabledBackColor = System.Drawing.Color.White;
-            this.TXTNombreBanco.ForeColor = System.Drawing.Color.Black;
-            this.TXTNombreBanco.Location = new System.Drawing.Point(6, 52);
-            this.TXTNombreBanco.Multiline = true;
-            this.TXTNombreBanco.Name = "TXTNombreBanco";
-            this.TXTNombreBanco.PreventEnterBeep = true;
-            this.TXTNombreBanco.Size = new System.Drawing.Size(180, 23);
-            this.TXTNombreBanco.TabIndex = 23;
-            this.TXTNombreBanco.WatermarkText = "Nombre de Banco";
-            this.TXTNombreBanco.KeyDown += new System.Windows.Forms.KeyEventHandler(this.TXTNombreBanco_KeyDown);
-            // 
-            // TXTNumeroBanco
-            // 
-            this.TXTNumeroBanco.BackColor = System.Drawing.Color.White;
-            // 
-            // 
-            // 
-            this.TXTNumeroBanco.Border.Class = "TextBoxBorder";
-            this.TXTNumeroBanco.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
-            this.TXTNumeroBanco.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
-            this.TXTNumeroBanco.DisabledBackColor = System.Drawing.Color.White;
-            this.TXTNumeroBanco.ForeColor = System.Drawing.Color.Black;
-            this.TXTNumeroBanco.Location = new System.Drawing.Point(192, 52);
-            this.TXTNumeroBanco.Multiline = true;
-            this.TXTNumeroBanco.Name = "TXTNumeroBanco";
-            this.TXTNumeroBanco.PreventEnterBeep = true;
-            this.TXTNumeroBanco.Size = new System.Drawing.Size(180, 23);
-            this.TXTNumeroBanco.TabIndex = 24;
-            this.TXTNumeroBanco.WatermarkText = "Número de Cuenta";
-            this.TXTNumeroBanco.KeyDown += new System.Windows.Forms.KeyEventHandler(this.TXTNumeroBanco_KeyDown);
-            // 
-            // TXTNombreContacto
-            // 
-            this.TXTNombreContacto.BackColor = System.Drawing.Color.White;
-            // 
-            // 
-            // 
-            this.TXTNombreContacto.Border.Class = "TextBoxBorder";
-            this.TXTNombreContacto.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
-            this.TXTNombreContacto.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
-            this.TXTNombreContacto.DisabledBackColor = System.Drawing.Color.White;
-            this.TXTNombreContacto.ForeColor = System.Drawing.Color.Black;
-            this.TXTNombreContacto.Location = new System.Drawing.Point(6, 81);
-            this.TXTNombreContacto.Multiline = true;
-            this.TXTNombreContacto.Name = "TXTNombreContacto";
-            this.TXTNombreContacto.PreventEnterBeep = true;
-            this.TXTNombreContacto.Size = new System.Drawing.Size(180, 23);
-            this.TXTNombreContacto.TabIndex = 25;
-            this.TXTNombreContacto.WatermarkText = "Nombre de Contacto";
-            this.TXTNombreContacto.KeyDown += new System.Windows.Forms.KeyEventHandler(this.TXTNombreBanco_KeyDown);
-            // 
-            // TXTTelefonoContacto
-            // 
-            this.TXTTelefonoContacto.BackColor = System.Drawing.Color.White;
-            // 
-            // 
-            // 
-            this.TXTTelefonoContacto.Border.Class = "TextBoxBorder";
-            this.TXTTelefonoContacto.Border.CornerType = DevComponents.DotNetBar.eCornerType.Square;
-            this.TXTTelefonoContacto.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
-            this.TXTTelefonoContacto.DisabledBackColor = System.Drawing.Color.White;
-            this.TXTTelefonoContacto.ForeColor = System.Drawing.Color.Black;
-            this.TXTTelefonoContacto.Location = new System.Drawing.Point(192, 81);
-            this.TXTTelefonoContacto.Multiline = true;
-            this.TXTTelefonoContacto.Name = "TXTTelefonoContacto";
-            this.TXTTelefonoContacto.PreventEnterBeep = true;
-            this.TXTTelefonoContacto.Size = new System.Drawing.Size(180, 23);
-            this.TXTTelefonoContacto.TabIndex = 26;
-            this.TXTTelefonoContacto.WatermarkText = "Teléfono de Contacto";
-            this.TXTTelefonoContacto.KeyDown += new System.Windows.Forms.KeyEventHandler(this.TXTNumeroBanco_KeyDown);
             // 
             // FRMProveedorRegistrar
             // 

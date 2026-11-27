@@ -133,42 +133,86 @@ namespace CapaRN
                     return false;
                 }
             }
-            public bool VerificarExistencia()
-            { 
-                this.Conexion.Conectar(); 
-			    string sql = "select " + 
+            public bool ObtenerDatosPorCodigoPersona()
+            {
+                this.Conexion.Conectar();
+                string sql = "select " +
                                      "caelfecmod," +
                                      "caelfecing," +
                                      "caelfecsal," +
                                      "caelsalemp," +
                                      "caelestemp," +
                                      "caelfeccre," +
-                                     "faelcodper," +                                     
+                                     "faelcodper," +
                                      "caeltipemp," +
-                                     "paelcodemp " + 
+                                     "paelcodemp " +
                              "from aemplea " +
                              "where " +
-                                    "paelcodemp = @paelcodemp";
- 
-                this.Conexion.PrepararComando(sql); 
+                                    "faelcodper = @faelcodper";
 
-                this.Conexion.AsignarParametroCadena("@paelcodemp",this._paelcodemp);
+                this.Conexion.PrepararComando(sql);
+
+                this.Conexion.AsignarParametroCadena("@faelcodper", this._faelcodper);
 
                 DbDataReader ResultadoConsulta = Conexion.EjecutarConsulta();
 
-                if (ResultadoConsulta.HasRows)
+                if (ResultadoConsulta.Read())
                 {
-                this.Conexion.Desconectar();
+                    this._caelfecmod = ResultadoConsulta.GetDateTime(0);
+                    this._caelfecing = ResultadoConsulta.GetDateTime(1);
+                    this._caelfecsal = ResultadoConsulta.GetDateTime(2);
+                    this._caelsalemp = ResultadoConsulta.GetDecimal(3);
+                    this._caelestemp = ResultadoConsulta.GetBoolean(4);
+                    this._caelfeccre = ResultadoConsulta.GetDateTime(5);
+                    this._faelcodper = ResultadoConsulta.GetString(6);
+                    this._caeltipemp = ResultadoConsulta.GetString(7);
+                    this._paelcodemp = ResultadoConsulta.GetString(8);
+                    this.Conexion.Desconectar();
 
                     return true;
                 }
-                else 
-                { 
-
-                this.Conexion.Desconectar();
+                else
+                {
+                    this.Conexion.Desconectar();
                     return false;
+                }
+            }
+            public bool VerificarExistencia()
+                { 
+                    this.Conexion.Conectar(); 
+			        string sql = "select " + 
+                                         "caelfecmod," +
+                                         "caelfecing," +
+                                         "caelfecsal," +
+                                         "caelsalemp," +
+                                         "caelestemp," +
+                                         "caelfeccre," +
+                                         "faelcodper," +                                     
+                                         "caeltipemp," +
+                                         "paelcodemp " + 
+                                 "from aemplea " +
+                                 "where " +
+                                        "paelcodemp = @paelcodemp";
+ 
+                    this.Conexion.PrepararComando(sql); 
+
+                    this.Conexion.AsignarParametroCadena("@paelcodemp",this._paelcodemp);
+
+                    DbDataReader ResultadoConsulta = Conexion.EjecutarConsulta();
+
+                    if (ResultadoConsulta.HasRows)
+                    {
+                    this.Conexion.Desconectar();
+
+                        return true;
+                    }
+                    else 
+                    { 
+
+                    this.Conexion.Desconectar();
+                        return false;
+                    } 
                 } 
-            } 
             public bool Grabar()
             { 
                 if (this.VerificarExistencia())

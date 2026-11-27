@@ -14,11 +14,13 @@ namespace RestoBar2026
         #region Funciones de Imágenes a texto
         public static Image ConvertBase64StringToImage(string imageBase64String)
         {
+            if (string.IsNullOrWhiteSpace(imageBase64String))
+                return null;
+
             var imageBytes = Convert.FromBase64String(imageBase64String);
             var imageStream = new MemoryStream(imageBytes, 0, imageBytes.Length);
             imageStream.Write(imageBytes, 0, imageBytes.Length);
-            var image = Image.FromStream(imageStream, true);
-            return image;
+            return Image.FromStream(imageStream, true);
         }
 
         public static string ConvertImageToBase64String(Image image)
@@ -260,5 +262,28 @@ namespace RestoBar2026
         }
 
         #endregion
+
+        public static string Encriptar(string Clave)
+        {
+            byte[] bytes = new byte[Clave.Length];
+            for (int i = 0; i < Clave.Length; i++)
+                bytes[i] = Convert.ToByte(Clave[i]);
+            return Convert.ToBase64String(bytes);
+        }
+
+        /// <summary>
+        /// Desencripta una cadena empleando algoritmos basados en Base64.
+        /// </summary>
+        /// <param name="Clave">Cadena a Desencriptar</param>
+        public static string Desencriptar(string Clave)
+        {
+            byte[] bytes = Convert.FromBase64String(Clave);
+            string res = "";
+            foreach (byte b in bytes)
+                res += (char)b;
+            return res;
+        }
+
+
     }
 }

@@ -44,6 +44,18 @@
     </Reference>
     <Reference Include="DevComponents.DotNetBar.Layout, Version=12.5.0.2, Culture=neutral, PublicKeyToken=7eb7c3a35b91de04, processorArchitecture=MSIL" />
     <Reference Include="DevComponents.DotNetBar2, Version=12.5.0.2, Culture=neutral, PublicKeyToken=7eb7c3a35b91de04, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Data.Desktop.v26.1, Version=26.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.Data.v26.1, Version=26.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.Drawing.v26.1, Version=26.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.Images.v26.1, Version=26.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Printing.v26.1.Core, Version=26.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.Utils.v26.1, Version=26.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraBars.v26.1, Version=26.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraEditors.v26.1, Version=26.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraGrid.v26.1, Version=26.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraLayout.v26.1, Version=26.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraPrinting.v26.1, Version=26.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraVerticalGrid.v26.1, Version=26.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
     <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=10.0.0.12, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.10.0.12\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
     </Reference>
@@ -98,6 +110,7 @@
     <Reference Include="Npgsql.EntityFrameworkCore.PostgreSQL, Version=3.1.18.0, Culture=neutral, PublicKeyToken=5d8b90d52f46fda7, processorArchitecture=MSIL">
       <HintPath>..\packages\Npgsql.EntityFrameworkCore.PostgreSQL.3.1.18\lib\netstandard2.0\Npgsql.EntityFrameworkCore.PostgreSQL.dll</HintPath>
     </Reference>
+    <Reference Include="PresentationCore" />
     <Reference Include="System">
       <HintPath>C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.dll</HintPath>
     </Reference>
@@ -125,6 +138,7 @@
     <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
     </Reference>
+    <Reference Include="System.Runtime.Remoting" />
     <Reference Include="System.Text.Encodings.Web, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Text.Encodings.Web.8.0.0\lib\net462\System.Text.Encodings.Web.dll</HintPath>
     </Reference>
@@ -149,6 +163,7 @@
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="FRMCategoriaLista.cs">
@@ -163,6 +178,18 @@
     <Compile Include="FRMCategoriaRegistrar.Designer.cs">
       <DependentUpon>FRMCategoriaRegistrar.cs</DependentUpon>
     </Compile>
+    <Compile Include="FRMComprasLista.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FRMComprasLista.Designer.cs">
+      <DependentUpon>FRMComprasLista.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FRMComprasRegistrar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FRMComprasRegistrar.Designer.cs">
+      <DependentUpon>FRMComprasRegistrar.cs</DependentUpon>
+    </Compile>
     <Compile Include="FRMEmpleadoLista.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -174,6 +201,54 @@
     </Compile>
     <Compile Include="FRMEmpleadoRegistrar.Designer.cs">
       <DependentUpon>FRMEmpleadoRegistrar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FRMIngredienteBuscar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FRMIngredienteBuscar.Designer.cs">
+      <DependentUpon>FRMIngredienteBuscar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FRMIngredienteLista.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FRMIngredienteLista.Designer.cs">
+      <DependentUpon>FRMIngredienteLista.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FRMIngredienteRegistrar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FRMIngredienteRegistrar.Designer.cs">
+      <DependentUpon>FRMIngredienteRegistrar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FRMIniciarSesion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FRMIniciarSesion.Designer.cs">
+      <DependentUpon>FRMIniciarSesion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FRMInicio.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FRMInicio.Designer.cs">
+      <DependentUpon>FRMInicio.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FRMMenuPrincipal.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FRMMenuPrincipal.Designer.cs">
+      <DependentUpon>FRMMenuPrincipal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FRMModificarPassword.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FRMModificarPassword.Designer.cs">
+      <DependentUpon>FRMModificarPassword.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FRMPedidosLista.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FRMPedidosLista.Designer.cs">
+      <DependentUpon>FRMPedidosLista.cs</DependentUpon>
     </Compile>
     <Compile Include="FRMPersonaBuscar.cs">
       <SubType>Form</SubType>
@@ -192,6 +267,12 @@
     </Compile>
     <Compile Include="FRMPersonaRegistrar.Designer.cs">
       <DependentUpon>FRMPersonaRegistrar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FRMProductoBuscar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FRMProductoBuscar.Designer.cs">
+      <DependentUpon>FRMProductoBuscar.cs</DependentUpon>
     </Compile>
     <Compile Include="FRMProductoLista.cs">
       <SubType>Form</SubType>
@@ -217,6 +298,30 @@
     <Compile Include="FRMProveedorRegistrar.Designer.cs">
       <DependentUpon>FRMProveedorRegistrar.cs</DependentUpon>
     </Compile>
+    <Compile Include="FRMRecetaLista.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FRMRecetaLista.Designer.cs">
+      <DependentUpon>FRMRecetaLista.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FRMRecetaRegistrar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FRMRecetaRegistrar.Designer.cs">
+      <DependentUpon>FRMRecetaRegistrar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FRMUsuarioLista.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FRMUsuarioLista.Designer.cs">
+      <DependentUpon>FRMUsuarioLista.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FRMUsuarioRegistrar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FRMUsuarioRegistrar.Designer.cs">
+      <DependentUpon>FRMUsuarioRegistrar.cs</DependentUpon>
+    </Compile>
     <Compile Include="MetodosGenerales.cs" />
     <Compile Include="FRMPrincipal.cs">
       <SubType>Form</SubType>
@@ -232,11 +337,41 @@
     <EmbeddedResource Include="FRMCategoriaRegistrar.resx">
       <DependentUpon>FRMCategoriaRegistrar.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FRMComprasLista.resx">
+      <DependentUpon>FRMComprasLista.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FRMComprasRegistrar.resx">
+      <DependentUpon>FRMComprasRegistrar.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FRMEmpleadoLista.resx">
       <DependentUpon>FRMEmpleadoLista.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FRMEmpleadoRegistrar.resx">
       <DependentUpon>FRMEmpleadoRegistrar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FRMIngredienteBuscar.resx">
+      <DependentUpon>FRMIngredienteBuscar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FRMIngredienteLista.resx">
+      <DependentUpon>FRMIngredienteLista.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FRMIngredienteRegistrar.resx">
+      <DependentUpon>FRMIngredienteRegistrar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FRMIniciarSesion.resx">
+      <DependentUpon>FRMIniciarSesion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FRMInicio.resx">
+      <DependentUpon>FRMInicio.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FRMMenuPrincipal.resx">
+      <DependentUpon>FRMMenuPrincipal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FRMModificarPassword.resx">
+      <DependentUpon>FRMModificarPassword.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FRMPedidosLista.resx">
+      <DependentUpon>FRMPedidosLista.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FRMPersonaBuscar.resx">
       <DependentUpon>FRMPersonaBuscar.cs</DependentUpon>
@@ -246,6 +381,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FRMPersonaRegistrar.resx">
       <DependentUpon>FRMPersonaRegistrar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FRMProductoBuscar.resx">
+      <DependentUpon>FRMProductoBuscar.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FRMProductoLista.resx">
       <DependentUpon>FRMProductoLista.cs</DependentUpon>
@@ -261,6 +399,18 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FRMProveedorRegistrar.resx">
       <DependentUpon>FRMProveedorRegistrar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FRMRecetaLista.resx">
+      <DependentUpon>FRMRecetaLista.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FRMRecetaRegistrar.resx">
+      <DependentUpon>FRMRecetaRegistrar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FRMUsuarioLista.resx">
+      <DependentUpon>FRMUsuarioLista.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FRMUsuarioRegistrar.resx">
+      <DependentUpon>FRMUsuarioRegistrar.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -363,6 +513,39 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\icProducto.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icUsuario.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icMenu.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icIngrediente.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icLlave.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icIniciarSesion.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icActualizarPassword.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icCerrarSesion.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icConfiguracion.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icInicio.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icReceta.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icCamion.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

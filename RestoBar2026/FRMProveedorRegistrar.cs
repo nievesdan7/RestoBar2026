@@ -145,6 +145,7 @@ namespace RestoBar2026
         {
             if (this.modificar)
             {
+                LBLAgregarPersona.Enabled = false;
                 JalarDatos();
                 BTNGrabar.Text = "&Modificar";
                 this.Text = "Modificar " + nombreMin;
@@ -153,6 +154,7 @@ namespace RestoBar2026
             }
             else
             {
+                LBLAgregarPersona.Enabled = true;
                 LimpiarCasillas();
                 BTNGrabar.Text = "&Guardar";
                 this.Text = "Registrar " + nombreMin;
@@ -402,6 +404,8 @@ namespace RestoBar2026
             }
         }
         #endregion
+
+        
     }
 
 }

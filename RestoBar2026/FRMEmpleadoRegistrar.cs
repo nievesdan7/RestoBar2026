@@ -75,9 +75,16 @@ namespace RestoBar2026
             }
             else 
             {
-                MessageBox.Show("Seleccione una persona", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                LBLAgregarPersona.Focus();
-                respuesta = false;
+                if (modificar)
+                {
+                    respuesta = true;
+                }
+                else {
+                    MessageBox.Show("Seleccione una persona", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    LBLAgregarPersona.Focus();
+                    respuesta = false;
+                }
+                      
             }
                  
 
@@ -123,7 +130,7 @@ namespace RestoBar2026
             TXTCorreoElectronico.Text = persona.capscorele;
 
             SWBEstado.Value = empleado.caelestemp;
-            CMBTipoEmpleado.SelectedValue = empleado.caeltipemp;
+            CMBTipoEmpleado.Text = empleado.caeltipemp;
             DTIFechaIngreso.Value = empleado.caelfecing;
             DTIFechaSalida.Value = empleado.caelfecsal;
             DINSalario.Value = (Double)empleado.caelsalemp;
@@ -136,6 +143,7 @@ namespace RestoBar2026
         {
             if (this.modificar)
             {
+                LBLAgregarPersona.Enabled = false;
                 JalarDatos();
                 BTNGrabar.Text = "&Modificar";
                 this.Text = "Modificar " + nombreMin;
@@ -144,6 +152,7 @@ namespace RestoBar2026
             }
             else
             {
+                LBLAgregarPersona.Enabled = true;
                 LimpiarCasillas();
                 BTNGrabar.Text = "&Guardar";
                 this.Text = "Registrar " + nombreMin;
@@ -252,7 +261,7 @@ namespace RestoBar2026
                 }
 
                 empleado.caelestemp = SWBEstado.Value;
-                empleado.caeltipemp = CMBTipoEmpleado.SelectedValue.ToString();
+                empleado.caeltipemp = CMBTipoEmpleado.Text;
                 empleado.caelfecing = DTIFechaIngreso.Value;
                 empleado.caelfecsal = DTIFechaSalida.Value;
                 empleado.caelsalemp = (decimal)DINSalario.Value;

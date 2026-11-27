@@ -49,15 +49,8 @@ namespace RestoBar2026
             {
                 DTGLista.Rows.Add();
 
-                if (a.capsestper)
-                {
-                    if (DTGLista.Rows.Count % 2 == 0)
-                    {
-                        DTGLista.Rows[DTGLista.Rows.Count - 1].DefaultCellStyle.BackColor = Color.LightSkyBlue;
-                    }
-                }
-                else
-                {
+                if (!a.capsestper)
+                {                    
                     DTGLista.Rows[DTGLista.Rows.Count - 1].DefaultCellStyle.BackColor = Color.Salmon;
                 }
 
