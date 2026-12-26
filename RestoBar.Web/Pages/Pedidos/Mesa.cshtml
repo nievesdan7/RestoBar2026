@@ -21,6 +21,10 @@
         <a class="boton" asp-page="/Pedidos/Nuevo" asp-route-mesa="@Model.Mesa.Codigo">Nuevo pedido</a>
     }
 </div>
+@if (TempData["Recibo"] is string[] pagados)
+{
+    <p class="recibo-listo"><a class="boton" href="@Url.Page("/Imprimir/Recibo")@Model.ConsultaRecibo(pagados)">Imprimir recibo</a></p>
+}
 @if (Model.Pedidos.Count == 0)
 {
     <p class="vacio">Esta mesa no tiene pedidos abiertos.</p>
@@ -35,7 +39,7 @@
 {
     <form method="post" asp-page-handler="Cobrar" class="formulario zona-aparte">
         <h2>Cobrar</h2>
-        <p>Para dividir la cuenta, cobra una parte y después el resto.</p>
+        <p>Para dividir la cuenta, cobra una parte y después el resto. <a href="@Url.Page("/Imprimir/Recibo")@Model.ConsultaRecibo(Model.Pedidos.Select(p => p.Codigo))">Imprimir la cuenta</a></p>
         <input type="hidden" asp-for="Cobro.Debe" />
         <fieldset>
             <label class="opcion"><input asp-for="Cobro.Metodo" type="radio" value="@MetodoPago.Efectivo" /> <strong>Efectivo</strong></label>

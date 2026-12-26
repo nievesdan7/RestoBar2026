@@ -1,0 +1,45 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Impresoras térmicas";
+    ViewData["Marcador"] = "Nombre o dirección";
+    ViewData["Vacio"] = "No hay térmicas registradas. Las comandas y recibos se imprimen desde el navegador.";
+}
+<div class="titulo titulo-con-accion">
+    <div>
+        <h1>Impresoras térmicas</h1>
+        <p>Solo para imprimir directo, sin ventana del navegador. Una impresora normal no se registra aquí.</p>
+    </div>
+    <a class="boton" href="/Impresoras/Editar">Nueva impresora</a>
+</div>
+@if (Model.Tabla.Total > 0 || Model.Tabla.Buscar != "")
+{
+    <partial name="_Buscador" model="Model.Tabla" />
+}
+@if (Model.Tabla.Total > 0)
+{
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th ordenar="nombre" tabla="Model.Tabla">Nombre</th>
+                <th ordenar="destino" tabla="Model.Tabla">Imprime</th>
+                <th scope="col">Conexión</th>
+                <th ordenar="estado" tabla="Model.Tabla">Estado</th>
+                <td></td>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var i in Model.Tabla.Filas)
+            {
+                <tr>
+                    <td class="principal">@i.Nombre</td>
+                    <td data-titulo="Imprime">@(i.Destino == Impresora.Cocina ? "Comandas" : "Recibos")</td>
+                    <td data-titulo="Conexión">@(i.Conexion == Impresora.Red ? $"Red, {i.Direccion}" : $"Windows, {i.Direccion}")</td>
+                    <td data-titulo="Estado"><partial name="_Estado" model="i.Activa" /></td>
+                    <td class="accion"><a asp-page="/Impresoras/Editar" asp-route-codigo="@i.Codigo" aria-label="Modificar @i.Nombre">Modificar</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+<partial name="_Paginas" model="Model.Tabla" />

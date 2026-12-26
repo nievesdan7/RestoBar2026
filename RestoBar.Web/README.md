@@ -5,7 +5,7 @@ Página web del restobar para PC y celular. Está hecha con C# (ASP.NET Core, .N
 ## Instalar por primera vez
 
 1. **Visual Studio.** Abre *Visual Studio Installer > Modificar* y marca **Desarrollo de ASP.NET y web**.
-2. **Base de datos.** En pgAdmin crea una base de datos llamada `restobarweb`. Haz clic derecho sobre ella, elige *Query Tool*, abre `BaseDatos/01_estructura.sql` y ejecútalo. Después haz lo mismo con `BaseDatos/02_mesas_y_pedidos.sql`. Tu base anterior, `restobar2026`, no se toca.
+2. **Base de datos.** En pgAdmin crea una base de datos llamada `restobarweb`. Haz clic derecho sobre ella, elige *Query Tool*, abre `BaseDatos/01_estructura.sql` y ejecútalo. Después haz lo mismo con `BaseDatos/02_mesas_y_pedidos.sql` y con `BaseDatos/03_negocio_e_impresoras.sql`. Tu base anterior, `restobar2026`, no se toca.
 3. **Proyecto.** Abre `RestoBar.Web/RestoBar.Web.slnx` en Visual Studio.
 4. **Contraseña de PostgreSQL.** Clic derecho en el proyecto `RestoBar.Web`, *Administrar secretos de usuario*, y pega esto con tu contraseña:
 
@@ -42,7 +42,7 @@ La conexión dentro del local usa HTTP, sin cifrar. Por eso el wifi del personal
 | `wwwroot/css/tema.css` | Colores, letras y bordes de toda la página |
 | `Program.cs` | Arranque: conexión, permisos y orden de cada solicitud |
 
-**Cambiar el estilo:** edita `wwwroot/css/tema.css`. El nombre del negocio está en `appsettings.json`.
+**Cambiar el estilo:** edita `wwwroot/css/tema.css`. El nombre del local se cambia en la página, en *Ajustes > Local*.
 
 **Agregar un módulo:** crea su carpeta en `Modulos/` y en `Pages/`, agrega su línea en `Comun/CatalogoModulos.cs` para que salga en el menú, y declara su permiso en `Program.cs`.
 
@@ -66,6 +66,20 @@ Nada se borra: se inhabilita. Así los pedidos antiguos conservan sus productos.
 La mesa queda libre cuando todo está entregado y pagado. Solo el administrador puede anular un pago, desde *Historial*.
 
 Un producto que se prepara pero no tiene receta también se puede pedir, y en ese caso no descuenta nada.
+
+## Imprimir comandas y recibos
+
+**Datos del local.** En *Ajustes > Local* el administrador escribe nombre, dirección, teléfono, NIT y el mensaje final. Lo que quede vacío no sale en el recibo.
+
+**Con una impresora normal o en PDF.** Abre la cuenta, el recibo o la comanda y pulsa *Imprimir o guardar en PDF*. En la ventana del navegador elige tu impresora, o *Guardar como PDF*. No hay que registrar nada en la página.
+
+- **Comanda:** el enlace está en cada pedido de la mesa. No lleva precios.
+- **Cuenta:** en la mesa, junto al cobro. Muestra lo que falta pagar.
+- **Recibo:** el botón aparece después de cobrar, y también en *Historial*, dentro de cada pedido.
+
+Si el navegador agrega la fecha y la dirección de la página en los bordes, desmarca *Encabezados y pies de página* en esa ventana.
+
+**Con una térmica, directo.** *Esta parte todavía no se probó con una impresora real.* Se registra en *Ajustes > Impresoras*, por cable de red o instalada en la PC servidor. Las de *Comandas* imprimen solas al enviar cada pedido, aunque el mesero esté en su celular. Las de *Recibos* imprimen con el botón *Enviar a la térmica*. Al comprarla, comprueba que sea compatible con **ESC/POS** y usa *Imprimir prueba*. Si está apagada, el pedido se guarda igual y se avisa.
 
 ## Para la defensa
 
@@ -98,3 +112,9 @@ Un producto que se prepara pero no tiene receta también se puede pedir, y en es
 **¿Qué pasa con el stock al cancelar?** Se devuelve exactamente lo descontado, que quedó anotado en `aconsum`, aunque la receta haya cambiado después.
 
 **¿Por qué el precio está en `apeddet` si ya está en `aproduc`?** Porque el precio del producto puede cambiar y las ventas antiguas deben conservar el que se cobró.
+
+**¿Por qué el recibo sale igual en papel, PDF y térmica?** `Documentos.cs` arma una lista de líneas (`Ticket`) sin decidir cómo se imprimen. La página las muestra como HTML y `EscPos.cs` las convierte para la térmica.
+
+**¿Qué es ESC/POS?** El lenguaje de las impresoras térmicas. Son bytes: por ejemplo, 27 y 64 la reinician, y 29 y 86 cortan el papel. La página los envía desde la PC servidor por la red (puerto 9100) o por la cola de impresión de Windows.
+
+**¿El recibo es una factura?** No, y lo dice al final. Una factura legal requiere conectarse con Impuestos Nacionales, que está fuera de este proyecto.

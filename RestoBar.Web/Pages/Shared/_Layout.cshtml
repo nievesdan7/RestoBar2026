@@ -13,7 +13,7 @@
 <partial name="_Cabecera" />
 <body>
     <header class="barra">
-        <a class="marca" href="/">@Configuracion["Negocio:Nombre"]</a>
+        <a class="marca" href="/">@await Negocio.NombreAsync()</a>
         @if (conMenu)
         {
             <nav class="menu" aria-label="Principal">

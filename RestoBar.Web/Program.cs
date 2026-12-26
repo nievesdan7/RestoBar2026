@@ -6,8 +6,10 @@ using Microsoft.AspNetCore.Authorization;
 using Npgsql;
 using RestoBar.Web.Comun;
 using RestoBar.Web.Modulos.Categorias;
+using RestoBar.Web.Modulos.Impresion;
 using RestoBar.Web.Modulos.Ingredientes;
 using RestoBar.Web.Modulos.Mesas;
+using RestoBar.Web.Modulos.Negocio;
 using RestoBar.Web.Modulos.Pedidos;
 using RestoBar.Web.Modulos.Productos;
 using RestoBar.Web.Modulos.Recetas;
@@ -42,6 +44,10 @@ builder.Services.AddSingleton<RecetaRepositorio>();
 builder.Services.AddSingleton<MesaRepositorio>();
 builder.Services.AddSingleton<PedidoRepositorio>();
 builder.Services.AddSingleton<PagoRepositorio>();
+builder.Services.AddSingleton<NegocioRepositorio>();
+builder.Services.AddSingleton<ImpresoraRepositorio>();
+builder.Services.AddSingleton<ServicioImpresion>();
+builder.Services.AddSingleton<Documentos>();
 
 // --- Inicio de sesión y permisos ---------------------------------------
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -67,9 +73,12 @@ builder.Services.AddAuthorization(o =>
 builder.Services.AddRazorPages(o =>
 {
     // Permiso de cada módulo, por carpeta
-    foreach (string carpeta in new[] { "/Usuarios", "/Productos", "/Categorias", "/Ingredientes", "/Recetas", "/Mesas" })
+    string[] soloAdministrador =
+        ["/Usuarios", "/Productos", "/Categorias", "/Ingredientes", "/Recetas", "/Mesas", "/Negocio", "/Impresoras"];
+    foreach (string carpeta in soloAdministrador)
         o.Conventions.AuthorizeFolder(carpeta, "SoloAdministrador");
     o.Conventions.AuthorizeFolder("/Pedidos", "Personal");
+    o.Conventions.AuthorizeFolder("/Imprimir", "Personal");
 })
 .AddMvcOptions(o =>
 {

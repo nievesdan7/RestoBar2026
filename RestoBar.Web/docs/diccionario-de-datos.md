@@ -262,3 +262,31 @@ Detalle de cada compra; cada línea es un ingrediente o un producto.
 | `cacdcancom` | numeric(12,2) | Sí | Cantidad comprada |
 | `cacdpreuni` | numeric(12,4) | Sí | Precio de compra por unidad |
 | `cacdfeccre` | timestamp | Sí | Fecha de creación |
+
+## `anegoci`
+
+Datos del local que salen en los recibos; tiene una sola fila.
+
+| Columna | Tipo | Obligatorio | Descripción |
+|---|---|---|---|
+| `pangcodneg` | integer | Sí | Siempre 1 |
+| `cangnomneg` | varchar(60) | Sí | Nombre del local |
+| `cangdirneg` | varchar(150) | Sí | Dirección; vacía no sale en el recibo |
+| `cangtelneg` | varchar(50) | Sí | Teléfono; vacío no sale en el recibo |
+| `cangnitneg` | varchar(30) | Sí | NIT; vacío no sale en el recibo |
+| `cangpieneg` | varchar(150) | Sí | Mensaje al final del recibo |
+
+## `aimpres`
+
+Impresoras térmicas para imprimir directo, sin ventana del navegador.
+
+| Columna | Tipo | Obligatorio | Descripción |
+|---|---|---|---|
+| `paimcodimp` | varchar(25) | Sí | Código de la impresora |
+| `caimnomimp` | varchar(50) | Sí | Nombre visible, por ejemplo Cocina |
+| `caimdesimp` | varchar(10) | Sí | Qué imprime: COCINA comandas, CAJA recibos |
+| `caimtipcon` | varchar(10) | Sí | Conexión: RED por cable de red, WINDOWS instalada en la PC servidor |
+| `caimdirimp` | varchar(150) | Sí | Dirección IP si es de RED, o su nombre en Windows |
+| `caimpueimp` | integer | Sí | Puerto de red, normalmente 9100 |
+| `caimcolimp` | integer | Sí | Letras por línea: 48 para papel de 80 mm, 32 para 58 mm |
+| `caimestimp` | boolean | Sí | Estado: true habilitada, false inhabilitada |

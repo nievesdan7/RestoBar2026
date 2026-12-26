@@ -1,0 +1,9 @@
+@page "{codigo}"
+@model ComandaModel
+@{
+    ViewData["Title"] = Model.Ticket.Nombre;
+}
+<partial name="_Vista" model="Model" />
+@section Scripts {
+    <script src="~/js/imprimir.js" asp-append-version="true"></script>
+}

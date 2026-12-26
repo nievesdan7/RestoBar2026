@@ -1,0 +1,24 @@
+@model VistaDeTicket
+<div class="ticket-botones">
+    <button type="button" class="boton" data-imprimir>Imprimir o guardar en PDF</button>
+    @if (Model.HayTermica)
+    {
+        <form method="post">
+            <button class="boton boton-suave">Enviar a la térmica</button>
+        </form>
+    }
+    <a href="/Pedidos">Volver a las mesas</a>
+</div>
+<div class="ticket">
+    @foreach (var l in Model.Ticket.Lineas)
+    {
+        if (l.Estilo == Estilo.Separador)
+        {
+            <hr />
+        }
+        else
+        {
+            <p class="ticket-@l.Estilo.ToString().ToLowerInvariant()"><span>@l.Texto</span>@if (l.Derecha != "") {<span class="ticket-derecha">@l.Derecha</span>}</p>
+        }
+    }
+</div>

@@ -16,6 +16,7 @@
     {
         <p class="observacion">@Model.Observacion</p>
     }
+    <p class="pedido-dato"><a asp-page="/Imprimir/Comanda" asp-route-codigo="@Model.Codigo">Imprimir comanda</a></p>
     @if (Model.Estado == EstadoPedido.EnPreparacion)
     {
         <form method="post" class="pedido-botones">

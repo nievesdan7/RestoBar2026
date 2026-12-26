@@ -72,7 +72,10 @@ public class PedidoRepositorio(NpgsqlDataSource bd)
     public async Task<Pedido?> BuscarAsync(string codigo) =>
         (await TraerAsync("where p.papecodped = @valor", codigo)).FirstOrDefault();
 
-    async Task<List<Pedido>> TraerAsync(string filtro, string valor)
+    public Task<List<Pedido>> VariosAsync(string[] codigos) =>
+        TraerAsync("where p.papecodped = any(@valor)", codigos);
+
+    async Task<List<Pedido>> TraerAsync(string filtro, object valor)
     {
         var pedidos = new List<Pedido>();
         await using var cn = await bd.OpenConnectionAsync();
@@ -130,7 +133,8 @@ public class PedidoRepositorio(NpgsqlDataSource bd)
     /// </summary>
     /// <param name="envio">Clave que identifica este envío. Repetirla devuelve el pedido ya creado.</param>
     /// <param name="cantidades">Código de producto y cuántos. El precio sale de la base, nunca del celular.</param>
-    public async Task CrearAsync(string mesa, string usuario, Guid envio, string? observacion, Dictionary<string, int> cantidades)
+    /// <returns>El código del pedido, o null si este envío ya estaba registrado.</returns>
+    public async Task<string?> CrearAsync(string mesa, string usuario, Guid envio, string? observacion, Dictionary<string, int> cantidades)
     {
         if (cantidades.Count == 0) throw new ReglaException("Elige al menos un producto.");
         if (cantidades.Values.Any(c => c is < 1 or > 99)) throw new ReglaException("Cada cantidad debe ser de 1 a 99.");
@@ -144,7 +148,7 @@ public class PedidoRepositorio(NpgsqlDataSource bd)
         await using (var cmd = new NpgsqlCommand("select exists (select 1 from apedido where capeclaenv = @envio)", cn, tx))
         {
             cmd.Parameters.AddWithValue("envio", envio.ToString());
-            if ((bool)(await cmd.ExecuteScalarAsync())!) return;
+            if ((bool)(await cmd.ExecuteScalarAsync())!) return null;
         }
 
         await BloquearStockAsync(cn, tx);
@@ -236,7 +240,7 @@ public class PedidoRepositorio(NpgsqlDataSource bd)
         }
         catch (PostgresException ex) when (ex.ConstraintName == "uq_apedido_envio")
         {
-            return; // el mismo envío llegó dos veces a la vez y el otro ya lo guardó
+            return null; // el mismo envío llegó dos veces a la vez y el otro ya lo guardó
         }
 
         foreach (var p in productos)
@@ -274,6 +278,7 @@ public class PedidoRepositorio(NpgsqlDataSource bd)
         // 5. Descontar
         await MoverStockAsync(cn, tx, codigo, "-");
         await tx.CommitAsync();
+        return codigo;
     }
 
     // ----- Entregar y cancelar ---------------------------------------------

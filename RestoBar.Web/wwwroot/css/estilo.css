@@ -31,7 +31,7 @@ ul { list-style: none; margin: 0; padding: 0; }
     color: var(--sobre-marca);
 }
 .barra a { color: inherit; text-decoration: none; }
-.marca { font-size: 1.35rem; font-weight: 700; }
+.marca { flex: 0 1 auto; min-width: 5rem; font-size: 1.35rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .menu { display: flex; align-self: stretch; }
 .menu a { display: flex; align-items: center; padding: 0 .9rem; min-height: 48px; border-bottom: 3px solid transparent; }
 .menu a:hover { background: var(--marca-fuerte); }
@@ -138,6 +138,7 @@ legend { margin-bottom: .75rem; padding: 0; font: 700 1.25rem/1.2 var(--letra-ti
 .opcion strong { display: block; }
 .opcion:has(:checked) { border-color: var(--marca); box-shadow: inset 0 0 0 1px var(--marca); }
 .formulario:not(:has(#por-unidad:checked)) .solo-por-unidad,
+.formulario:not(:has(#por-red:checked)) .solo-por-red,
 .formulario:not(:has(#con-qr:checked)) .solo-con-qr { display: none; }
 .foto { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
 .foto img { border-radius: var(--redondeo); object-fit: cover; }
@@ -241,6 +242,25 @@ legend { margin-bottom: .75rem; padding: 0; font: 700 1.25rem/1.2 var(--letra-ti
 .observaciones { margin-bottom: 1rem; }
 .enviar { position: sticky; bottom: 0; display: flex; align-items: center; gap: 1rem; padding: .75rem 0; background: var(--fondo); border-top: 1px solid var(--borde); }
 .enviar output { margin-left: auto; font: 700 1.3rem/1 var(--letra-titulos); }
+
+/* Comandas y recibos: 72 mm es lo que imprime una térmica de 80 mm */
+.ticket-botones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.ticket { width: 72mm; max-width: 100%; padding: 4mm; background: #fff; color: #000; font: 11pt/1.35 var(--letra-texto); overflow-wrap: anywhere; }
+.ticket p { display: flex; justify-content: space-between; gap: 3mm; }
+.ticket hr { margin: 2mm 0; border: 0; border-top: 1px dashed #000; }
+.ticket .ticket-derecha { flex: none; font-variant-numeric: tabular-nums; }
+.ticket .ticket-negrita { font-weight: 700; }
+.ticket .ticket-centrado, .ticket .ticket-titulo { justify-content: center; text-align: center; }
+.ticket .ticket-titulo { font-size: 17pt; font-weight: 700; line-height: 1.2; }
+.recibo-listo { margin-bottom: 1.25rem; }
+.pie .boton { margin: 0 .5rem .5rem 0; }
+@media print {
+    @page { margin: 4mm; }
+    body { background: none; }
+    .barra, .pestanas, .aviso, .ticket-botones { display: none !important; }
+    .contenido { max-width: none; margin: 0; padding: 0; }
+    .ticket { padding: 0; }
+}
 
 /* Pantalla de ingreso */
 .ingreso { display: grid; grid-template-columns: 1.1fr 1fr; min-height: 100vh; min-height: 100dvh; }

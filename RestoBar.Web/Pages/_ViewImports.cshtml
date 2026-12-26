@@ -1,8 +1,10 @@
 @using RestoBar.Web.Comun
 @using Microsoft.AspNetCore.Mvc.Rendering
 @using RestoBar.Web.Modulos.Categorias
+@using RestoBar.Web.Modulos.Impresion
 @using RestoBar.Web.Modulos.Ingredientes
 @using RestoBar.Web.Modulos.Mesas
+@using RestoBar.Web.Modulos.Negocio
 @using RestoBar.Web.Modulos.Pedidos
 @using RestoBar.Web.Modulos.Productos
 @using RestoBar.Web.Modulos.Recetas
@@ -10,4 +12,4 @@
 @namespace RestoBar.Web.Pages
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @addTagHelper *, RestoBar.Web
-@inject IConfiguration Configuracion
+@inject NegocioRepositorio Negocio
