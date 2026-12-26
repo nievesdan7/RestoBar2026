@@ -5,7 +5,7 @@ Página web del restobar para PC y celular. Está hecha con C# (ASP.NET Core, .N
 ## Instalar por primera vez
 
 1. **Visual Studio.** Abre *Visual Studio Installer > Modificar* y marca **Desarrollo de ASP.NET y web**.
-2. **Base de datos.** En pgAdmin crea una base de datos llamada `restobarweb`. Haz clic derecho sobre ella, elige *Query Tool*, abre `BaseDatos/01_estructura.sql` y ejecútalo. Después haz lo mismo con `BaseDatos/02_mesas_y_pedidos.sql` y con `BaseDatos/03_negocio_e_impresoras.sql`. Tu base anterior, `restobar2026`, no se toca.
+2. **Base de datos.** En pgAdmin crea una base de datos llamada `restobarweb`. Haz clic derecho sobre ella, elige *Query Tool*, abre `BaseDatos/01_estructura.sql` y ejecútalo. Después haz lo mismo con `02_mesas_y_pedidos.sql`, `03_negocio_e_impresoras.sql` y `04_compras.sql`, en ese orden. Tu base anterior, `restobar2026`, no se toca.
 3. **Proyecto.** Abre `RestoBar.Web/RestoBar.Web.slnx` en Visual Studio.
 4. **Contraseña de PostgreSQL.** Clic derecho en el proyecto `RestoBar.Web`, *Administrar secretos de usuario*, y pega esto con tu contraseña:
 
@@ -67,6 +67,16 @@ La mesa queda libre cuando todo está entregado y pagado. Solo el administrador 
 
 Un producto que se prepara pero no tiene receta también se puede pedir, y en ese caso no descuenta nada.
 
+## Registrar una compra
+
+1. **Proveedores:** en *Compras > Proveedores* crea a quién le compras.
+2. **Compras:** pulsa *Nueva compra*, elige el proveedor y agrega una línea por cada ingrediente o producto. Escribe la cantidad y lo que pagaste por toda la línea, como sale en la factura.
+3. Al guardar, el stock aumenta solo. Puedes escribir kilos o litros: se convierten a gramos o mililitros.
+
+Un plato que *Se prepara* no aparece en la lista, porque lo que se compra son sus ingredientes.
+
+**Si la registraste mal**, ábrela y pulsa *Anular compra*: resta lo que había sumado. Si ya se vendió una parte y el stock no alcanza para restarlo, no se puede anular. En ese caso corrige el stock desde el ingrediente o el producto.
+
 ## Imprimir comandas y recibos
 
 **Datos del local.** En *Ajustes > Local* el administrador escribe nombre, dirección, teléfono, NIT y el mensaje final. Lo que quede vacío no sale en el recibo.
@@ -112,6 +122,12 @@ Si el navegador agrega la fecha y la dirección de la página en los bordes, des
 **¿Qué pasa con el stock al cancelar?** Se devuelve exactamente lo descontado, que quedó anotado en `aconsum`, aunque la receta haya cambiado después.
 
 **¿Por qué el precio está en `apeddet` si ya está en `aproduc`?** Porque el precio del producto puede cambiar y las ventas antiguas deben conservar el que se cobró.
+
+**¿Cómo aumenta el stock una compra?** `CompraRepositorio.CrearAsync` guarda la compra, su detalle y el aumento de stock en una sola transacción. Usa el mismo orden de bloqueos que los pedidos, así que se puede vender y comprar a la vez.
+
+**¿Por qué se guarda lo pagado y también el precio por unidad?** Porque el precio por gramo se redondea. 3000 gramos por Bs 100 son 0,0333 por gramo, y al multiplicar de vuelta darían Bs 99,90. El monto exacto está en `cacdsubtot`.
+
+**¿Por qué una compra se anula y no se borra?** Para que quede registro de lo que pasó. Al anularla solo cambia su estado (`cacmestcom`) y se resta su stock.
 
 **¿Por qué el recibo sale igual en papel, PDF y térmica?** `Documentos.cs` arma una lista de líneas (`Ticket`) sin decidir cómo se imprimen. La página las muestra como HTML y `EscPos.cs` las convierte para la térmica.
 

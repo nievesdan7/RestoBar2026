@@ -1,0 +1,37 @@
+@page "{codigo}"
+@model VerModel
+@{
+    var c = Model.Compra;
+    ViewData["Title"] = "Compra " + c.Numero;
+}
+<div class="titulo">
+    <h1>Compra @c.Numero</h1>
+    <p>@c.Proveedor, @c.Fecha.ToString("dd/MM/yyyy")@(c.Comprobante != "" ? $", factura o recibo {c.Comprobante}" : ""). <partial name="_EstadoCompra" model="c.Valida" /></p>
+    <p>La registró @c.Usuario el @c.Registrada.ToString("dd/MM/yyyy HH:mm").</p>
+</div>
+<div class="formulario">
+    <ul class="lineas">
+        @foreach (var l in c.Lineas)
+        {
+            var (precio, por) = l.Precio;
+            <li>
+                <span>@l.Articulo</span>
+                <span class="suave">@Formato.Cantidad(l.Cantidad) @Ingrediente.Abreviatura(l.Unidad), a @Formato.Dinero(precio) por @por</span>
+                <span class="monto">@Formato.Dinero(l.Subtotal)</span>
+            </li>
+        }
+        <li class="suma"><span>Total</span> <span class="monto">@Formato.Dinero(c.Total)</span></li>
+    </ul>
+</div>
+@if (c.Valida)
+{
+    <form method="post" asp-page-handler="Anular" class="formulario zona-aparte">
+        <h2>¿Se registró mal?</h2>
+        <p>Al anularla, el stock que sumó se resta. La compra queda en la lista como anulada.</p>
+        <button class="boton boton-suave" data-confirmar="¿Anular la compra @c.Numero y restar su stock?">Anular compra</button>
+    </form>
+}
+<p class="pie"><a href="/Compras">Volver a compras</a></p>
+@section Scripts {
+    <script src="~/js/confirmar.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,41 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Proveedores";
+    ViewData["Marcador"] = "Nombre, NIT, contacto o teléfono";
+    ViewData["Vacio"] = "Todavía no hay proveedores. Crea a quién le compras.";
+}
+<div class="titulo titulo-con-accion">
+    <h1>Proveedores</h1>
+    <a class="boton" href="/Proveedores/Editar">Nuevo proveedor</a>
+</div>
+<partial name="_Buscador" model="Model.Tabla" />
+@if (Model.Tabla.Total > 0)
+{
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th ordenar="nombre" tabla="Model.Tabla">Nombre</th>
+                <th scope="col">NIT</th>
+                <th ordenar="contacto" tabla="Model.Tabla">Contacto</th>
+                <th scope="col">Teléfono</th>
+                <th ordenar="estado" tabla="Model.Tabla">Estado</th>
+                <td></td>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model.Tabla.Filas)
+            {
+                <tr>
+                    <td class="principal">@p.Nombre</td>
+                    <td data-titulo="NIT">@(p.Nit == "" ? "–" : p.Nit)</td>
+                    <td data-titulo="Contacto">@(p.Contacto == "" ? "–" : p.Contacto)</td>
+                    <td data-titulo="Teléfono">@(p.Telefono == "" ? "–" : p.Telefono)</td>
+                    <td data-titulo="Estado"><partial name="_Estado" model="p.Activo" /></td>
+                    <td class="accion"><a asp-page="/Proveedores/Editar" asp-route-codigo="@p.Codigo" aria-label="Modificar @p.Nombre">Modificar</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+<partial name="_Paginas" model="Model.Tabla" />

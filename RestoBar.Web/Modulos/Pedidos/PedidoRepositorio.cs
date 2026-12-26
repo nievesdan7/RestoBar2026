@@ -151,7 +151,7 @@ public class PedidoRepositorio(NpgsqlDataSource bd)
             if ((bool)(await cmd.ExecuteScalarAsync())!) return null;
         }
 
-        await BloquearStockAsync(cn, tx);
+        await Bloqueo.StockAsync(cn, tx);
 
         await using (var cmd = new NpgsqlCommand("select camsestmes from amesas where pamscodmes = @mesa for share", cn, tx))
         {
@@ -299,7 +299,7 @@ public class PedidoRepositorio(NpgsqlDataSource bd)
     {
         await using var cn = await bd.OpenConnectionAsync();
         await using var tx = await cn.BeginTransactionAsync();
-        await BloquearStockAsync(cn, tx);
+        await Bloqueo.StockAsync(cn, tx);
 
         // El bloqueo de la fila impide que dos personas lo cancelen a la vez y se devuelva doble
         await Bloqueo.FilaAsync(cn, tx, "apedido", "papecodped", codigo);
@@ -337,16 +337,6 @@ public class PedidoRepositorio(NpgsqlDataSource bd)
     }
 
     const string YaNoSePrepara = "Ese pedido ya no está en preparación.";
-
-    /// <summary>
-    /// Avisa que se va a modificar el stock. Sin esto, vender y modificar un producto al mismo
-    /// tiempo podría dejar a las dos operaciones esperándose una a la otra.
-    /// </summary>
-    static async Task BloquearStockAsync(NpgsqlConnection cn, NpgsqlTransaction tx)
-    {
-        await using var cmd = new NpgsqlCommand("lock table aproduc, aingred in row exclusive mode", cn, tx);
-        await cmd.ExecuteNonQueryAsync();
-    }
 
     /// <summary>Resta ("-") o devuelve ("+") lo anotado en aconsum para ese pedido.</summary>
     static async Task MoverStockAsync(NpgsqlConnection cn, NpgsqlTransaction tx, string pedido, string signo)

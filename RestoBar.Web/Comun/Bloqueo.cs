@@ -16,4 +16,14 @@ public static class Bloqueo
         cmd.Parameters.AddWithValue("codigo", codigo);
         await cmd.ExecuteNonQueryAsync();
     }
+
+    /// <summary>
+    /// Avisa que se va a modificar el stock. Sin esto, vender y modificar un producto al mismo
+    /// tiempo podría dejar a las dos operaciones esperándose una a la otra.
+    /// </summary>
+    public static async Task StockAsync(NpgsqlConnection cn, NpgsqlTransaction tx)
+    {
+        await using var cmd = new NpgsqlCommand("lock table aproduc, aingred in row exclusive mode", cn, tx);
+        await cmd.ExecuteNonQueryAsync();
+    }
 }

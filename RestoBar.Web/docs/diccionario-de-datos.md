@@ -82,7 +82,7 @@ Proveedores.
 | Columna | Tipo | Obligatorio | Descripción |
 |---|---|---|---|
 | `papvcodpro` | varchar(25) | Sí | Código del proveedor |
-| `fapvcodper` | varchar(25) | Sí | Persona que es el proveedor. Apunta a `aperson` |
+| `fapvcodper` | varchar(25) | No | Persona que es el proveedor; vacío si es una empresa. Apunta a `aperson` |
 | `capvestpro` | boolean | No | Estado: true habilitado, false inhabilitado |
 | `capvrazsoc` | varchar(50) | No | Razón social |
 | `capvnitpro` | varchar(50) | No | NIT |
@@ -248,6 +248,7 @@ Compras a proveedores.
 | `cacmestcom` | boolean | Sí | Estado: true válida, false anulada |
 | `cacmfeccre` | timestamp | Sí | Fecha de creación |
 | `cacmfecmod` | timestamp | Sí | Fecha de última modificación |
+| `cacmclaenv` | varchar(36) | No | Clave única de cada envío, para no registrar dos veces la misma compra |
 
 ## `acomdet`
 
@@ -259,9 +260,10 @@ Detalle de cada compra; cada línea es un ingrediente o un producto.
 | `facdcodcom` | varchar(25) | Sí | Compra a la que pertenece. Apunta a `acompra` |
 | `facdcoding` | varchar(25) | No | Ingrediente comprado; vacío si la línea es de un producto. Apunta a `aingred` |
 | `facdcodpro` | varchar(25) | No | Producto comprado; vacío si la línea es de un ingrediente. Apunta a `aproduc` |
-| `cacdcancom` | numeric(12,2) | Sí | Cantidad comprada |
+| `cacdcancom` | numeric(12,2) | Sí | Cantidad comprada, en la unidad del ingrediente o en unidades del producto |
 | `cacdpreuni` | numeric(12,4) | Sí | Precio de compra por unidad |
 | `cacdfeccre` | timestamp | Sí | Fecha de creación |
+| `cacdsubtot` | numeric(12,2) | Sí | Monto pagado por la línea |
 
 ## `anegoci`
 
