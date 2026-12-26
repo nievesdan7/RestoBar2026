@@ -1,0 +1,69 @@
+@page "{codigo?}"
+@model EditarModel
+@{
+    ViewData["Title"] = Model.EsNueva ? "Nueva impresora" : "Modificar impresora";
+}
+<div class="titulo">
+    <h1>@ViewData["Title"]</h1>
+    <p>Debe ser térmica y compatible con ESC/POS. Esta función todavía no se probó con una impresora real.</p>
+</div>
+<form method="post" class="formulario">
+    <div asp-validation-summary="ModelOnly" class="aviso aviso-mal" role="alert"></div>
+    <fieldset>
+        <div class="campo">
+            <label asp-for="Datos.Nombre">Nombre</label>
+            <input asp-for="Datos.Nombre" required maxlength="50" placeholder="Cocina" />
+            <span asp-validation-for="Datos.Nombre" class="error"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="Datos.Destino">Qué imprime</label>
+            <select asp-for="Datos.Destino">
+                <option value="@Impresora.Cocina">Comandas, al enviar cada pedido</option>
+                <option value="@Impresora.Caja">Cuentas y recibos</option>
+            </select>
+            <span asp-validation-for="Datos.Destino" class="error"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="Datos.Columnas">Ancho del papel</label>
+            <select asp-for="Datos.Columnas">
+                <option value="48">80 mm</option>
+                <option value="32">58 mm</option>
+            </select>
+            <span asp-validation-for="Datos.Columnas" class="error"></span>
+        </div>
+    </fieldset>
+    <fieldset>
+        <legend>Conexión</legend>
+        <label class="opcion">
+            <input asp-for="Datos.Conexion" type="radio" value="@Impresora.Red" id="por-red" />
+            <span><strong>Cable de red</strong> Conectada al router, con su propia dirección IP.</span>
+        </label>
+        <label class="opcion">
+            <input asp-for="Datos.Conexion" type="radio" value="@Impresora.Windows" />
+            <span><strong>Instalada en Windows</strong> Conectada por USB a la PC servidor.</span>
+        </label>
+        <div class="campo">
+            <label asp-for="Datos.Direccion">Dirección IP o nombre en Windows</label>
+            <input asp-for="Datos.Direccion" required maxlength="150" autocomplete="off" />
+            <span asp-validation-for="Datos.Direccion" class="error"></span>
+        </div>
+        <div class="campo solo-por-red">
+            <label asp-for="Datos.Puerto">Puerto</label>
+            <input asp-for="Datos.Puerto" type="number" min="1" max="65535" inputmode="numeric" />
+            <span asp-validation-for="Datos.Puerto" class="error"></span>
+        </div>
+    </fieldset>
+    <label class="casilla"><input asp-for="Datos.Activa" /> Habilitada</label>
+    <div class="acciones">
+        <button class="boton">Guardar</button>
+        <a href="/Impresoras">Cancelar</a>
+    </div>
+</form>
+@if (!Model.EsNueva)
+{
+    <form method="post" asp-page-handler="Probar" class="formulario zona-aparte">
+        <h2>Probar</h2>
+        <p>Imprime un ticket corto con los datos ya guardados.</p>
+        <button class="boton boton-suave">Imprimir prueba</button>
+    </form>
+}

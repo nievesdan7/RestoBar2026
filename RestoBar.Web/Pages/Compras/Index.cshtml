@@ -1,0 +1,41 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Compras";
+    ViewData["Marcador"] = "Número, proveedor, factura o artículo";
+    ViewData["Vacio"] = "Todavía no hay compras.";
+}
+<div class="titulo titulo-con-accion">
+    <h1>Compras</h1>
+    <a class="boton" href="/Compras/Nueva">Nueva compra</a>
+</div>
+<partial name="_Buscador" model="Model.Tabla" />
+@if (Model.Tabla.Total > 0)
+{
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th ordenar="fecha" tabla="Model.Tabla">Compra</th>
+                <th ordenar="proveedor" tabla="Model.Tabla">Proveedor</th>
+                <th scope="col">Factura o recibo</th>
+                <th ordenar="total" tabla="Model.Tabla" class="numero">Total</th>
+                <th ordenar="estado" tabla="Model.Tabla">Estado</th>
+                <td></td>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var c in Model.Tabla.Filas)
+            {
+                <tr>
+                    <td class="principal">@c.Numero <span class="suave">@c.Fecha.ToString("dd/MM/yyyy")</span></td>
+                    <td data-titulo="Proveedor">@c.Proveedor</td>
+                    <td data-titulo="Factura o recibo">@(c.Comprobante == "" ? "–" : c.Comprobante)</td>
+                    <td data-titulo="Total" class="numero">@Formato.Dinero(c.Total)</td>
+                    <td data-titulo="Estado"><partial name="_EstadoCompra" model="c.Valida" /></td>
+                    <td class="accion"><a asp-page="/Compras/Ver" asp-route-codigo="@c.Codigo" aria-label="Ver la compra @c.Numero">Ver</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+<partial name="_Paginas" model="Model.Tabla" />

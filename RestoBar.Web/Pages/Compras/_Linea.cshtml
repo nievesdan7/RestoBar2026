@@ -1,0 +1,46 @@
+@model LineaFormulario
+@{
+    // Los nombres se escriben a mano porque compra.js copia esta línea y cambia su número.
+    // "__Invariant" avisa que el navegador envía los decimales con punto: 2.5
+    string n = $"Datos.Lineas[{ViewData["Indice"]}]";
+    var articulos = (List<Articulo>)ViewData["Articulos"]!;
+    var invariante = System.Globalization.CultureInfo.InvariantCulture;
+}
+<div class="linea-compra">
+    <input type="hidden" name="Datos.Lineas.Index" value="@ViewData["Indice"]" />
+    <input type="hidden" name="__Invariant" value="@(n).Cantidad" />
+    <input type="hidden" name="__Invariant" value="@(n).Pagado" />
+    <label class="linea-articulo">
+        Artículo
+        <select name="@(n).Articulo" data-articulo>
+            <option value="">Elige uno</option>
+            @foreach (var grupo in articulos.GroupBy(a => a.EsIngrediente).OrderByDescending(g => g.Key))
+            {
+                <optgroup label="@(grupo.Key ? "Ingredientes" : "Productos por unidad")">
+                    @foreach (var a in grupo)
+                    {
+                        <option value="@a.Clave" data-unidad="@a.Unidad" selected="@(a.Clave == Model.Articulo)">@a.Nombre</option>
+                    }
+                </optgroup>
+            }
+        </select>
+    </label>
+    <label>
+        Cantidad
+        <input type="number" name="@(n).Cantidad" value="@Model.Cantidad?.ToString(invariante)" min="0" step="any" inputmode="decimal" />
+    </label>
+    <label>
+        Unidad
+        <select name="@(n).Unidad" data-unidades>
+            @foreach (var (clave, u) in UnidadCompra.Todas)
+            {
+                <option value="@clave" data-base="@u.Base" selected="@(clave == Model.Unidad)">@u.Nombre</option>
+            }
+        </select>
+    </label>
+    <label>
+        Pagado (Bs)
+        <input type="number" name="@(n).Pagado" value="@Model.Pagado?.ToString(invariante)" min="0" step="0.01" inputmode="decimal" data-pagado />
+    </label>
+    <button type="button" class="enlace" data-quitar>Quitar</button>
+</div>

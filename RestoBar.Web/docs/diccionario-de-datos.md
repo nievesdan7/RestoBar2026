@@ -82,7 +82,7 @@ Proveedores.
 | Columna | Tipo | Obligatorio | Descripción |
 |---|---|---|---|
 | `papvcodpro` | varchar(25) | Sí | Código del proveedor |
-| `fapvcodper` | varchar(25) | Sí | Persona que es el proveedor. Apunta a `aperson` |
+| `fapvcodper` | varchar(25) | No | Persona que es el proveedor; vacío si es una empresa. Apunta a `aperson` |
 | `capvestpro` | boolean | No | Estado: true habilitado, false inhabilitado |
 | `capvrazsoc` | varchar(50) | No | Razón social |
 | `capvnitpro` | varchar(50) | No | NIT |
@@ -248,6 +248,7 @@ Compras a proveedores.
 | `cacmestcom` | boolean | Sí | Estado: true válida, false anulada |
 | `cacmfeccre` | timestamp | Sí | Fecha de creación |
 | `cacmfecmod` | timestamp | Sí | Fecha de última modificación |
+| `cacmclaenv` | varchar(36) | No | Clave única de cada envío, para no registrar dos veces la misma compra |
 
 ## `acomdet`
 
@@ -259,6 +260,35 @@ Detalle de cada compra; cada línea es un ingrediente o un producto.
 | `facdcodcom` | varchar(25) | Sí | Compra a la que pertenece. Apunta a `acompra` |
 | `facdcoding` | varchar(25) | No | Ingrediente comprado; vacío si la línea es de un producto. Apunta a `aingred` |
 | `facdcodpro` | varchar(25) | No | Producto comprado; vacío si la línea es de un ingrediente. Apunta a `aproduc` |
-| `cacdcancom` | numeric(12,2) | Sí | Cantidad comprada |
+| `cacdcancom` | numeric(12,2) | Sí | Cantidad comprada, en la unidad del ingrediente o en unidades del producto |
 | `cacdpreuni` | numeric(12,4) | Sí | Precio de compra por unidad |
 | `cacdfeccre` | timestamp | Sí | Fecha de creación |
+| `cacdsubtot` | numeric(12,2) | Sí | Monto pagado por la línea |
+
+## `anegoci`
+
+Datos del local que salen en los recibos; tiene una sola fila.
+
+| Columna | Tipo | Obligatorio | Descripción |
+|---|---|---|---|
+| `pangcodneg` | integer | Sí | Siempre 1 |
+| `cangnomneg` | varchar(60) | Sí | Nombre del local |
+| `cangdirneg` | varchar(150) | Sí | Dirección; vacía no sale en el recibo |
+| `cangtelneg` | varchar(50) | Sí | Teléfono; vacío no sale en el recibo |
+| `cangnitneg` | varchar(30) | Sí | NIT; vacío no sale en el recibo |
+| `cangpieneg` | varchar(150) | Sí | Mensaje al final del recibo |
+
+## `aimpres`
+
+Impresoras térmicas para imprimir directo, sin ventana del navegador.
+
+| Columna | Tipo | Obligatorio | Descripción |
+|---|---|---|---|
+| `paimcodimp` | varchar(25) | Sí | Código de la impresora |
+| `caimnomimp` | varchar(50) | Sí | Nombre visible, por ejemplo Cocina |
+| `caimdesimp` | varchar(10) | Sí | Qué imprime: COCINA comandas, CAJA recibos |
+| `caimtipcon` | varchar(10) | Sí | Conexión: RED por cable de red, WINDOWS instalada en la PC servidor |
+| `caimdirimp` | varchar(150) | Sí | Dirección IP si es de RED, o su nombre en Windows |
+| `caimpueimp` | integer | Sí | Puerto de red, normalmente 9100 |
+| `caimcolimp` | integer | Sí | Letras por línea: 48 para papel de 80 mm, 32 para 58 mm |
+| `caimestimp` | boolean | Sí | Estado: true habilitada, false inhabilitada |

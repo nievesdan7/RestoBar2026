@@ -1,0 +1,48 @@
+@page "{codigo?}"
+@model EditarModel
+@{
+    ViewData["Title"] = Model.EsNuevo ? "Nuevo proveedor" : "Modificar proveedor";
+}
+<div class="titulo">
+    <h1>@ViewData["Title"]</h1>
+</div>
+<form method="post" class="formulario">
+    <div asp-validation-summary="ModelOnly" class="aviso aviso-mal" role="alert"></div>
+    <fieldset>
+        <div class="campo">
+            <label asp-for="Datos.Nombre">Nombre o empresa</label>
+            <input asp-for="Datos.Nombre" required maxlength="50" />
+            <span asp-validation-for="Datos.Nombre" class="error"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="Datos.Nit">NIT <i>(opcional)</i></label>
+            <input asp-for="Datos.Nit" maxlength="50" />
+            <span asp-validation-for="Datos.Nit" class="error"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="Datos.Contacto">Persona de contacto <i>(opcional)</i></label>
+            <input asp-for="Datos.Contacto" maxlength="100" />
+            <span asp-validation-for="Datos.Contacto" class="error"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="Datos.Telefono">Teléfono <i>(opcional)</i></label>
+            <input asp-for="Datos.Telefono" type="tel" maxlength="20" />
+            <span asp-validation-for="Datos.Telefono" class="error"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="Datos.Banco">Banco <i>(opcional)</i></label>
+            <input asp-for="Datos.Banco" maxlength="100" />
+            <span asp-validation-for="Datos.Banco" class="error"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="Datos.Cuenta">Número de cuenta <i>(opcional)</i></label>
+            <input asp-for="Datos.Cuenta" maxlength="50" />
+            <span asp-validation-for="Datos.Cuenta" class="error"></span>
+        </div>
+        <label class="casilla"><input asp-for="Datos.Activo" /> Habilitado</label>
+    </fieldset>
+    <div class="acciones">
+        <button class="boton">Guardar</button>
+        <a href="/Proveedores">Cancelar</a>
+    </div>
+</form>

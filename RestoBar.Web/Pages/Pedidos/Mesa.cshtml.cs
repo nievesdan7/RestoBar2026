@@ -24,6 +24,10 @@ public class MesaModel(PedidoRepositorio pedidos, PagoRepositorio pagos, MesaRep
     public DatosCobro Cobro { get; private set; } = new();
     public decimal Debe => Pedidos.Sum(p => p.Debe);
 
+    /// <summary>Un recibo puede reunir varios pedidos: ?pedido=uno&amp;pedido=dos</summary>
+    public string ConsultaRecibo(IEnumerable<string> codigos) =>
+        "?" + string.Join("&", codigos.Select(c => "pedido=" + Uri.EscapeDataString(c)));
+
     public async Task<IActionResult> OnGetAsync()
     {
         if (await mesas.BuscarAsync(Codigo) is not { } mesa) return RedirectToPage("/Pedidos/Index");
@@ -34,6 +38,7 @@ public class MesaModel(PedidoRepositorio pedidos, PagoRepositorio pagos, MesaRep
     }
 
     public Task<IActionResult> OnPostCobrarAsync(DatosCobro cobro) => HacerAsync(
-        () => pagos.CobrarMesaAsync(Codigo, User.Codigo(), cobro.Metodo ?? "", cobro.Monto ?? 0, cobro.Referencia, cobro.Debe),
+        async () => TempData["Recibo"] = await pagos.CobrarMesaAsync(
+            Codigo, User.Codigo(), cobro.Metodo ?? "", cobro.Monto ?? 0, cobro.Referencia, cobro.Debe),
         "El pago fue registrado.");
 }

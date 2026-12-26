@@ -50,6 +50,13 @@
         </ul>
     </div>
 }
+<p class="pie">
+    @if (p.Estado != EstadoPedido.Cancelado)
+    {
+        <a class="boton" asp-page="/Imprimir/Recibo" asp-route-pedido="@p.Codigo">@(p.Debe > 0 ? "Imprimir cuenta" : "Imprimir recibo")</a>
+    }
+    <a class="boton boton-suave" asp-page="/Imprimir/Comanda" asp-route-codigo="@p.Codigo">Imprimir comanda</a>
+</p>
 <p class="pie"><a asp-page="/Pedidos/Mesa" asp-route-codigo="@p.Mesa">Ir a @p.NombreMesa</a></p>
 @section Scripts {
     <script src="~/js/confirmar.js" asp-append-version="true"></script>

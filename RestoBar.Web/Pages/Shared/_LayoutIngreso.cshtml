@@ -3,7 +3,7 @@
 <partial name="_Cabecera" />
 <body class="ingreso">
     <div class="ingreso-marca">
-        <p>@Configuracion["Negocio:Nombre"]</p>
+        <p>@await Negocio.NombreAsync()</p>
     </div>
     <main class="ingreso-panel">
         @RenderBody()

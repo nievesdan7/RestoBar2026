@@ -61,18 +61,19 @@ public class IngredienteRepositorio(NpgsqlDataSource bd)
         await using var tx = await cn.BeginTransactionAsync();
         await ComprobarNombreAsync(cn, tx, nombre, i.Codigo);
 
-        // Si 200 gramos pasaran a ser 200 unidades, las recetas quedarían mal
+        // Si 200 gramos pasaran a ser 200 unidades, las recetas y las compras quedarían mal
         await Bloqueo.FilaAsync(cn, tx, "aingred", "paigcoding", i.Codigo);
         await using (var cmd = new NpgsqlCommand(
             $"""
-            select i.caigunimed <> @unidad and {CuantasRecetas} > 0
+            select i.caigunimed <> @unidad and ({CuantasRecetas} > 0
+                   or exists (select 1 from acomdet d where d.facdcoding = i.paigcoding))
             from aingred i where i.paigcoding = @codigo
             """, cn, tx))
         {
             cmd.Parameters.AddWithValue("codigo", i.Codigo);
             cmd.Parameters.AddWithValue("unidad", i.Unidad!);
             if (await cmd.ExecuteScalarAsync() is true)
-                throw new ReglaException("No se puede cambiar la unidad porque ya hay recetas que usan este ingrediente.");
+                throw new ReglaException("No se puede cambiar la unidad porque ya hay recetas o compras de este ingrediente.");
         }
 
         await using (var cmd = new NpgsqlCommand(

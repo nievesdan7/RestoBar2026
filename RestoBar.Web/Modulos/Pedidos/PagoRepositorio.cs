@@ -11,7 +11,8 @@ public class PagoRepositorio(NpgsqlDataSource bd)
     /// primero el más antiguo; por eso un cobro puede guardar más de una fila en apagos.
     /// </summary>
     /// <param name="debeMostrado">Deuda que se veía en pantalla. Si cambió, no se cobra: evita cobrar dos veces.</param>
-    public async Task CobrarMesaAsync(string mesa, string usuario, string metodo, decimal monto, string? referencia, decimal debeMostrado)
+    /// <returns>Los pedidos que se debían, para imprimir su recibo.</returns>
+    public async Task<string[]> CobrarMesaAsync(string mesa, string usuario, string metodo, decimal monto, string? referencia, decimal debeMostrado)
     {
         if (metodo is not (MetodoPago.Efectivo or MetodoPago.Qr)) throw new ReglaException("Elige efectivo o QR.");
         if (monto <= 0 || decimal.Round(monto, 2) != monto) throw new ReglaException("Escribe un monto mayor a cero.");
@@ -73,6 +74,22 @@ public class PagoRepositorio(NpgsqlDataSource bd)
             await cmd.ExecuteNonQueryAsync();
         }
         await tx.CommitAsync();
+        return [.. deudas.Select(d => d.Pedido)];
+    }
+
+    /// <summary>Total pagado con cada método, sumando varios pedidos. No cuenta los anulados.</summary>
+    public async Task<List<(string Metodo, decimal Monto)>> PorMetodoAsync(string[] pedidos)
+    {
+        await using var cmd = bd.CreateCommand(
+            """
+            select capgmetpag, sum(capgmonpag) from apagos
+            where fapgcodped = any(@pedidos) and capgestpag group by capgmetpag order by capgmetpag
+            """);
+        cmd.Parameters.AddWithValue("pedidos", pedidos);
+        var lista = new List<(string, decimal)>();
+        await using var r = await cmd.ExecuteReaderAsync();
+        while (await r.ReadAsync()) lista.Add((r.GetString(0), r.GetDecimal(1)));
+        return lista;
     }
 
     public async Task<List<Pago>> DePedidoAsync(string pedido)

@@ -46,8 +46,23 @@ public static class CatalogoModulos
                 new("Recetas", "/Recetas")
             ]
         },
-        new("Compras", "Registrar compras y reponer el stock.", null, Roles.Administrador),
-        new("Usuarios", "Crear cuentas, asignar roles y restablecer contraseñas.", "/Usuarios", Roles.Administrador)
+        new("Compras", "Registrar compras y reponer el stock.", "/Compras", Roles.Administrador)
+        {
+            Secciones =
+            [
+                new("Compras", "/Compras"),
+                new("Proveedores", "/Proveedores")
+            ]
+        },
+        new("Ajustes", "Usuarios, datos del local e impresoras.", "/Usuarios", Roles.Administrador)
+        {
+            Secciones =
+            [
+                new("Usuarios", "/Usuarios"),
+                new("Local", "/Negocio"),
+                new("Impresoras", "/Impresoras")
+            ]
+        }
     ];
 
     public static IEnumerable<Modulo> Para(ClaimsPrincipal usuario) =>

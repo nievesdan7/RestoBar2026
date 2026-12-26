@@ -1,0 +1,39 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Datos del local";
+}
+<div class="titulo">
+    <h1>Datos del local</h1>
+    <p>Salen en los recibos. Lo que dejes vacío no se imprime.</p>
+</div>
+<form method="post" class="formulario">
+    <fieldset>
+        <div class="campo">
+            <label asp-for="Datos.Nombre">Nombre</label>
+            <input asp-for="Datos.Nombre" required maxlength="60" />
+            <span asp-validation-for="Datos.Nombre" class="error"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="Datos.Direccion">Dirección <i>(opcional)</i></label>
+            <input asp-for="Datos.Direccion" maxlength="150" />
+            <span asp-validation-for="Datos.Direccion" class="error"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="Datos.Telefono">Teléfono <i>(opcional)</i></label>
+            <input asp-for="Datos.Telefono" type="tel" maxlength="50" />
+            <span asp-validation-for="Datos.Telefono" class="error"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="Datos.Nit">NIT <i>(opcional)</i></label>
+            <input asp-for="Datos.Nit" maxlength="30" />
+            <span asp-validation-for="Datos.Nit" class="error"></span>
+        </div>
+        <div class="campo campo-ancho">
+            <label asp-for="Datos.Pie">Mensaje final <i>(opcional)</i></label>
+            <input asp-for="Datos.Pie" maxlength="150" />
+            <span asp-validation-for="Datos.Pie" class="error"></span>
+        </div>
+    </fieldset>
+    <button class="boton">Guardar</button>
+</form>

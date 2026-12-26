@@ -1,0 +1,60 @@
+@page
+@model NuevaModel
+@{
+    ViewData["Title"] = "Nueva compra";
+    ViewData["Articulos"] = Model.Articulos;
+}
+<div class="titulo">
+    <h1>Nueva compra</h1>
+    <p>Al guardarla, lo comprado se suma al stock.</p>
+</div>
+@if (Model.Proveedores.Count == 0)
+{
+    <p class="vacio">Primero registra a quién le compras. <a href="/Proveedores/Editar">Crear un proveedor</a></p>
+}
+else if (Model.Articulos.Count == 0)
+{
+    <p class="vacio">No hay nada que reponer. Crea primero un <a href="/Ingredientes/Nuevo">ingrediente</a> o un <a href="/Productos/Nuevo">producto por unidad</a>.</p>
+}
+else
+{
+    <form method="post" id="compra">
+        <div asp-validation-summary="All" class="aviso aviso-mal" role="alert"></div>
+        <input type="hidden" asp-for="Datos.Envio" />
+        <div class="formulario">
+            <fieldset>
+                <div class="campo">
+                    <label asp-for="Datos.Proveedor">Proveedor</label>
+                    <select asp-for="Datos.Proveedor" asp-items='new SelectList(Model.Proveedores, "Codigo", "Nombre")' required>
+                        <option value="">Elige uno</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label asp-for="Datos.Fecha">Fecha</label>
+                    <input asp-for="Datos.Fecha" type="date" required />
+                </div>
+                <div class="campo">
+                    <label asp-for="Datos.Comprobante">Número de factura o recibo <i>(opcional)</i></label>
+                    <input asp-for="Datos.Comprobante" maxlength="50" />
+                </div>
+            </fieldset>
+            <h2>Qué compraste</h2>
+            <div id="lineas">
+                @for (int i = 0; i < Model.Datos.Lineas.Count; i++)
+                {
+                    <partial name="_Linea" model="Model.Datos.Lineas[i]" view-data='new(ViewData) { ["Indice"] = i.ToString() }' />
+                }
+            </div>
+            <button type="button" class="boton boton-suave" id="agregar">Agregar otra línea</button>
+        </div>
+        <div class="enviar">
+            <a href="/Compras">Cancelar</a>
+            <output id="total"></output>
+            <button class="boton">Guardar compra</button>
+        </div>
+    </form>
+    <template id="linea-nueva"><partial name="_Linea" model="new LineaFormulario()" view-data='new(ViewData) { ["Indice"] = "NUEVA" }' /></template>
+}
+@section Scripts {
+    <script src="~/js/compra.js" asp-append-version="true"></script>
+}
