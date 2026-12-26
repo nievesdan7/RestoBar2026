@@ -5,7 +5,7 @@ Página web del restobar para PC y celular. Está hecha con C# (ASP.NET Core, .N
 ## Instalar por primera vez
 
 1. **Visual Studio.** Abre *Visual Studio Installer > Modificar* y marca **Desarrollo de ASP.NET y web**.
-2. **Base de datos.** En pgAdmin crea una base de datos llamada `restobarweb`. Haz clic derecho sobre ella, elige *Query Tool*, abre `BaseDatos/01_estructura.sql` y ejecútalo. Después haz lo mismo con `02_mesas_y_pedidos.sql`, `03_negocio_e_impresoras.sql` y `04_compras.sql`, en ese orden. Tu base anterior, `restobar2026`, no se toca.
+2. **Base de datos.** En pgAdmin crea una base de datos vacía llamada `restobarweb`. No hace falta ejecutar ningún script: la página crea las tablas la primera vez que se abre. Tu base anterior, `restobar2026`, no se toca.
 3. **Proyecto.** Abre `RestoBar.Web/RestoBar.Web.slnx` en Visual Studio.
 4. **Contraseña de PostgreSQL.** Clic derecho en el proyecto `RestoBar.Web`, *Administrar secretos de usuario*, y pega esto con tu contraseña:
 
@@ -19,6 +19,10 @@ Página web del restobar para PC y celular. Está hecha con C# (ASP.NET Core, .N
 5. **Ejecutar.** Presiona F5. Se abre `http://localhost:5080` y te pide crear al administrador.
 
 **Si el servidor se apaga solo al elegir una foto** ("localhost rechazó la conexión"), ejecuta con Ctrl+F5 en lugar de F5. Es un problema conocido entre Visual Studio y Brave, y no pierde lo que ya guardaste.
+
+## Actualizar
+
+Haz *Pull* y presiona F5. Si la nueva versión trae cambios en la base de datos, la página los aplica sola en la primera visita, sin borrar lo que ya cargaste. Si algo falla, muestra qué script fue y por qué.
 
 ## Entrar desde el celular
 
@@ -34,7 +38,7 @@ La conexión dentro del local usa HTTP, sin cifrar. Por eso el wifi del personal
 
 | Carpeta | Qué contiene |
 |---|---|
-| `BaseDatos/` | Scripts de la base de datos, numerados en el orden en que se ejecutan |
+| `BaseDatos/` | Scripts de la base de datos, numerados. La página ejecuta en orden los que falten |
 | `docs/` | Diccionario de datos: qué significa cada tabla y columna |
 | `Modulos/` | Lógica y consultas SQL, una carpeta por módulo |
 | `Pages/` | Pantallas. Cada `.cshtml` es lo que se ve y su `.cshtml.cs` es lo que hace |
@@ -46,7 +50,9 @@ La conexión dentro del local usa HTTP, sin cifrar. Por eso el wifi del personal
 
 **Agregar un módulo:** crea su carpeta en `Modulos/` y en `Pages/`, agrega su línea en `Comun/CatalogoModulos.cs` para que salga en el menú, y declara su permiso en `Program.cs`.
 
-**Agregar una tabla:** define en el repositorio del módulo su consulta, dónde busca y cómo ordena (`DefinicionTabla`). La página usa `_Buscador`, `<th ordenar="...">` y `_Paginas`. `Modulos/Categorias/` y `Pages/Categorias/` son el ejemplo más corto.
+**Cambiar la base de datos:** agrega un script nuevo en `BaseDatos/` con el número siguiente. No edites los anteriores, porque ya se ejecutaron. Debe poder repetirse sin dañar nada (`IF NOT EXISTS`, `ON CONFLICT DO NOTHING`) e ir entre `BEGIN` y `COMMIT`.
+
+**Mostrar datos en una tabla:** define en el repositorio del módulo su consulta, dónde busca y cómo ordena (`DefinicionTabla`). La página usa `_Buscador`, `<th ordenar="...">` y `_Paginas`. `Modulos/Categorias/` y `Pages/Categorias/` son el ejemplo más corto.
 
 ## Cargar la carta
 
@@ -134,3 +140,5 @@ Si el navegador agrega la fecha y la dirección de la página en los bordes, des
 **¿Qué es ESC/POS?** El lenguaje de las impresoras térmicas. Son bytes: por ejemplo, 27 y 64 la reinician, y 29 y 86 cortan el papel. La página los envía desde la PC servidor por la red (puerto 9100) o por la cola de impresión de Windows.
 
 **¿El recibo es una factura?** No, y lo dice al final. Una factura legal requiere conectarse con Impuestos Nacionales, que está fuera de este proyecto.
+
+**¿Cómo sabe la página qué scripts faltan?** Anota en `xactbas` cada script que ejecuta. En la primera visita después de iniciar compara esa lista con los archivos de `BaseDatos/` y ejecuta los que faltan (`Comun/ActualizadorBaseDatos.cs`). Cada script va en una transacción: si falla, no deja cambios a medias.

@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Diagnostics;
 using Npgsql;
 using RestoBar.Web.Comun;
 using RestoBar.Web.Modulos.Categorias;
@@ -35,6 +36,8 @@ builder.Services.AddSingleton(_ =>
         Timeout = 5
     });
 });
+
+builder.Services.AddSingleton<ActualizadorBaseDatos>();
 
 // --- Servicios de cada módulo ------------------------------------------
 builder.Services.AddSingleton<UsuarioRepositorio>();
@@ -125,6 +128,16 @@ var app = builder.Build();
 // CreateScopeForErrors: la página de error empieza de cero, sin repetir la consulta que falló
 app.UseExceptionHandler(new ExceptionHandlerOptions { ExceptionHandlingPath = "/Error", CreateScopeForErrors = true });
 app.UseStaticFiles();
+
+// Antes de atender la primera visita se ejecutan los scripts pendientes de la base de datos.
+// La página de error no lo intenta: se muestra justamente cuando esto falló.
+app.Use(async (http, siguiente) =>
+{
+    if (http.Features.Get<IExceptionHandlerFeature>() is null)
+        await http.RequestServices.GetRequiredService<ActualizadorBaseDatos>().ComprobarAsync();
+    await siguiente();
+});
+
 app.UseRouting();
 app.UseRateLimiter();
 app.UseAuthentication();

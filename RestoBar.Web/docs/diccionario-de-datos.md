@@ -22,6 +22,15 @@ Una deuda no se guarda en una columna: se calcula restando al total del pedido (
 | `pxnctipcor` | varchar(25) | Sí | Nombre de la tabla que usa el correlativo |
 | `cxncnumcor` | numeric(9,0) | No | Último número entregado |
 
+## `xactbas`
+
+Scripts de la carpeta `BaseDatos` que la página ya ejecutó. La crea la propia página.
+
+| Columna | Tipo | Obligatorio | Descripción |
+|---|---|---|---|
+| `pxabnomarc` | varchar(100) | Sí | Nombre del script |
+| `cxabfeceje` | timestamp | Sí | Fecha y hora en que se ejecutó |
+
 ## `acatpro`
 
 Categorías de productos.
