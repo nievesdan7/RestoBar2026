@@ -97,7 +97,7 @@ a.modulo:hover { background: var(--marca-fuerte); }
 /* Formularios */
 label { display: block; font-weight: 600; }
 label i { font-weight: 400; color: var(--texto-suave); }
-input, select {
+input, select, textarea {
     width: 100%;
     min-height: 48px;
     padding: 0 .8rem;
@@ -107,6 +107,10 @@ input, select {
     color: inherit;
     font: inherit;
 }
+textarea { padding: .7rem .8rem; resize: vertical; }
+input[type=file] { padding: .6rem .8rem; }
+input[type=radio] { flex: none; width: 22px; min-height: 22px; margin: 0; accent-color: var(--marca); }
+[hidden] { display: none !important; }
 small { color: var(--texto-suave); font-size: .875rem; }
 .formulario { padding: 1.5rem; border-radius: var(--redondeo); background: var(--superficie); }
 .formulario-corto { max-width: 440px; }
@@ -126,6 +130,21 @@ legend { margin-bottom: .75rem; padding: 0; font: 700 1.25rem/1.2 var(--letra-ti
 .input-validation-error { border-color: var(--mal-texto); }
 .casilla { display: flex; align-items: center; gap: .6rem; min-height: 48px; align-self: end; }
 .casilla input { width: 22px; min-height: 22px; accent-color: var(--marca); }
+.campo-ancho { grid-column: 1 / -1; }
+.junto { display: flex; align-items: center; gap: .5rem; }
+.junto select { flex: 0 0 7.5rem; }
+.opcion { display: flex; gap: .75rem; padding: 1rem; border: 1px solid var(--borde); border-radius: var(--redondeo); font-weight: 400; cursor: pointer; }
+.opcion strong { display: block; }
+.opcion:has(:checked) { border-color: var(--marca); box-shadow: inset 0 0 0 1px var(--marca); }
+.formulario:not(:has(#por-unidad:checked)) .solo-por-unidad { display: none; }
+.foto { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+.foto img { border-radius: var(--redondeo); object-fit: cover; }
+.formulario > .casilla { margin-bottom: 1rem; }
+.ajuste { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem; }
+.ajuste .campo { flex: 1 1 220px; max-width: 360px; }
+.tabla-receta { margin: .75rem 0 1.25rem; }
+.tabla-receta input { max-width: 9rem; }
+.zona-aparte h2 + .ajuste { margin-top: 1rem; }
 .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
 .zona-aparte { margin-top: 1rem; }
 .zona-aparte p { margin: .4rem 0 1rem; color: var(--texto-suave); }
@@ -138,18 +157,39 @@ legend { margin-bottom: .75rem; padding: 0; font: 700 1.25rem/1.2 var(--letra-ti
 .aviso-clave { background: var(--superficie); border: 2px solid var(--acento); }
 .aviso-clave code { display: block; margin: .4rem 0; font: 700 1.6rem/1.3 Consolas, monospace; letter-spacing: .08em; user-select: all; }
 
-/* Listas */
+/* Tablas: en PC son una tabla; en celular cada fila se vuelve una tarjeta (ver el final) */
 .buscador { display: flex; gap: .75rem; margin-bottom: 1rem; }
-.lista { border-radius: var(--redondeo); background: var(--superficie); overflow: hidden; }
-.lista li + li { border-top: 1px solid var(--borde); }
-.fila { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; padding: .8rem 1.1rem; color: inherit; text-decoration: none; }
-.fila:hover { background: var(--fondo); }
-.fila:focus-visible { outline-offset: -3px; }
-.fila-principal { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
-.fila-principal strong { display: block; }
-.fila-principal span, .fila-dato { color: var(--texto-suave); }
-.etiqueta { padding: .15rem .6rem; border-radius: 6px; background: var(--fondo); font-size: .875rem; }
+.tabla { width: 100%; border-collapse: collapse; border-radius: var(--redondeo); background: var(--superficie); overflow: hidden; }
+.tabla th, .tabla td { padding: .65rem 1rem; text-align: left; vertical-align: middle; }
+.tabla thead { border-bottom: 2px solid var(--marca); }
+.tabla th { font-weight: 600; white-space: nowrap; }
+.tabla th a { display: inline-flex; align-items: center; gap: .35rem; min-height: 32px; color: inherit; text-decoration: none; }
+.tabla th a:hover { text-decoration: underline; }
+.tabla th[aria-sort] a::after { content: "▲"; font-size: .7em; }
+.tabla th[aria-sort=descending] a::after { content: "▼"; }
+.tabla tbody tr + tr { border-top: 1px solid var(--borde); }
+.tabla tbody tr:hover { background: var(--fondo); }
+.tabla .numero { text-align: right; font-variant-numeric: tabular-nums; }
+.tabla .principal { font-weight: 600; overflow-wrap: anywhere; }
+.tabla .accion { text-align: right; }
+.con-foto { display: flex; align-items: center; gap: .75rem; }
+.con-foto img, .sin-foto { flex: none; width: 48px; height: 48px; border-radius: 8px; object-fit: cover; }
+.sin-foto { display: grid; place-items: center; background: var(--fondo); color: var(--texto-suave); font-family: var(--letra-titulos); }
+.etiqueta { display: inline-block; padding: .15rem .6rem; border-radius: 6px; background: var(--fondo); font-size: .875rem; font-weight: 400; }
+.etiqueta-bien { background: var(--bien-fondo); color: var(--bien-texto); }
 .etiqueta-mal { background: var(--mal-fondo); color: var(--mal-texto); }
+.enlace { min-height: 44px; padding: 0; border: 0; background: none; color: var(--mal-texto); font: inherit; text-decoration: underline; cursor: pointer; }
+.paginas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; min-height: 48px; margin-top: 1rem; color: var(--texto-suave); }
+.paginas-botones { display: flex; gap: .75rem; }
+.vacio { padding: 2rem 1rem; border: 1px dashed var(--borde); border-radius: var(--redondeo); text-align: center; color: var(--texto-suave); }
+.pie { margin-top: 1.5rem; }
+
+/* Pestañas de un módulo */
+.pestanas { display: flex; gap: .25rem; margin: -.75rem 0 1.5rem; border-bottom: 1px solid var(--borde); overflow-x: auto; }
+.pestanas a { display: flex; align-items: center; min-height: 48px; padding: 0 1rem; border-bottom: 3px solid transparent; color: var(--texto-suave); text-decoration: none; white-space: nowrap; }
+.pestanas a:hover { color: var(--texto); }
+.pestanas a[aria-current] { border-color: var(--marca); color: var(--texto); font-weight: 600; }
+.pestanas a:focus-visible { outline-offset: -3px; }
 
 /* Pantalla de ingreso */
 .ingreso { display: grid; grid-template-columns: 1.1fr 1fr; min-height: 100vh; min-height: 100dvh; }
@@ -179,4 +219,25 @@ legend { margin-bottom: .75rem; padding: 0; font: 700 1.25rem/1.2 var(--letra-ti
     .ingreso-marca { padding: 3rem 1.5rem 1.25rem; }
     .ingreso-marca p { font-size: 3.4rem; }
     .ingreso-panel { align-self: start; padding: 1.75rem 1.5rem; }
+
+    .pestanas a { flex: 1 0 auto; justify-content: center; padding: 0 .4rem; font-size: .95rem; }
+    .ajuste .campo { max-width: none; flex-basis: 100%; }
+    .ajuste .boton { width: 100%; }
+
+    .tabla, .tabla tbody { display: block; background: none; overflow: visible; }
+    .tabla thead { display: block; border: 0; overflow-x: auto; }
+    .tabla thead tr { display: flex; gap: .5rem; padding-bottom: .75rem; }
+    .tabla thead td { display: none; }
+    .tabla th { padding: 0; }
+    .tabla th a { min-height: 44px; padding: 0 .9rem; border: 1px solid var(--borde); border-radius: var(--redondeo); background: var(--superficie); font-weight: 400; }
+    .tabla th[aria-sort] a { border-color: var(--marca); font-weight: 600; }
+    .tabla tbody tr, .tabla tbody tr + tr { display: block; margin-bottom: .75rem; padding: .9rem 1rem; border: 0; border-radius: var(--redondeo); background: var(--superficie); }
+    .tabla tbody td { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .2rem 0; text-align: right; }
+    .tabla td[data-titulo]::before { content: attr(data-titulo); color: var(--texto-suave); }
+    .tabla .principal { padding-bottom: .5rem; font-size: 1.1rem; text-align: left; }
+    .tabla .accion a, .tabla .accion .enlace { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: .5rem; border: 1px solid var(--borde); border-radius: var(--redondeo); text-decoration: none; }
+    .tabla-receta thead { display: none; }
+    .tabla-receta tbody tr, .tabla-receta tbody tr + tr { padding: .75rem 0; border-top: 1px solid var(--borde); border-radius: 0; margin: 0; }
+    .paginas-botones { flex: 1 1 100%; }
+    .paginas-botones .boton { flex: 1; }
 }

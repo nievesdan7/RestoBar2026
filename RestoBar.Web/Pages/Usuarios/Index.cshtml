@@ -2,6 +2,7 @@
 @model IndexModel
 @{
     ViewData["Title"] = "Usuarios";
+    ViewData["Marcador"] = "Nombre, usuario o documento";
 }
 <div class="titulo titulo-con-accion">
     <h1>Usuarios</h1>
@@ -15,33 +16,33 @@
         <p>Anótala ahora, porque no se volverá a mostrar. Tendrá que cambiarla al entrar.</p>
     </div>
 }
-<form method="get" class="buscador" role="search">
-    <input asp-for="Buscar" type="search" name="buscar" aria-label="Buscar usuario" placeholder="Nombre, usuario o documento" />
-    <button class="boton boton-suave">Buscar</button>
-</form>
-@if (Model.Lista.Count == 0)
+<partial name="_Buscador" model="Model.Tabla" />
+@if (Model.Tabla.Total > 0)
 {
-    <p>Nadie coincide con “@Model.Buscar”. <a href="/Usuarios">Ver todos</a></p>
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th ordenar="nombre" tabla="Model.Tabla">Nombre</th>
+                <th ordenar="usuario" tabla="Model.Tabla">Usuario</th>
+                <th ordenar="documento" tabla="Model.Tabla">Documento</th>
+                <th ordenar="rol" tabla="Model.Tabla">Rol</th>
+                <th ordenar="estado" tabla="Model.Tabla">Estado</th>
+                <td></td>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var u in Model.Tabla.Filas)
+            {
+                <tr>
+                    <td class="principal">@u.NombreCompleto</td>
+                    <td data-titulo="Usuario">@u.Login</td>
+                    <td data-titulo="Documento">@u.TipoDocumento @u.NumeroDocumento</td>
+                    <td data-titulo="Rol">@Roles.Texto(u.Rol)</td>
+                    <td data-titulo="Estado"><partial name="_Estado" model="u.Activo" /></td>
+                    <td class="accion"><a asp-page="/Usuarios/Editar" asp-route-codigo="@u.Codigo" aria-label="Modificar a @u.NombreCompleto">Modificar</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
 }
-else
-{
-    <ul class="lista">
-        @foreach (var u in Model.Lista)
-        {
-            <li>
-                <a class="fila" asp-page="/Usuarios/Editar" asp-route-codigo="@u.Codigo">
-                    <span class="fila-principal">
-                        <strong>@u.NombreCompleto</strong>
-                        <span>@u.Login</span>
-                    </span>
-                    <span class="fila-dato">@u.TipoDocumento @u.NumeroDocumento</span>
-                    <span class="etiqueta">@Roles.Texto(u.Rol)</span>
-                    @if (!u.Activo)
-                    {
-                        <span class="etiqueta etiqueta-mal">Inhabilitado</span>
-                    }
-                </a>
-            </li>
-        }
-    </ul>
-}
+<partial name="_Paginas" model="Model.Tabla" />

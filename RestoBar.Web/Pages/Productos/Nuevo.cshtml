@@ -1,0 +1,20 @@
+@page
+@model NuevoModel
+@{
+    ViewData["Title"] = "Nuevo producto";
+}
+<div class="titulo">
+    <h1>Nuevo producto</h1>
+</div>
+@if (Model.Categorias.Count == 0)
+{
+    <p class="aviso aviso-mal">Todo producto necesita una categoría habilitada y todavía no hay ninguna.</p>
+    <a class="boton" href="/Categorias/Editar">Crear una categoría</a>
+}
+else
+{
+    <partial name="_Formulario" model="Model" />
+}
+@section Scripts {
+    <script src="~/js/foto.js" asp-append-version="true"></script>
+}

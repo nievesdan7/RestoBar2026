@@ -28,22 +28,20 @@ public class UsuarioRepositorio(NpgsqlDataSource bd)
         return await r.ReadAsync() ? Leer(r) : null;
     }
 
-    /// <summary>Busca por nombre, usuario o documento. Con texto vacío devuelve todos.</summary>
-    public async Task<List<Usuario>> ListarAsync(string? texto)
-    {
-        await using var cmd = bd.CreateCommand(Seleccion +
-            """
-            where strpos(lower(concat_ws(' ', p.capsnomper, p.capsapepat, p.capsapemat, u.causnomlog, p.capsnumdoc)),
-                         lower(@texto)) > 0
-            order by u.causestusu desc, p.capsnomper, p.capsapepat
-            """);
-        cmd.Parameters.AddWithValue("texto", (texto ?? "").Trim());
+    static readonly DefinicionTabla tabla = new(
+        Consulta: Seleccion,
+        Clave: "u.pauscodusu",
+        Busqueda: ["p.capsnomper", "p.capsapepat", "p.capsapemat", "u.causnomlog", "p.capsnumdoc"],
+        Orden: new()
+        {
+            ["nombre"] = ["lower(p.capsnomper)", "lower(p.capsapepat)"],
+            ["usuario"] = ["lower(u.causnomlog)"],
+            ["documento"] = ["p.capsnumdoc"],
+            ["rol"] = ["u.causrolusu"],
+            ["estado"] = ["u.causestusu"]
+        });
 
-        var lista = new List<Usuario>();
-        await using var r = await cmd.ExecuteReaderAsync();
-        while (await r.ReadAsync()) lista.Add(Leer(r));
-        return lista;
-    }
+    public Task<Tabla<Usuario>> ListarAsync(ConsultaTabla consulta) => bd.ListarAsync(consulta, tabla, Leer);
 
     public async Task<bool> HayUsuariosAsync()
     {
@@ -65,7 +63,7 @@ public class UsuarioRepositorio(NpgsqlDataSource bd)
                 await using var cmd = new NpgsqlCommand(
                     "lock table aususis in exclusive mode; select exists (select 1 from aususis)", cn, tx);
                 if ((bool)(await cmd.ExecuteScalarAsync())!)
-                    throw new UsuarioException("El administrador inicial ya fue creado.");
+                    throw new ReglaException("El administrador inicial ya fue creado.");
             }
 
             string codPersona = await Correlativo.SiguienteAsync(cn, tx, "aperson");
@@ -172,7 +170,7 @@ public class UsuarioRepositorio(NpgsqlDataSource bd)
         cmd.Parameters.AddWithValue("telefono", u.Telefono);
     }
 
-    static UsuarioException Traducir(PostgresException ex) => new(
+    static ReglaException Traducir(PostgresException ex) => new(
         ex.ConstraintName == "uq_aususis_login"
             ? "Ya existe alguien con ese nombre de usuario."
             : "Ya existe una persona con ese número de documento.");

@@ -1,0 +1,37 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Categorías";
+    ViewData["Marcador"] = "Nombre de la categoría";
+    ViewData["Vacio"] = "Todavía no hay categorías. Crea la primera, por ejemplo Bebidas.";
+}
+<div class="titulo titulo-con-accion">
+    <h1>Categorías</h1>
+    <a class="boton" href="/Categorias/Editar">Nueva categoría</a>
+</div>
+<partial name="_Buscador" model="Model.Tabla" />
+@if (Model.Tabla.Total > 0)
+{
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th ordenar="nombre" tabla="Model.Tabla">Nombre</th>
+                <th ordenar="productos" tabla="Model.Tabla" class="numero">Productos</th>
+                <th ordenar="estado" tabla="Model.Tabla">Estado</th>
+                <td></td>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var c in Model.Tabla.Filas)
+            {
+                <tr>
+                    <td class="principal">@c.Nombre</td>
+                    <td data-titulo="Productos" class="numero">@c.Productos</td>
+                    <td data-titulo="Estado"><partial name="_Estado" model="c.Activa" /></td>
+                    <td class="accion"><a asp-page="/Categorias/Editar" asp-route-codigo="@c.Codigo" aria-label="Modificar @c.Nombre">Modificar</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+<partial name="_Paginas" model="Model.Tabla" />

@@ -1,0 +1,14 @@
+@model AjusteStock
+@* La página que lo usa define ViewData["Unidad"] y ViewData["Paso"] *@
+<form method="post" asp-page-handler="Stock" class="formulario zona-aparte">
+    <h2>Ajustar stock</h2>
+    <p>Ahora hay <strong>@Formato.Cantidad(Model.Mostrado) @ViewData["Unidad"]</strong>. Úsalo solo cuando cuentes y la cantidad real sea otra.</p>
+    <input asp-for="Mostrado" type="hidden" />
+    <div class="ajuste">
+        <div class="campo">
+            <label asp-for="Contado">Cantidad contada</label>
+            <input asp-for="Contado" type="number" min="0" step="@ViewData["Paso"]" inputmode="decimal" required />
+        </div>
+        <button class="boton boton-suave">Corregir stock</button>
+    </div>
+</form>

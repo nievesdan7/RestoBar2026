@@ -1,0 +1,35 @@
+@model Tabla
+@if (Model.Total == 0)
+{
+    <p class="vacio">
+        @if (Model.Buscar != "")
+        {
+            <text>Nada coincide con “@Model.Buscar”. <a href="?">Ver todo</a></text>
+        }
+        else
+        {
+            <text>@(ViewData["Vacio"] ?? "Todavía no hay registros.")</text>
+        }
+    </p>
+}
+else
+{
+    int desde = (Model.Pagina - 1) * Tabla.FilasPorPagina + 1;
+    int hasta = Math.Min(Model.Pagina * Tabla.FilasPorPagina, Model.Total);
+    <nav class="paginas" aria-label="Páginas">
+        <span>@desde a @hasta de @Model.Total</span>
+        @if (Model.Paginas > 1)
+        {
+            <span class="paginas-botones">
+                @if (Model.Pagina > 1)
+                {
+                    <a class="boton boton-suave" rel="prev" href="@Model.EnlacePagina(Model.Pagina - 1)">Anterior</a>
+                }
+                @if (Model.Pagina < Model.Paginas)
+                {
+                    <a class="boton boton-suave" rel="next" href="@Model.EnlacePagina(Model.Pagina + 1)">Siguiente</a>
+                }
+            </span>
+        }
+    </nav>
+}
