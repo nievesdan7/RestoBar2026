@@ -1,0 +1,31 @@
+@page
+@{
+    ViewData["Title"] = "Inicio";
+    string rol = Roles.Todos.First(User.IsInRole);
+}
+<div class="titulo">
+    <h1>Hola, @User.Identity!.Name</h1>
+    <p>Entraste como @Roles.Texto(rol).ToLowerInvariant().</p>
+</div>
+<ul class="modulos">
+    @foreach (var m in CatalogoModulos.Para(User))
+    {
+        <li>
+            @if (m.Ruta != null)
+            {
+                <a class="modulo" href="@m.Ruta">
+                    <strong>@m.Nombre</strong>
+                    <span>@m.Descripcion</span>
+                </a>
+            }
+            else
+            {
+                <div class="modulo modulo-futuro">
+                    <strong>@m.Nombre</strong>
+                    <span>@m.Descripcion</span>
+                    <em>Próximamente</em>
+                </div>
+            }
+        </li>
+    }
+</ul>

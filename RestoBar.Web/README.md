@@ -1,0 +1,59 @@
+# RestoBar Web
+
+Página web del restobar para PC y celular. Está hecha con C# (ASP.NET Core, .NET 10) y PostgreSQL. No modifica ni necesita el programa de escritorio.
+
+## Instalar por primera vez
+
+1. **Visual Studio.** Abre *Visual Studio Installer > Modificar* y marca **Desarrollo de ASP.NET y web**.
+2. **Base de datos.** En pgAdmin crea una base de datos llamada `restobarweb`. Haz clic derecho sobre ella, elige *Query Tool*, abre `BaseDatos/01_estructura.sql` y ejecútalo. Tu base anterior, `restobar2026`, no se toca.
+3. **Proyecto.** Abre `RestoBar.Web/RestoBar.Web.slnx` en Visual Studio.
+4. **Contraseña de PostgreSQL.** Clic derecho en el proyecto `RestoBar.Web`, *Administrar secretos de usuario*, y pega esto con tu contraseña:
+
+   ```json
+   {
+     "BaseDatos:Clave": "tu contraseña de PostgreSQL"
+   }
+   ```
+
+   Ese archivo queda en tu PC, fuera de la carpeta del proyecto, y nunca se sube a GitHub. Si tu servidor, puerto o usuario son distintos, cámbialos en `appsettings.json`.
+5. **Ejecutar.** Presiona F5. Se abre `http://localhost:5080` y te pide crear al administrador.
+
+## Entrar desde el celular
+
+1. Conecta el celular al mismo wifi que la PC.
+2. En la PC abre una consola, escribe `ipconfig` y busca *Dirección IPv4*, por ejemplo `192.168.1.10`.
+3. En el celular entra a `http://192.168.1.10:5080` con la dirección de tu PC.
+
+Si no carga, permite el acceso cuando lo pregunte el Firewall de Windows y comprueba que la red esté marcada como *Privada*. No hace falta internet.
+
+La conexión dentro del local usa HTTP, sin cifrar. Por eso el wifi del personal debe tener contraseña y estar separado del wifi de los clientes.
+
+## Cómo está organizado
+
+| Carpeta | Qué contiene |
+|---|---|
+| `BaseDatos/` | Script que crea todas las tablas |
+| `docs/` | Diccionario de datos: qué significa cada tabla y columna |
+| `Modulos/` | Lógica y consultas SQL, una carpeta por módulo |
+| `Pages/` | Pantallas. Cada `.cshtml` es lo que se ve y su `.cshtml.cs` es lo que hace |
+| `Comun/` | Lo que comparten los módulos: roles, menú y generador de códigos |
+| `wwwroot/css/tema.css` | Colores, letras y bordes de toda la página |
+| `Program.cs` | Arranque: conexión, permisos y orden de cada solicitud |
+
+**Cambiar el estilo:** edita `wwwroot/css/tema.css`. El nombre del negocio está en `appsettings.json`.
+
+**Agregar un módulo:** crea su carpeta en `Modulos/` y en `Pages/`, agrega su línea en `Comun/CatalogoModulos.cs` para que salga en el menú, y declara su permiso en `Program.cs`.
+
+## Para la defensa
+
+**¿Qué pasa al iniciar sesión?** `Ingresar.cshtml.cs` busca al usuario, comprueba la contraseña y crea una cookie cifrada con su código y su rol. En cada página, `Sesion.cs` vuelve a consultar la base: si inhabilitas a alguien, queda fuera en su siguiente clic.
+
+**¿Cómo se guardan las contraseñas?** Como un hash (PBKDF2 con sal), que no se puede revertir. El programa de escritorio usa Base64, que cualquiera puede decodificar. Por eso los usuarios del escritorio no sirven aquí y se crean de nuevo.
+
+**¿Cómo se controlan los roles?** Toda página exige haber iniciado sesión, salvo las marcadas con `[AllowAnonymous]`. Los permisos por carpeta están en `Program.cs`. Ocultar una opción del menú es solo comodidad: aunque alguien escriba la dirección a mano, el servidor lo rechaza.
+
+**¿Cómo se evita la inyección SQL?** Lo que escribe la persona viaja como parámetro (`@login`) y nunca se pega dentro del texto de la consulta.
+
+**¿Y si dos personas guardan a la vez?** El código de cada registro se genera con una sola instrucción SQL sobre `xnumcor`, así que no se repite.
+
+**¿Por qué un pedido puede tener varios pagos?** Así se puede dividir la cuenta o pagar una parte en efectivo y otra con QR.

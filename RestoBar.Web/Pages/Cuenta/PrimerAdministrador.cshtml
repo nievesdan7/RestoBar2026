@@ -1,0 +1,33 @@
+@page
+@model PrimerAdministradorModel
+@{
+    ViewData["Title"] = "Crear administrador";
+}
+<div class="titulo">
+    <h1>Crea al administrador</h1>
+    <p>El sistema todavía no tiene usuarios. Esta cuenta podrá crear todas las demás.</p>
+</div>
+@if (!Model.EsLaPcServidor)
+{
+    <p class="aviso aviso-mal">Por seguridad, este paso solo se puede hacer desde la PC servidor, entrando a http://localhost:5080.</p>
+}
+else
+{
+    <form method="post" class="formulario">
+        <div asp-validation-summary="ModelOnly" class="aviso aviso-mal" role="alert"></div>
+        <partial name="_CamposUsuario" for="Datos" />
+        <fieldset>
+            <legend>Contraseña</legend>
+            <div class="campo">
+                <label asp-for="Clave">Contraseña</label>
+                <input asp-for="Clave" type="password" required minlength="@ServicioClaves.LargoMinimo" autocomplete="new-password" aria-describedby="ayuda-clave" />
+                <small id="ayuda-clave">Al menos @ServicioClaves.LargoMinimo caracteres.</small>
+            </div>
+            <div class="campo">
+                <label asp-for="Repetida">Repite la contraseña</label>
+                <input asp-for="Repetida" type="password" required autocomplete="new-password" />
+            </div>
+        </fieldset>
+        <button class="boton">Crear administrador</button>
+    </form>
+}

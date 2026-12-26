@@ -1,0 +1,42 @@
+@model FormularioUsuario
+<fieldset>
+    <legend>Datos personales</legend>
+    <div class="campo">
+        <label asp-for="Nombres">Nombres</label>
+        <input asp-for="Nombres" required />
+        <span asp-validation-for="Nombres" class="error"></span>
+    </div>
+    <div class="campo">
+        <label asp-for="ApellidoPaterno">Apellido paterno</label>
+        <input asp-for="ApellidoPaterno" required />
+        <span asp-validation-for="ApellidoPaterno" class="error"></span>
+    </div>
+    <div class="campo">
+        <label asp-for="ApellidoMaterno">Apellido materno <i>(opcional)</i></label>
+        <input asp-for="ApellidoMaterno" />
+        <span asp-validation-for="ApellidoMaterno" class="error"></span>
+    </div>
+    <div class="campo">
+        <label asp-for="Telefono">Teléfono <i>(opcional)</i></label>
+        <input asp-for="Telefono" type="tel" />
+        <span asp-validation-for="Telefono" class="error"></span>
+    </div>
+    <div class="campo">
+        <label asp-for="TipoDocumento">Tipo de documento</label>
+        <select asp-for="TipoDocumento" asp-items="new SelectList(FormularioUsuario.TiposDocumento)"></select>
+        <span asp-validation-for="TipoDocumento" class="error"></span>
+    </div>
+    <div class="campo">
+        <label asp-for="NumeroDocumento">Número de documento</label>
+        <input asp-for="NumeroDocumento" required />
+        <span asp-validation-for="NumeroDocumento" class="error"></span>
+    </div>
+</fieldset>
+<fieldset>
+    <legend>Acceso</legend>
+    <div class="campo">
+        <label asp-for="Login">Nombre de usuario</label>
+        <input asp-for="Login" required autocomplete="off" autocapitalize="none" spellcheck="false" />
+        <span asp-validation-for="Login" class="error"></span>
+    </div>
+</fieldset>

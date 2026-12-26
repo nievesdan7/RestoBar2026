@@ -1,0 +1,32 @@
+/* Aspecto de toda la página. Para cambiar colores, letras o bordes se edita solo este archivo.
+   El nombre del negocio está en appsettings.json. */
+
+@font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("../fuentes/bricolage-grotesque.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: swap;
+}
+
+:root {
+    --letra-titulos: "Bricolage Grotesque", "Segoe UI", sans-serif;
+    --letra-texto: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+
+    --marca: #123f33;           /* barra superior y botones */
+    --marca-fuerte: #0b2b23;    /* botón al pasar el cursor */
+    --sobre-marca: #ffffff;     /* texto encima de la marca */
+    --acento: #f5b52e;          /* detalles que resaltan */
+
+    --fondo: #eef2ef;
+    --superficie: #ffffff;
+    --texto: #17211d;
+    --texto-suave: #52605a;
+    --borde: #c3cdc7;
+
+    --bien-fondo: #d9efe0;
+    --bien-texto: #14532d;
+    --mal-fondo: #fbe0dc;
+    --mal-texto: #8c1d12;
+
+    --redondeo: 10px;
+}

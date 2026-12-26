@@ -1,0 +1,31 @@
+@page
+@model NuevoModel
+@{
+    ViewData["Title"] = "Nuevo usuario";
+}
+<div class="titulo">
+    <h1>Nuevo usuario</h1>
+    <p>Al guardar verás una contraseña temporal para entregarle a la persona.</p>
+</div>
+<form method="post" class="formulario">
+    <div asp-validation-summary="ModelOnly" class="aviso aviso-mal" role="alert"></div>
+    <partial name="_CamposUsuario" for="Datos" />
+    <fieldset>
+        <legend>Rol</legend>
+        <div class="campo">
+            <label asp-for="Rol">Qué podrá hacer</label>
+            <select asp-for="Rol" required>
+                <option value="">Elige un rol</option>
+                @foreach (string rol in Roles.Todos)
+                {
+                    <option value="@rol">@Roles.Texto(rol)</option>
+                }
+            </select>
+            <span asp-validation-for="Rol" class="error"></span>
+        </div>
+    </fieldset>
+    <div class="acciones">
+        <button class="boton">Crear usuario</button>
+        <a href="/Usuarios">Cancelar</a>
+    </div>
+</form>

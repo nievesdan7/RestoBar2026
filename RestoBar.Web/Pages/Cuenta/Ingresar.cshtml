@@ -1,0 +1,19 @@
+@page
+@model IngresarModel
+@{
+    Layout = "_LayoutIngreso";
+    ViewData["Title"] = "Ingresar";
+}
+<h1>Ingresar</h1>
+<form method="post">
+    @if (Model.Espera)
+    {
+        <p class="aviso aviso-mal" role="alert">Demasiados intentos. Espera un minuto y vuelve a probar.</p>
+    }
+    <div asp-validation-summary="ModelOnly" class="aviso aviso-mal" role="alert"></div>
+    <label asp-for="Login">Usuario</label>
+    <input asp-for="Login" required autofocus autocomplete="username" autocapitalize="none" spellcheck="false" />
+    <label asp-for="Clave">Contraseña</label>
+    <input asp-for="Clave" type="password" required autocomplete="current-password" />
+    <button class="boton">Ingresar</button>
+</form>
