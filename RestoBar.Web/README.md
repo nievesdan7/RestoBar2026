@@ -18,6 +18,8 @@ Página web del restobar para PC y celular. Está hecha con C# (ASP.NET Core, .N
    Ese archivo queda en tu PC, fuera de la carpeta del proyecto, y nunca se sube a GitHub. Si tu servidor, puerto o usuario son distintos, cámbialos en `appsettings.json`.
 5. **Ejecutar.** Presiona F5. Se abre `http://localhost:5080` y te pide crear al administrador.
 
+**Si el servidor se apaga solo al elegir una foto** ("localhost rechazó la conexión"), ejecuta con Ctrl+F5 en lugar de F5. Es un problema conocido entre Visual Studio y Brave, y no pierde lo que ya guardaste.
+
 ## Entrar desde el celular
 
 1. Conecta el celular al mismo wifi que la PC.

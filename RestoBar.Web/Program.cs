@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Globalization;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -128,4 +129,22 @@ app.Use(async (http, siguiente) =>
 
 app.MapRazorPages();
 app.MapGet("/fotos/{codigo}", Foto.EnviarAsync);
+
+// Al ejecutar desde Visual Studio, la página la abre el programa y no Visual Studio.
+// Si la abre Visual Studio, con Brave cree que el navegador se cerró al elegir una foto y apaga el servidor.
+if (app.Configuration["ABRIR_NAVEGADOR"] is { Length: > 0 } direccion)
+{
+    app.Lifetime.ApplicationStarted.Register(() =>
+    {
+        try
+        {
+            Process.Start(new ProcessStartInfo(direccion) { UseShellExecute = true });
+        }
+        catch (Exception ex)
+        {
+            app.Logger.LogWarning(ex, "No se pudo abrir el navegador. Entra a {Direccion}", direccion);
+        }
+    });
+}
+
 app.Run();
