@@ -191,6 +191,7 @@ Pedidos.
 | `capetotped` | numeric(12,2) | Sí | Total del pedido |
 | `capefeccre` | timestamp | Sí | Fecha y hora del pedido |
 | `capefecmod` | timestamp | Sí | Fecha de última modificación |
+| `capeclaenv` | varchar(36) | No | Clave única de cada envío, para no registrar dos veces el mismo pedido |
 
 ## `apeddet`
 
@@ -204,6 +205,18 @@ Productos de cada pedido.
 | `cpdecanpro` | integer | Sí | Cantidad pedida |
 | `cpdepreuni` | numeric(9,2) | Sí | Precio unitario en el momento de la venta |
 | `cpdefeccre` | timestamp | Sí | Fecha de creación |
+
+## `aconsum`
+
+Stock que descontó cada línea de un pedido; cada fila es un ingrediente o un producto.
+
+| Columna | Tipo | Obligatorio | Descripción |
+|---|---|---|---|
+| `pacscodcon` | varchar(25) | Sí | Código del consumo |
+| `facscoddet` | varchar(25) | Sí | Línea del pedido que lo descontó. Apunta a `apeddet` |
+| `facscoding` | varchar(25) | No | Ingrediente descontado; vacío si fue un producto. Apunta a `aingred` |
+| `facscodpro` | varchar(25) | No | Producto por unidad descontado; vacío si fue un ingrediente. Apunta a `aproduc` |
+| `cacscancon` | numeric(12,2) | Sí | Cantidad descontada |
 
 ## `apagos`
 

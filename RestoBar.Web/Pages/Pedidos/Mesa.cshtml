@@ -1,0 +1,60 @@
+@page "{codigo}"
+@model MesaModel
+@{
+    ViewData["Title"] = Model.Mesa.Nombre;
+    decimal debe = Model.Debe;
+}
+<div class="titulo titulo-con-accion">
+    <div>
+        <h1>@Model.Mesa.Nombre</h1>
+        @if (debe > 0)
+        {
+            <p>Debe <strong>@Formato.Dinero(debe)</strong></p>
+        }
+        else
+        {
+            <p>@(Model.Pedidos.Count == 0 ? $"Libre, para {Model.Mesa.Capacidad} personas" : "Todo pagado")</p>
+        }
+    </div>
+    @if (Model.Mesa.Activa)
+    {
+        <a class="boton" asp-page="/Pedidos/Nuevo" asp-route-mesa="@Model.Mesa.Codigo">Nuevo pedido</a>
+    }
+</div>
+@if (Model.Pedidos.Count == 0)
+{
+    <p class="vacio">Esta mesa no tiene pedidos abiertos.</p>
+}
+<div class="pedidos">
+    @foreach (var p in Model.Pedidos)
+    {
+        <partial name="_Pedido" model="p" />
+    }
+</div>
+@if (debe > 0)
+{
+    <form method="post" asp-page-handler="Cobrar" class="formulario zona-aparte">
+        <h2>Cobrar</h2>
+        <p>Para dividir la cuenta, cobra una parte y después el resto.</p>
+        <input type="hidden" asp-for="Cobro.Debe" />
+        <fieldset>
+            <label class="opcion"><input asp-for="Cobro.Metodo" type="radio" value="@MetodoPago.Efectivo" /> <strong>Efectivo</strong></label>
+            <label class="opcion"><input asp-for="Cobro.Metodo" type="radio" value="@MetodoPago.Qr" id="con-qr" /> <strong>QR</strong></label>
+        </fieldset>
+        <div class="ajuste">
+            <div class="campo">
+                <label asp-for="Cobro.Monto">Monto en bolivianos</label>
+                <input asp-for="Cobro.Monto" type="number" min="0.01" step="0.01" max="@debe.ToString(System.Globalization.CultureInfo.InvariantCulture)" inputmode="decimal" required />
+            </div>
+            <div class="campo solo-con-qr">
+                <label asp-for="Cobro.Referencia">N.º de comprobante <i>(opcional)</i></label>
+                <input asp-for="Cobro.Referencia" maxlength="100" autocomplete="off" />
+            </div>
+            <button class="boton">Registrar pago</button>
+        </div>
+    </form>
+}
+<p class="pie"><a href="/Pedidos">Volver a las mesas</a></p>
+@section Scripts {
+    <script src="~/js/confirmar.js" asp-append-version="true"></script>
+}

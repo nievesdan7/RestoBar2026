@@ -1,0 +1,26 @@
+@page
+@model CocinaModel
+@{
+    ViewData["Title"] = "Cocina";
+    ViewData["ConMesa"] = true;
+}
+<div data-refrescar>
+    <div class="titulo">
+        <h1>En preparación</h1>
+        <p>El más antiguo primero. Se actualiza sola cada 10 segundos.</p>
+    </div>
+    @if (Model.Pedidos.Count == 0)
+    {
+        <p class="vacio">No hay pedidos en preparación.</p>
+    }
+    <div class="pedidos">
+        @foreach (var p in Model.Pedidos)
+        {
+            <partial name="_Pedido" model="p" />
+        }
+    </div>
+</div>
+@section Scripts {
+    <script src="~/js/confirmar.js" asp-append-version="true"></script>
+    <script src="~/js/refrescar.js" asp-append-version="true"></script>
+}

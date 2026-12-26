@@ -1,0 +1,27 @@
+@model Pedido
+@* Un pedido con sus botones. Se usa en la mesa y en la cocina. ViewData["ConMesa"] muestra el nombre de la mesa. *@
+<article class="pedido">
+    <header>
+        <h2>@(ViewData["ConMesa"] is true ? Model.NombreMesa : $"Pedido {Model.Numero}")</h2>
+        <partial name="_EstadoPedido" model="Model.Estado" />
+    </header>
+    <p class="pedido-dato">@(ViewData["ConMesa"] is true ? $"Pedido {Model.Numero}, " : "")@Model.Hace(), @Model.Usuario</p>
+    <ul class="lineas">
+        @foreach (var l in Model.Lineas)
+        {
+            <li><b>@l.Cantidad</b> <span>@l.Producto</span> <span class="monto">@Formato.Dinero(l.Subtotal)</span></li>
+        }
+    </ul>
+    @if (Model.Observacion != "")
+    {
+        <p class="observacion">@Model.Observacion</p>
+    }
+    @if (Model.Estado == EstadoPedido.EnPreparacion)
+    {
+        <form method="post" class="pedido-botones">
+            <input type="hidden" name="pedido" value="@Model.Codigo" />
+            <button class="boton" asp-page-handler="Entregar">Entregado</button>
+            <button class="enlace" asp-page-handler="Cancelar" data-confirmar="¿Cancelar el pedido @Model.Numero? El stock se devuelve.">Cancelar pedido</button>
+        </form>
+    }
+</article>

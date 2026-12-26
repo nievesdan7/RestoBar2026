@@ -12,8 +12,8 @@ public class RecetaRepositorio(NpgsqlDataSource bd)
 {
     const string CuantosIngredientes = "(select count(*)::int from arecdet d where d.fardcodrec = r.parecodrec)";
 
-    // Alcanza para lo que permita el ingrediente más escaso
-    const string Alcanza =
+    /// <summary>Alcanza para lo que permita el ingrediente más escaso de la receta "r". Null si no hay receta.</summary>
+    internal const string Alcanza =
         """
         (select min(floor(greatest(i.caigcaning, 0) / d.cardcaning))::int
          from arecdet d join aingred i on i.paigcoding = d.fardcoding where d.fardcodrec = r.parecodrec)

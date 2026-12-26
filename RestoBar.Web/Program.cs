@@ -6,6 +6,8 @@ using Npgsql;
 using RestoBar.Web.Comun;
 using RestoBar.Web.Modulos.Categorias;
 using RestoBar.Web.Modulos.Ingredientes;
+using RestoBar.Web.Modulos.Mesas;
+using RestoBar.Web.Modulos.Pedidos;
 using RestoBar.Web.Modulos.Productos;
 using RestoBar.Web.Modulos.Recetas;
 using RestoBar.Web.Modulos.Usuarios;
@@ -36,6 +38,9 @@ builder.Services.AddSingleton<CategoriaRepositorio>();
 builder.Services.AddSingleton<IngredienteRepositorio>();
 builder.Services.AddSingleton<ProductoRepositorio>();
 builder.Services.AddSingleton<RecetaRepositorio>();
+builder.Services.AddSingleton<MesaRepositorio>();
+builder.Services.AddSingleton<PedidoRepositorio>();
+builder.Services.AddSingleton<PagoRepositorio>();
 
 // --- Inicio de sesión y permisos ---------------------------------------
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -55,13 +60,15 @@ builder.Services.AddAuthorization(o =>
     // Por defecto toda página exige haber iniciado sesión. Las excepciones llevan [AllowAnonymous].
     o.FallbackPolicy = new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build();
     o.AddPolicy("SoloAdministrador", p => p.RequireRole(Roles.Administrador));
+    o.AddPolicy("Personal", p => p.RequireRole(Roles.Administrador, Roles.Mesero));
 });
 
 builder.Services.AddRazorPages(o =>
 {
     // Permiso de cada módulo, por carpeta
-    foreach (string carpeta in new[] { "/Usuarios", "/Productos", "/Categorias", "/Ingredientes", "/Recetas" })
+    foreach (string carpeta in new[] { "/Usuarios", "/Productos", "/Categorias", "/Ingredientes", "/Recetas", "/Mesas" })
         o.Conventions.AuthorizeFolder(carpeta, "SoloAdministrador");
+    o.Conventions.AuthorizeFolder("/Pedidos", "Personal");
 })
 .AddMvcOptions(o =>
 {

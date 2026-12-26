@@ -62,10 +62,11 @@ public class IngredienteRepositorio(NpgsqlDataSource bd)
         await ComprobarNombreAsync(cn, tx, nombre, i.Codigo);
 
         // Si 200 gramos pasaran a ser 200 unidades, las recetas quedarían mal
+        await Bloqueo.FilaAsync(cn, tx, "aingred", "paigcoding", i.Codigo);
         await using (var cmd = new NpgsqlCommand(
             $"""
             select i.caigunimed <> @unidad and {CuantasRecetas} > 0
-            from aingred i where i.paigcoding = @codigo for update of i
+            from aingred i where i.paigcoding = @codigo
             """, cn, tx))
         {
             cmd.Parameters.AddWithValue("codigo", i.Codigo);

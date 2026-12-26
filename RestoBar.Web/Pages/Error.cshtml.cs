@@ -21,10 +21,10 @@ public class ErrorModel(IWebHostEnvironment entorno) : PageModel
         Exception? error = HttpContext.Features.Get<IExceptionHandlerFeature>()?.Error;
         if (error is null) return;
 
-        if (error is PostgresException { SqlState: PostgresErrorCodes.UndefinedTable })
+        if (error is PostgresException { SqlState: PostgresErrorCodes.UndefinedTable or PostgresErrorCodes.UndefinedColumn })
         {
-            Titulo = "Faltan las tablas";
-            Explicacion = "La base de datos existe, pero está vacía. Ejecuta BaseDatos/01_estructura.sql en pgAdmin.";
+            Titulo = "Falta actualizar la base de datos";
+            Explicacion = "Ejecuta en pgAdmin, en orden, los scripts de la carpeta BaseDatos que todavía no usaste.";
         }
         else if (error is PostgresException { SqlState: PostgresErrorCodes.InvalidCatalogName })
         {
