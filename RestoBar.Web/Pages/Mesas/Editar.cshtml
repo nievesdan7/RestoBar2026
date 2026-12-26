@@ -1,0 +1,28 @@
+@page "{codigo?}"
+@model EditarModel
+@{
+    ViewData["Title"] = Model.EsNueva ? "Nueva mesa" : "Modificar mesa";
+}
+<div class="titulo">
+    <h1>@ViewData["Title"]</h1>
+</div>
+<form method="post" class="formulario">
+    <div asp-validation-summary="ModelOnly" class="aviso aviso-mal" role="alert"></div>
+    <fieldset>
+        <div class="campo">
+            <label asp-for="Datos.Nombre">Nombre</label>
+            <input asp-for="Datos.Nombre" required maxlength="50" />
+            <span asp-validation-for="Datos.Nombre" class="error"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="Datos.Capacidad">Para cuántas personas</label>
+            <input asp-for="Datos.Capacidad" type="number" min="1" max="100" inputmode="numeric" required />
+            <span asp-validation-for="Datos.Capacidad" class="error"></span>
+        </div>
+        <label class="casilla"><input asp-for="Datos.Activa" /> Habilitada</label>
+    </fieldset>
+    <div class="acciones">
+        <button class="boton">Guardar</button>
+        <a href="/Mesas">Cancelar</a>
+    </div>
+</form>

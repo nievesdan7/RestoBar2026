@@ -1,0 +1,56 @@
+@page "{codigo}"
+@model VerModel
+@{
+    var p = Model.Pedido;
+    ViewData["Title"] = "Pedido " + p.Numero;
+    bool esAdmin = User.IsInRole(Roles.Administrador);
+}
+<div class="titulo">
+    <h1>Pedido @p.Numero</h1>
+    <p>@p.NombreMesa, @p.Fecha.ToString("dd/MM/yyyy HH:mm"), atendió @p.Usuario. <partial name="_EstadoPedido" model="p.Estado" /></p>
+</div>
+<div class="formulario">
+    <ul class="lineas">
+        @foreach (var l in p.Lineas)
+        {
+            <li><b>@l.Cantidad</b> <span>@l.Producto</span> <span class="monto">@Formato.Dinero(l.Subtotal)</span></li>
+        }
+        <li class="suma"><span>Total</span> <span class="monto">@Formato.Dinero(p.Total)</span></li>
+        @if (p.Debe > 0)
+        {
+            <li class="suma"><span>Debe</span> <span class="monto">@Formato.Dinero(p.Debe)</span></li>
+        }
+    </ul>
+    @if (p.Observacion != "")
+    {
+        <p class="observacion">@p.Observacion</p>
+    }
+</div>
+@if (Model.Pagos.Count > 0)
+{
+    <div class="formulario zona-aparte">
+        <h2>Pagos</h2>
+        <ul class="lineas">
+            @foreach (var g in Model.Pagos)
+            {
+                <li class="@(g.Valido ? "" : "anulado")">
+                    <span>
+                        @MetodoPago.Texto(g.Metodo), @g.Fecha.ToString("dd/MM HH:mm"), cobró @g.Usuario@(g.Referencia != "" ? $", comprobante {g.Referencia}" : "")
+                        @(g.Valido ? "" : "(anulado)")
+                    </span>
+                    <span class="monto">@Formato.Dinero(g.Monto)</span>
+                    @if (esAdmin && g.Valido)
+                    {
+                        <form method="post" asp-page-handler="Anular">
+                            <button class="enlace" name="pago" value="@g.Codigo" data-confirmar="¿Anular este pago de @Formato.Dinero(g.Monto)?">Anular</button>
+                        </form>
+                    }
+                </li>
+            }
+        </ul>
+    </div>
+}
+<p class="pie"><a asp-page="/Pedidos/Mesa" asp-route-codigo="@p.Mesa">Ir a @p.NombreMesa</a></p>
+@section Scripts {
+    <script src="~/js/confirmar.js" asp-append-version="true"></script>
+}

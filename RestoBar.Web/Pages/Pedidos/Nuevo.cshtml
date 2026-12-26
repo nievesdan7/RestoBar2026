@@ -1,0 +1,74 @@
+@page "{mesa}"
+@model NuevoModel
+@{
+    ViewData["Title"] = "Pedido para " + Model.DatosMesa.Nombre;
+    var invariante = System.Globalization.CultureInfo.InvariantCulture;
+}
+<div class="titulo">
+    <h1>@ViewData["Title"]</h1>
+</div>
+<div asp-validation-summary="All" class="aviso aviso-mal" role="alert"></div>
+@if (Model.Carta.Count == 0)
+{
+    <p class="vacio">La carta está vacía. Un administrador debe crear los productos.</p>
+}
+else
+{
+    <form method="post" id="pedido">
+        <input type="hidden" name="Envio" value="@Model.Envio" />
+        <input type="search" id="filtro" class="filtro" aria-label="Buscar en la carta" placeholder="Buscar en la carta" />
+        @foreach (var grupo in Model.Carta.GroupBy(p => p.Categoria))
+        {
+            <section class="grupo">
+                <h2>@grupo.Key</h2>
+                <ul class="carta">
+                    @foreach (var p in grupo)
+                    {
+                        int cantidad = Model.Cantidades.GetValueOrDefault(p.Codigo) ?? 0;
+                        bool agotado = p.Quedan == 0 && cantidad == 0;
+                        <li class="plato @(agotado ? "plato-agotado" : "")" data-nombre="@p.Nombre @p.Categoria">
+                            @if (p.RutaFoto != null)
+                            {
+                                <img src="@p.RutaFoto" alt="" width="64" height="64" loading="lazy" />
+                            }
+                            <div class="plato-texto">
+                                <strong>@p.Nombre</strong>
+                                <span>@Formato.Dinero(p.Precio)</span>
+                                @if (agotado)
+                                {
+                                    <em>Agotado</em>
+                                }
+                                else if (p.Quedan <= 10)
+                                {
+                                    <em>Quedan @p.Quedan</em>
+                                }
+                            </div>
+                            @if (!agotado)
+                            {
+                                <div class="contador">
+                                    <button type="button" data-sumar="-1" aria-label="Quitar un @p.Nombre">−</button>
+                                    <input type="number" name="Cantidades[@p.Codigo]" value="@cantidad" min="0" max="99" inputmode="numeric"
+                                           data-precio="@p.Precio.ToString(invariante)" aria-label="Cantidad de @p.Nombre" />
+                                    <button type="button" data-sumar="1" aria-label="Agregar un @p.Nombre">+</button>
+                                </div>
+                            }
+                        </li>
+                    }
+                </ul>
+            </section>
+        }
+        <p class="vacio" id="sin-resultados" hidden>Nada en la carta coincide.</p>
+        <div class="campo observaciones">
+            <label for="Observacion">Observación <i>(opcional)</i></label>
+            <textarea id="Observacion" name="Observacion" rows="2" maxlength="200" placeholder="Sin cebolla, bien cocido…">@Model.Observacion</textarea>
+        </div>
+        <div class="enviar">
+            <a asp-page="/Pedidos/Mesa" asp-route-codigo="@Model.Mesa">Volver</a>
+            <output id="total"></output>
+            <button class="boton">Enviar pedido</button>
+        </div>
+    </form>
+}
+@section Scripts {
+    <script src="~/js/pedido.js" asp-append-version="true"></script>
+}

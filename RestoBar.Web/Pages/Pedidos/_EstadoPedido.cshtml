@@ -1,0 +1,2 @@
+@model string
+<span class="etiqueta @(Model == EstadoPedido.Entregado ? "etiqueta-bien" : Model == EstadoPedido.Cancelado ? "etiqueta-mal" : "etiqueta-espera")">@EstadoPedido.Texto(Model)</span>

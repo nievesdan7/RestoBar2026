@@ -13,7 +13,8 @@ public record Modulo(string Nombre, string Descripcion, string? Ruta, params str
         Ruta != null && (ruta.StartsWithSegments(Ruta) || Secciones.Any(s => ruta.StartsWithSegments(s.Ruta)));
 }
 
-public record Seccion(string Nombre, string Ruta);
+/// <param name="Rol">Si se indica, solo ese rol ve la pestaña.</param>
+public record Seccion(string Nombre, string Ruta, string? Rol = null);
 
 /// <summary>
 /// Lista única de módulos: de aquí salen el menú, las pestañas y la pantalla de inicio.
@@ -24,7 +25,16 @@ public static class CatalogoModulos
 {
     static readonly Modulo[] Todos =
     [
-        new("Pedidos", "Tomar pedidos por mesa y seguir su estado.", null, Roles.Administrador, Roles.Mesero),
+        new("Pedidos", "Tomar pedidos por mesa, seguir su estado y cobrar.", "/Pedidos", Roles.Administrador, Roles.Mesero)
+        {
+            Secciones =
+            [
+                new("Mesas", "/Pedidos"),
+                new("Cocina", "/Pedidos/Cocina"),
+                new("Historial", "/Pedidos/Historial"),
+                new("Editar mesas", "/Mesas", Roles.Administrador)
+            ]
+        },
         new("Carta", "Ver los platos y bebidas disponibles.", null, Roles.Cliente),
         new("Productos", "Platos, bebidas, categorías, ingredientes y recetas.", "/Productos", Roles.Administrador)
         {

@@ -1,0 +1,41 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Mesas";
+    int ocupadas = Model.Mesas.Count(m => m.Pedidos > 0);
+}
+<div data-refrescar>
+    <div class="titulo">
+        <h1>Mesas</h1>
+        <p>@ocupadas @(ocupadas == 1 ? "ocupada" : "ocupadas") de @Model.Mesas.Count.</p>
+    </div>
+    @if (Model.Mesas.Count == 0)
+    {
+        <p class="vacio">No hay mesas habilitadas.</p>
+    }
+    <ul class="sala">
+        @foreach (var m in Model.Mesas)
+        {
+            <li>
+                <a class="mesa @(m.Pedidos > 0 ? "mesa-ocupada" : "")" asp-page="/Pedidos/Mesa" asp-route-codigo="@m.Codigo">
+                    <strong>@m.Nombre</strong>
+                    @if (m.Pedidos == 0)
+                    {
+                        <span>Libre</span>
+                    }
+                    else
+                    {
+                        <span>@(m.Debe > 0 ? Formato.Dinero(m.Debe) : "Pagada")</span>
+                        @if (m.EnPreparacion > 0)
+                        {
+                            <em>En preparación</em>
+                        }
+                    }
+                </a>
+            </li>
+        }
+    </ul>
+</div>
+@section Scripts {
+    <script src="~/js/refrescar.js" asp-append-version="true"></script>
+}

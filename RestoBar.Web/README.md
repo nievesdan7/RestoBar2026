@@ -5,7 +5,7 @@ Página web del restobar para PC y celular. Está hecha con C# (ASP.NET Core, .N
 ## Instalar por primera vez
 
 1. **Visual Studio.** Abre *Visual Studio Installer > Modificar* y marca **Desarrollo de ASP.NET y web**.
-2. **Base de datos.** En pgAdmin crea una base de datos llamada `restobarweb`. Haz clic derecho sobre ella, elige *Query Tool*, abre `BaseDatos/01_estructura.sql` y ejecútalo. Tu base anterior, `restobar2026`, no se toca.
+2. **Base de datos.** En pgAdmin crea una base de datos llamada `restobarweb`. Haz clic derecho sobre ella, elige *Query Tool*, abre `BaseDatos/01_estructura.sql` y ejecútalo. Después haz lo mismo con `BaseDatos/02_mesas_y_pedidos.sql`. Tu base anterior, `restobar2026`, no se toca.
 3. **Proyecto.** Abre `RestoBar.Web/RestoBar.Web.slnx` en Visual Studio.
 4. **Contraseña de PostgreSQL.** Clic derecho en el proyecto `RestoBar.Web`, *Administrar secretos de usuario*, y pega esto con tu contraseña:
 
@@ -32,7 +32,7 @@ La conexión dentro del local usa HTTP, sin cifrar. Por eso el wifi del personal
 
 | Carpeta | Qué contiene |
 |---|---|
-| `BaseDatos/` | Script que crea todas las tablas |
+| `BaseDatos/` | Scripts de la base de datos, numerados en el orden en que se ejecutan |
 | `docs/` | Diccionario de datos: qué significa cada tabla y columna |
 | `Modulos/` | Lógica y consultas SQL, una carpeta por módulo |
 | `Pages/` | Pantallas. Cada `.cshtml` es lo que se ve y su `.cshtml.cs` es lo que hace |
@@ -55,6 +55,16 @@ La conexión dentro del local usa HTTP, sin cifrar. Por eso el wifi del personal
 
 Nada se borra: se inhabilita. Así los pedidos antiguos conservan sus productos.
 
+## Atender una mesa
+
+1. **Mesas:** toca una mesa y pulsa *Nuevo pedido*. Las ocupadas se ven en verde con lo que deben.
+2. **Cocina:** muestra lo que está en preparación y se actualiza sola. Al servirlo, pulsa *Entregado*.
+3. **Cobrar:** en la mesa elige efectivo o QR. Para dividir la cuenta, cobra una parte y después el resto.
+
+La mesa queda libre cuando todo está entregado y pagado. Solo el administrador puede anular un pago, desde *Historial*.
+
+Un producto que se prepara pero no tiene receta también se puede pedir, y en ese caso no descuenta nada.
+
 ## Para la defensa
 
 **¿Qué pasa al iniciar sesión?** `Ingresar.cshtml.cs` busca al usuario, comprueba la contraseña y crea una cookie cifrada con su código y su rol. En cada página, `Sesion.cs` vuelve a consultar la base: si inhabilitas a alguien, queda fuera en su siguiente clic.
@@ -69,10 +79,20 @@ Nada se borra: se inhabilita. Así los pedidos antiguos conservan sus productos.
 
 **¿Por qué un pedido puede tener varios pagos?** Así se puede dividir la cuenta o pagar una parte en efectivo y otra con QR.
 
-**¿Cómo se descuenta el stock?** Hay dos casos. Un producto *Por unidad* tiene su propio stock (`capdstopro`). Uno que *Se prepara* no tiene: descuenta los ingredientes de su receta. El sistema impide que un producto sea las dos cosas a la vez. El descuento automático llega con el módulo de pedidos.
+**¿Cómo se descuenta el stock?** Hay dos casos. Un producto *Por unidad* tiene su propio stock (`capdstopro`). Uno que *Se prepara* no tiene: descuenta los ingredientes de su receta. El sistema impide que un producto sea las dos cosas a la vez. Si no alcanza, el pedido no se guarda y se avisa qué falta.
 
 **¿Por qué el stock no está en el formulario de modificar?** Si alguien cambia un precio mientras se vende, guardaría también un stock viejo. Por eso se corrige aparte, y el cambio se rechaza si el stock se movió mientras tanto.
 
 **¿Cómo se ordena una tabla sin riesgo de inyección SQL?** Una columna no se puede enviar como parámetro, así que lo que llega en la dirección solo sirve para elegir entre las opciones escritas en el código (`Comun/Tabla.cs`).
 
 **¿Dónde se guardan las fotos?** En la base de datos, en Base64, como en el escritorio. El navegador las achica antes de enviarlas (`wwwroot/js/foto.js`).
+
+**¿Qué es una transacción y dónde se usa?** Un pedido guarda la cabecera, sus líneas y descuenta stock. Todo va en una transacción: se hace completo o no se hace nada (`PedidoRepositorio.CrearAsync`).
+
+**¿Y si dos meseros piden la última cerveza a la vez?** El primero bloquea esa fila hasta terminar (`for update`). El segundo espera, ve el stock actualizado y recibe el aviso de que no alcanza.
+
+**¿Y si el celular envía dos veces el mismo pedido?** Cada pedido lleva una clave única (`capeclaenv`). La base rechaza la segunda copia.
+
+**¿Qué pasa con el stock al cancelar?** Se devuelve exactamente lo descontado, que quedó anotado en `aconsum`, aunque la receta haya cambiado después.
+
+**¿Por qué el precio está en `apeddet` si ya está en `aproduc`?** Porque el precio del producto puede cambiar y las ventas antiguas deben conservar el que se cobró.

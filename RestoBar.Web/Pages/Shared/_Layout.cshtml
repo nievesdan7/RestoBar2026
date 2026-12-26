@@ -2,7 +2,10 @@
     PathString ruta = Context.Request.Path;
     bool conMenu = User.Identity?.IsAuthenticated == true && !User.DebeCambiarClave();
     var modulos = CatalogoModulos.Para(User).Where(m => m.Ruta != null).ToList();
-    var secciones = modulos.FirstOrDefault(m => m.Contiene(ruta))?.Secciones ?? [];
+    var secciones = (modulos.FirstOrDefault(m => m.Contiene(ruta))?.Secciones ?? [])
+        .Where(s => s.Rol == null || User.IsInRole(s.Rol)).ToList();
+    // La pestaña actual es la de dirección más específica: /Pedidos/Cocina antes que /Pedidos
+    var seccion = secciones.Where(s => ruta.StartsWithSegments(s.Ruta)).MaxBy(s => s.Ruta.Length);
     string? Marcar(bool actual) => actual ? "page" : null;
 }
 <!DOCTYPE html>
@@ -30,12 +33,12 @@
         }
     </header>
     <main class="contenido">
-        @if (secciones.Length > 0)
+        @if (secciones.Count > 0)
         {
             <nav class="pestanas" aria-label="Secciones">
                 @foreach (var s in secciones)
                 {
-                    <a href="@s.Ruta" aria-current="@Marcar(ruta.StartsWithSegments(s.Ruta))">@s.Nombre</a>
+                    <a href="@s.Ruta" aria-current="@Marcar(s == seccion)">@s.Nombre</a>
                 }
             </nav>
         }

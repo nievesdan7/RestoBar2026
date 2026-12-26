@@ -80,11 +80,9 @@ public class ProductoRepositorio(NpgsqlDataSource bd)
         await ComprobarAsync(cn, tx, p);
 
         // Un producto con receta descuenta ingredientes; uno por unidad descuenta su stock. No puede ser ambos.
+        await Bloqueo.FilaAsync(cn, tx, "aproduc", "papdcodpro", p.Codigo);
         await using (var cmd = new NpgsqlCommand(
-            """
-            select exists (select 1 from areceta where farecodpro = p.papdcodpro)
-            from aproduc p where p.papdcodpro = @codigo for update of p
-            """, cn, tx))
+            "select exists (select 1 from areceta where farecodpro = @codigo)", cn, tx))
         {
             cmd.Parameters.AddWithValue("codigo", p.Codigo);
             if (await cmd.ExecuteScalarAsync() is true && p.PorUnidad)
