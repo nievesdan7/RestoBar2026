@@ -1,0 +1,23 @@
+@page "{codigo?}"
+@model EditarModel
+@{
+    ViewData["Title"] = Model.EsNueva ? "Nueva categoría" : "Modificar categoría";
+}
+<div class="titulo">
+    <h1>@ViewData["Title"]</h1>
+</div>
+<form method="post" class="formulario">
+    <div asp-validation-summary="ModelOnly" class="aviso aviso-mal" role="alert"></div>
+    <fieldset>
+        <div class="campo">
+            <label asp-for="Datos.Nombre">Nombre</label>
+            <input asp-for="Datos.Nombre" required maxlength="100" />
+            <span asp-validation-for="Datos.Nombre" class="error"></span>
+        </div>
+        <label class="casilla"><input asp-for="Datos.Activa" /> Habilitada</label>
+    </fieldset>
+    <div class="acciones">
+        <button class="boton">Guardar</button>
+        <a href="/Categorias">Cancelar</a>
+    </div>
+</form>

@@ -1,7 +1,9 @@
 @{
-    string ruta = Context.Request.Path;
+    PathString ruta = Context.Request.Path;
     bool conMenu = User.Identity?.IsAuthenticated == true && !User.DebeCambiarClave();
-    string? Actual(string r) => (r == "/" ? ruta == "/" : ruta.StartsWith(r)) ? "page" : null;
+    var modulos = CatalogoModulos.Para(User).Where(m => m.Ruta != null).ToList();
+    var secciones = modulos.FirstOrDefault(m => m.Contiene(ruta))?.Secciones ?? [];
+    string? Marcar(bool actual) => actual ? "page" : null;
 }
 <!DOCTYPE html>
 <html lang="es">
@@ -12,28 +14,41 @@
         @if (conMenu)
         {
             <nav class="menu" aria-label="Principal">
-                <a href="/" aria-current="@Actual("/")">Inicio</a>
-                @foreach (var m in CatalogoModulos.Para(User).Where(m => m.Ruta != null))
+                <a href="/" aria-current="@Marcar(ruta == "/")">Inicio</a>
+                @foreach (var m in modulos)
                 {
-                    <a href="@m.Ruta" aria-current="@Actual(m.Ruta!)">@m.Nombre</a>
+                    <a href="@m.Ruta" aria-current="@Marcar(m.Contiene(ruta))">@m.Nombre</a>
                 }
-                <a href="/Cuenta/CambiarClave" aria-current="@Actual("/Cuenta/CambiarClave")">Contraseña</a>
             </nav>
         }
         @if (User.Identity?.IsAuthenticated == true)
         {
             <form method="post" asp-page="/Cuenta/Salir" class="salir">
-                <span class="quien">@User.Identity.Name</span>
+                <a class="quien" href="/Cuenta/CambiarClave" title="Cambiar mi contraseña">@User.Identity.Name</a>
                 <button class="boton-barra">Salir</button>
             </form>
         }
     </header>
     <main class="contenido">
+        @if (secciones.Length > 0)
+        {
+            <nav class="pestanas" aria-label="Secciones">
+                @foreach (var s in secciones)
+                {
+                    <a href="@s.Ruta" aria-current="@Marcar(ruta.StartsWithSegments(s.Ruta))">@s.Nombre</a>
+                }
+            </nav>
+        }
         @if (TempData["Mensaje"] is string mensaje)
         {
             <p class="aviso aviso-bien" role="status">@mensaje</p>
         }
+        @if (TempData["Error"] is string error)
+        {
+            <p class="aviso aviso-mal" role="alert">@error</p>
+        }
         @RenderBody()
     </main>
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

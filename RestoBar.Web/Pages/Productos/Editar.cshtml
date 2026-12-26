@@ -1,0 +1,22 @@
+@page "{codigo}"
+@model EditarModel
+@{
+    ViewData["Title"] = "Modificar producto";
+    ViewData["Unidad"] = "unidades";
+    ViewData["Paso"] = "1";
+}
+<div class="titulo">
+    <h1>Modificar producto</h1>
+    @if (!Model.GuardadoPorUnidad)
+    {
+        <p><a asp-page="/Recetas/Editar" asp-route-producto="@Model.Codigo">Ver su receta</a></p>
+    }
+</div>
+<partial name="_Formulario" model="Model" />
+@if (Model.GuardadoPorUnidad)
+{
+    <partial name="_AjusteStock" for="Ajuste" />
+}
+@section Scripts {
+    <script src="~/js/foto.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,48 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Recetas";
+    ViewData["Marcador"] = "Producto o categoría";
+    ViewData["Vacio"] = "Aquí aparecen los productos que se preparan. Crea uno en la pestaña Productos.";
+}
+<div class="titulo">
+    <h1>Recetas</h1>
+    <p>“Alcanza para” dice cuántas unidades se pueden preparar con el stock actual.</p>
+</div>
+<partial name="_Buscador" model="Model.Tabla" />
+@if (Model.Tabla.Total > 0)
+{
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th ordenar="producto" tabla="Model.Tabla">Producto</th>
+                <th ordenar="categoria" tabla="Model.Tabla">Categoría</th>
+                <th ordenar="ingredientes" tabla="Model.Tabla" class="numero">Ingredientes</th>
+                <th ordenar="alcanza" tabla="Model.Tabla" class="numero">Alcanza para</th>
+                <td></td>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model.Tabla.Filas)
+            {
+                <tr>
+                    <td class="principal">@r.NombreProducto</td>
+                    <td data-titulo="Categoría">@r.NombreCategoria</td>
+                    <td data-titulo="Ingredientes" class="numero">
+                        @if (r.Ingredientes == 0)
+                        {
+                            <span class="etiqueta etiqueta-mal">Falta receta</span>
+                        }
+                        else
+                        {
+                            @r.Ingredientes
+                        }
+                    </td>
+                    <td data-titulo="Alcanza para" class="numero">@(r.Alcanza?.ToString("N0") ?? "–")</td>
+                    <td class="accion"><a asp-page="/Recetas/Editar" asp-route-producto="@r.Producto" aria-label="Modificar la receta de @r.NombreProducto">Modificar</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+<partial name="_Paginas" model="Model.Tabla" />

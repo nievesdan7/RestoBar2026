@@ -1,0 +1,79 @@
+@page "{producto}"
+@model EditarModel
+@{
+    ViewData["Title"] = "Receta de " + Model.Receta.NombreProducto;
+}
+<div class="titulo">
+    <h1>@ViewData["Title"]</h1>
+    @if (Model.Receta.Alcanza is { } alcanza)
+    {
+        <p>Con el stock actual alcanza para @alcanza.ToString("N0").</p>
+    }
+</div>
+@if (Model.Detalle.Count > 0)
+{
+    <form method="post" asp-page-handler="Cantidades" class="formulario">
+        <h2>Ingredientes para una unidad</h2>
+        <table class="tabla tabla-receta">
+            <thead>
+                <tr><th scope="col">Ingrediente</th><th scope="col">Cantidad</th><th scope="col" class="numero">En stock</th><td></td></tr>
+            </thead>
+            <tbody>
+                @for (int i = 0; i < Model.Detalle.Count; i++)
+                {
+                    var d = Model.Detalle[i];
+                    string unidad = Ingrediente.Abreviatura(d.Unidad);
+                    <tr>
+                        <td class="principal">
+                            @d.Ingrediente
+                            @if (!d.Activo)
+                            {
+                                <span class="etiqueta etiqueta-mal">Inhabilitado</span>
+                            }
+                        </td>
+                        <td data-titulo="Cantidad">
+                            <input type="hidden" asp-for="Detalle[i].Codigo" />
+                            <span class="junto">
+                                <input asp-for="Detalle[i].Cantidad" type="number" min="0.01" step="0.01" inputmode="decimal" required aria-label="Cantidad de @d.Ingrediente" />
+                                <span class="unidad">@unidad</span>
+                            </span>
+                            <span asp-validation-for="Detalle[i].Cantidad" class="error"></span>
+                        </td>
+                        <td data-titulo="En stock" class="numero">@Formato.Cantidad(d.Stock) @unidad</td>
+                        <td class="accion"><button class="enlace" form="quitar" name="detalle" value="@d.Codigo" aria-label="Quitar @d.Ingrediente">Quitar</button></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <button class="boton">Guardar cantidades</button>
+    </form>
+    <form method="post" asp-page-handler="Quitar" id="quitar"></form>
+}
+<form method="post" asp-page-handler="Agregar" class="formulario zona-aparte">
+    <h2>Agregar ingrediente</h2>
+    @if (Model.Disponibles.Count == 0)
+    {
+        <p>No quedan ingredientes por agregar. <a href="/Ingredientes/Nuevo">Crear un ingrediente</a></p>
+    }
+    else
+    {
+        <div class="ajuste">
+            <div class="campo">
+                <label for="ingrediente">Ingrediente</label>
+                <select id="ingrediente" name="Nuevo.Codigo" required>
+                    <option value="">Elige uno</option>
+                    @foreach (var i in Model.Disponibles)
+                    {
+                        <option value="@i.Codigo">@i.Nombre (@Ingrediente.Abreviatura(i.Unidad!))</option>
+                    }
+                </select>
+            </div>
+            <div class="campo">
+                <label asp-for="Nuevo.Cantidad">Cantidad para una unidad</label>
+                <input asp-for="Nuevo.Cantidad" type="number" min="0.01" step="0.01" inputmode="decimal" required />
+            </div>
+            <button class="boton @(Model.Detalle.Count > 0 ? "boton-suave" : "")">Agregar</button>
+        </div>
+    }
+</form>
+<p class="pie"><a href="/Recetas">Volver a recetas</a></p>

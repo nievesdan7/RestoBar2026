@@ -43,7 +43,7 @@ public class PrimerAdministradorModel(UsuarioRepositorio usuarios, ServicioClave
         {
             await usuarios.CrearAsync(u, soloSiEsElPrimero: true);
         }
-        catch (UsuarioException ex)
+        catch (ReglaException ex)
         {
             ModelState.AddModelError("", ex.Message);
             return Page();

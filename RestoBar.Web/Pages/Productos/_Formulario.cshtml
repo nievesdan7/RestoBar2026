@@ -1,0 +1,99 @@
+@model FormularioProducto
+<form method="post" enctype="multipart/form-data" class="formulario">
+    <div asp-validation-summary="ModelOnly" class="aviso aviso-mal" role="alert"></div>
+    <fieldset>
+        <legend>Producto</legend>
+        <div class="campo">
+            <label asp-for="Datos.Nombre">Nombre</label>
+            <input asp-for="Datos.Nombre" required maxlength="100" />
+            <span asp-validation-for="Datos.Nombre" class="error"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="Datos.Categoria">Categoría</label>
+            <select asp-for="Datos.Categoria" required asp-items='new SelectList(Model.Categorias, "Codigo", "Nombre")'>
+                <option value="">Elige una categoría</option>
+            </select>
+            <span asp-validation-for="Datos.Categoria" class="error"></span>
+        </div>
+        <div class="campo campo-ancho">
+            <label asp-for="Datos.Descripcion">Descripción <i>(opcional)</i></label>
+            <textarea asp-for="Datos.Descripcion" rows="2" maxlength="500"></textarea>
+            <span asp-validation-for="Datos.Descripcion" class="error"></span>
+        </div>
+    </fieldset>
+    <fieldset>
+        <legend>Precio en bolivianos</legend>
+        <div class="campo">
+            <label asp-for="Datos.Precio">Precio de venta</label>
+            <input asp-for="Datos.Precio" type="number" min="0.01" step="0.01" inputmode="decimal" required />
+            <span asp-validation-for="Datos.Precio" class="error"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="Datos.PrecioMinimo">Precio mínimo <i>(opcional)</i></label>
+            <input asp-for="Datos.PrecioMinimo" type="number" min="0" step="0.01" inputmode="decimal" />
+            <span asp-validation-for="Datos.PrecioMinimo" class="error"></span>
+        </div>
+    </fieldset>
+    <fieldset>
+        <legend>Cómo se vende</legend>
+        <label class="opcion">
+            <input asp-for="Datos.PorUnidad" type="radio" value="false" />
+            <span><strong>Se prepara</strong> Un plato o un cóctel. Descuenta los ingredientes de su receta.</span>
+        </label>
+        <label class="opcion">
+            <input asp-for="Datos.PorUnidad" type="radio" value="true" id="por-unidad" />
+            <span><strong>Por unidad</strong> Una gaseosa o una cerveza. Tiene su propio stock.</span>
+        </label>
+    </fieldset>
+    <fieldset class="solo-por-unidad">
+        <legend>Datos del envase</legend>
+        @if (Model.EsNuevo)
+        {
+            <div class="campo">
+                <label asp-for="Datos.Stock">Cuántas hay ahora</label>
+                <input asp-for="Datos.Stock" type="number" min="0" step="1" inputmode="numeric" />
+                <span asp-validation-for="Datos.Stock" class="error"></span>
+            </div>
+        }
+        <div class="campo">
+            <label asp-for="Datos.Marca">Marca <i>(opcional)</i></label>
+            <input asp-for="Datos.Marca" maxlength="100" />
+            <span asp-validation-for="Datos.Marca" class="error"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="Datos.Volumen">Volumen <i>(opcional)</i></label>
+            <span class="junto">
+                <input asp-for="Datos.Volumen" type="number" min="0" step="0.01" inputmode="decimal" />
+                <select asp-for="Datos.UnidadVolumen" asp-items="new SelectList(Producto.UnidadesVolumen)" aria-label="Unidad del volumen">
+                    <option value="">Unidad</option>
+                </select>
+            </span>
+            <span asp-validation-for="Datos.Volumen" class="error"></span>
+            <span asp-validation-for="Datos.UnidadVolumen" class="error"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="Datos.CodigoBarras">Código de barras <i>(opcional)</i></label>
+            <input asp-for="Datos.CodigoBarras" maxlength="100" autocomplete="off" />
+            <span asp-validation-for="Datos.CodigoBarras" class="error"></span>
+        </div>
+    </fieldset>
+    <fieldset>
+        <legend>Foto</legend>
+        <div class="campo foto">
+            <img id="vista-foto" src="@Model.RutaFoto" alt="Foto del producto" width="160" height="160" hidden="@(Model.RutaFoto == null)" />
+            <div>
+                <label asp-for="ArchivoFoto">Elegir o tomar una foto <i>(opcional)</i></label>
+                <input asp-for="ArchivoFoto" accept="image/jpeg,image/png,image/webp" data-vista="vista-foto" />
+                @if (Model.RutaFoto != null)
+                {
+                    <label class="casilla"><input asp-for="QuitarFoto" /> Quitar la foto actual</label>
+                }
+            </div>
+        </div>
+    </fieldset>
+    <label class="casilla"><input asp-for="Datos.Activo" /> Habilitado: aparece en la carta</label>
+    <div class="acciones">
+        <button class="boton">@(Model.EsNuevo ? "Crear producto" : "Guardar cambios")</button>
+        <a href="/Productos">Cancelar</a>
+    </div>
+</form>

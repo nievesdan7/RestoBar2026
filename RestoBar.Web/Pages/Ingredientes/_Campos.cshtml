@@ -1,0 +1,11 @@
+@model Ingrediente
+<div class="campo">
+    <label asp-for="Nombre">Nombre</label>
+    <input asp-for="Nombre" required maxlength="100" />
+    <span asp-validation-for="Nombre" class="error"></span>
+</div>
+<div class="campo">
+    <label asp-for="Unidad">Se mide en</label>
+    <select asp-for="Unidad" asp-items='new SelectList(Ingrediente.Unidades, "Key", "Value")'></select>
+    <span asp-validation-for="Unidad" class="error"></span>
+</div>

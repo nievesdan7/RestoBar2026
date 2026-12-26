@@ -1,0 +1,62 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Productos";
+    ViewData["Marcador"] = "Nombre, marca, categoría o código de barras";
+    ViewData["Vacio"] = "Todavía no hay productos. Crea primero una categoría y después tu primer plato o bebida.";
+}
+<div class="titulo titulo-con-accion">
+    <h1>Productos</h1>
+    <a class="boton" href="/Productos/Nuevo">Nuevo producto</a>
+</div>
+<partial name="_Buscador" model="Model.Tabla" />
+@if (Model.Tabla.Total > 0)
+{
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th ordenar="nombre" tabla="Model.Tabla">Nombre</th>
+                <th ordenar="categoria" tabla="Model.Tabla">Categoría</th>
+                <th ordenar="precio" tabla="Model.Tabla" class="numero">Precio</th>
+                <th ordenar="stock" tabla="Model.Tabla" class="numero">Stock</th>
+                <th ordenar="estado" tabla="Model.Tabla">Estado</th>
+                <td></td>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model.Tabla.Filas)
+            {
+                <tr>
+                    <td class="principal">
+                        <span class="con-foto">
+                            @if (p.TieneFoto)
+                            {
+                                <img src="@p.RutaFoto" alt="" width="48" height="48" loading="lazy" />
+                            }
+                            else
+                            {
+                                <span class="sin-foto" aria-hidden="true">@p.Nombre![..1].ToUpper()</span>
+                            }
+                            @p.Nombre
+                        </span>
+                    </td>
+                    <td data-titulo="Categoría">@p.NombreCategoria</td>
+                    <td data-titulo="Precio" class="numero">@Formato.Dinero(p.Precio!.Value)</td>
+                    <td data-titulo="Stock" class="numero">
+                        @if (p.PorUnidad)
+                        {
+                            @Formato.Cantidad(p.Stock!.Value)
+                        }
+                        else
+                        {
+                            <a asp-page="/Recetas/Editar" asp-route-producto="@p.Codigo">@(p.TieneReceta ? "Ver receta" : "Falta receta")</a>
+                        }
+                    </td>
+                    <td data-titulo="Estado"><partial name="_Estado" model="p.Activo" /></td>
+                    <td class="accion"><a asp-page="/Productos/Editar" asp-route-codigo="@p.Codigo" aria-label="Modificar @p.Nombre">Modificar</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+<partial name="_Paginas" model="Model.Tabla" />

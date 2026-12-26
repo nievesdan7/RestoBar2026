@@ -31,7 +31,7 @@ public class NuevoModel(UsuarioRepositorio usuarios, ServicioClaves claves) : Pa
         {
             await usuarios.CrearAsync(u);
         }
-        catch (UsuarioException ex)
+        catch (ReglaException ex)
         {
             ModelState.AddModelError("", ex.Message);
             return Page();

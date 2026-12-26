@@ -36,13 +36,24 @@ La conexión dentro del local usa HTTP, sin cifrar. Por eso el wifi del personal
 | `docs/` | Diccionario de datos: qué significa cada tabla y columna |
 | `Modulos/` | Lógica y consultas SQL, una carpeta por módulo |
 | `Pages/` | Pantallas. Cada `.cshtml` es lo que se ve y su `.cshtml.cs` es lo que hace |
-| `Comun/` | Lo que comparten los módulos: roles, menú y generador de códigos |
+| `Comun/` | Lo que comparten los módulos: roles, menú, tablas, ajuste de stock y generador de códigos |
 | `wwwroot/css/tema.css` | Colores, letras y bordes de toda la página |
 | `Program.cs` | Arranque: conexión, permisos y orden de cada solicitud |
 
 **Cambiar el estilo:** edita `wwwroot/css/tema.css`. El nombre del negocio está en `appsettings.json`.
 
 **Agregar un módulo:** crea su carpeta en `Modulos/` y en `Pages/`, agrega su línea en `Comun/CatalogoModulos.cs` para que salga en el menú, y declara su permiso en `Program.cs`.
+
+**Agregar una tabla:** define en el repositorio del módulo su consulta, dónde busca y cómo ordena (`DefinicionTabla`). La página usa `_Buscador`, `<th ordenar="...">` y `_Paginas`. `Modulos/Categorias/` y `Pages/Categorias/` son el ejemplo más corto.
+
+## Cargar la carta
+
+1. **Categorías:** por ejemplo Platos y Bebidas.
+2. **Ingredientes:** con su unidad (gramos, mililitros o unidades) y cuánto hay.
+3. **Productos:** elige *Se prepara* para un plato o cóctel, o *Por unidad* para una gaseosa o cerveza.
+4. **Recetas:** al crear un producto que se prepara, se abre su receta para agregar los ingredientes de **una** unidad.
+
+Nada se borra: se inhabilita. Así los pedidos antiguos conservan sus productos.
 
 ## Para la defensa
 
@@ -57,3 +68,11 @@ La conexión dentro del local usa HTTP, sin cifrar. Por eso el wifi del personal
 **¿Y si dos personas guardan a la vez?** El código de cada registro se genera con una sola instrucción SQL sobre `xnumcor`, así que no se repite.
 
 **¿Por qué un pedido puede tener varios pagos?** Así se puede dividir la cuenta o pagar una parte en efectivo y otra con QR.
+
+**¿Cómo se descuenta el stock?** Hay dos casos. Un producto *Por unidad* tiene su propio stock (`capdstopro`). Uno que *Se prepara* no tiene: descuenta los ingredientes de su receta. El sistema impide que un producto sea las dos cosas a la vez. El descuento automático llega con el módulo de pedidos.
+
+**¿Por qué el stock no está en el formulario de modificar?** Si alguien cambia un precio mientras se vende, guardaría también un stock viejo. Por eso se corrige aparte, y el cambio se rechaza si el stock se movió mientras tanto.
+
+**¿Cómo se ordena una tabla sin riesgo de inyección SQL?** Una columna no se puede enviar como parámetro, así que lo que llega en la dirección solo sirve para elegir entre las opciones escritas en el código (`Comun/Tabla.cs`).
+
+**¿Dónde se guardan las fotos?** En la base de datos, en Base64, como en el escritorio. El navegador las achica antes de enviarlas (`wwwroot/js/foto.js`).

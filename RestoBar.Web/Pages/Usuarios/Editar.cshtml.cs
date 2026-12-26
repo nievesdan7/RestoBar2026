@@ -46,7 +46,7 @@ public class EditarModel(UsuarioRepositorio usuarios, ServicioClaves claves) : P
         {
             await usuarios.ModificarAsync(u);
         }
-        catch (UsuarioException ex)
+        catch (ReglaException ex)
         {
             ModelState.AddModelError("", ex.Message);
             return Page();

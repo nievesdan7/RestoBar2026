@@ -1,0 +1,11 @@
+@model Tabla
+@* La página que lo usa define ViewData["Marcador"]: el texto de ayuda del buscador *@
+<form method="get" class="buscador" role="search">
+    <input type="search" name="buscar" value="@Model.Buscar" aria-label="Buscar" placeholder="@ViewData["Marcador"]" />
+    <input type="hidden" name="orden" value="@Model.Orden" />
+    @if (Model.Desc)
+    {
+        <input type="hidden" name="desc" value="true" />
+    }
+    <button class="boton boton-suave">Buscar</button>
+</form>

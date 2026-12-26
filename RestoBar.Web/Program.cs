@@ -1,8 +1,13 @@
+using System.Globalization;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Npgsql;
 using RestoBar.Web.Comun;
+using RestoBar.Web.Modulos.Categorias;
+using RestoBar.Web.Modulos.Ingredientes;
+using RestoBar.Web.Modulos.Productos;
+using RestoBar.Web.Modulos.Recetas;
 using RestoBar.Web.Modulos.Usuarios;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -27,6 +32,10 @@ builder.Services.AddSingleton(_ =>
 // --- Servicios de cada módulo ------------------------------------------
 builder.Services.AddSingleton<UsuarioRepositorio>();
 builder.Services.AddSingleton<ServicioClaves>();
+builder.Services.AddSingleton<CategoriaRepositorio>();
+builder.Services.AddSingleton<IngredienteRepositorio>();
+builder.Services.AddSingleton<ProductoRepositorio>();
+builder.Services.AddSingleton<RecetaRepositorio>();
 
 // --- Inicio de sesión y permisos ---------------------------------------
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -51,7 +60,19 @@ builder.Services.AddAuthorization(o =>
 builder.Services.AddRazorPages(o =>
 {
     // Permiso de cada módulo, por carpeta
-    o.Conventions.AuthorizeFolder("/Usuarios", "SoloAdministrador");
+    foreach (string carpeta in new[] { "/Usuarios", "/Productos", "/Categorias", "/Ingredientes", "/Recetas" })
+        o.Conventions.AuthorizeFolder(carpeta, "SoloAdministrador");
+})
+.AddMvcOptions(o =>
+{
+    // Solo es obligatorio lo que lleva [Required], con su mensaje en español
+    o.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
+
+    // Mensajes en español cuando se escribe algo que no es un número
+    var mensajes = o.ModelBindingMessageProvider;
+    mensajes.SetAttemptedValueIsInvalidAccessor((_, _) => "Ese valor no es válido.");
+    mensajes.SetValueMustBeANumberAccessor(_ => "Escribe un número.");
+    mensajes.SetValueMustNotBeNullAccessor(_ => "Este dato es obligatorio.");
 });
 
 // Máximo 10 intentos de ingreso por minuto desde cada dispositivo
@@ -68,6 +89,11 @@ builder.Services.AddRateLimiter(o =>
         return ValueTask.CompletedTask;
     };
 });
+
+// Números y fechas al estilo de Bolivia, sin depender del idioma de Windows
+var bolivia = CultureInfo.GetCultureInfo("es-BO");
+CultureInfo.DefaultThreadCurrentCulture = bolivia;
+CultureInfo.DefaultThreadCurrentUICulture = bolivia;
 
 var app = builder.Build();
 
@@ -94,4 +120,5 @@ app.Use(async (http, siguiente) =>
 });
 
 app.MapRazorPages();
+app.MapGet("/fotos/{codigo}", Foto.EnviarAsync);
 app.Run();

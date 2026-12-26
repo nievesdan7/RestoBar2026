@@ -20,6 +20,3 @@ public class Usuario
 
     public string NombreCompleto => $"{Nombres} {ApellidoPaterno} {ApellidoMaterno}".Trim();
 }
-
-/// <summary>Error esperado, con un mensaje que se le puede mostrar a la persona.</summary>
-public class UsuarioException(string mensaje) : Exception(mensaje);
