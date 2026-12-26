@@ -1,0 +1,45 @@
+@page "{codigo}"
+@model EditarModel
+@{
+    ViewData["Title"] = "Modificar usuario";
+}
+<div class="titulo">
+    <h1>Modificar usuario</h1>
+</div>
+<form method="post" class="formulario">
+    <div asp-validation-summary="ModelOnly" class="aviso aviso-mal" role="alert"></div>
+    <partial name="_CamposUsuario" for="Datos" />
+    <fieldset>
+        <legend>Rol y estado</legend>
+        @if (Model.EsMiCuenta)
+        {
+            <p>No puedes cambiar tu propio rol ni inhabilitarte. Así el sistema nunca se queda sin administrador.</p>
+        }
+        else
+        {
+            <div class="campo">
+                <label asp-for="Rol">Qué podrá hacer</label>
+                <select asp-for="Rol">
+                    @foreach (string rol in Roles.Todos)
+                    {
+                        <option value="@rol">@Roles.Texto(rol)</option>
+                    }
+                </select>
+                <span asp-validation-for="Rol" class="error"></span>
+            </div>
+            <label class="casilla"><input asp-for="Activo" /> Puede entrar al sistema</label>
+        }
+    </fieldset>
+    <div class="acciones">
+        <button class="boton">Guardar cambios</button>
+        <a href="/Usuarios">Cancelar</a>
+    </div>
+</form>
+@if (!Model.EsMiCuenta)
+{
+    <form method="post" asp-page-handler="Restablecer" class="formulario zona-aparte">
+        <h2>¿Olvidó su contraseña?</h2>
+        <p>Se generará una temporal y se cerrarán sus sesiones abiertas.</p>
+        <button class="boton boton-suave">Restablecer contraseña</button>
+    </form>
+}

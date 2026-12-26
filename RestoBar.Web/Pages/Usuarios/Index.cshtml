@@ -1,0 +1,47 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Usuarios";
+}
+<div class="titulo titulo-con-accion">
+    <h1>Usuarios</h1>
+    <a class="boton" href="/Usuarios/Nuevo">Nuevo usuario</a>
+</div>
+@if (TempData["ClaveTemporal"] is string clave)
+{
+    <div class="aviso aviso-clave" role="status">
+        <p>Contraseña temporal de <strong>@TempData["ClaveDe"]</strong>:</p>
+        <code>@clave</code>
+        <p>Anótala ahora, porque no se volverá a mostrar. Tendrá que cambiarla al entrar.</p>
+    </div>
+}
+<form method="get" class="buscador" role="search">
+    <input asp-for="Buscar" type="search" name="buscar" aria-label="Buscar usuario" placeholder="Nombre, usuario o documento" />
+    <button class="boton boton-suave">Buscar</button>
+</form>
+@if (Model.Lista.Count == 0)
+{
+    <p>Nadie coincide con “@Model.Buscar”. <a href="/Usuarios">Ver todos</a></p>
+}
+else
+{
+    <ul class="lista">
+        @foreach (var u in Model.Lista)
+        {
+            <li>
+                <a class="fila" asp-page="/Usuarios/Editar" asp-route-codigo="@u.Codigo">
+                    <span class="fila-principal">
+                        <strong>@u.NombreCompleto</strong>
+                        <span>@u.Login</span>
+                    </span>
+                    <span class="fila-dato">@u.TipoDocumento @u.NumeroDocumento</span>
+                    <span class="etiqueta">@Roles.Texto(u.Rol)</span>
+                    @if (!u.Activo)
+                    {
+                        <span class="etiqueta etiqueta-mal">Inhabilitado</span>
+                    }
+                </a>
+            </li>
+        }
+    </ul>
+}

@@ -1,0 +1,39 @@
+@{
+    string ruta = Context.Request.Path;
+    bool conMenu = User.Identity?.IsAuthenticated == true && !User.DebeCambiarClave();
+    string? Actual(string r) => (r == "/" ? ruta == "/" : ruta.StartsWith(r)) ? "page" : null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<partial name="_Cabecera" />
+<body>
+    <header class="barra">
+        <a class="marca" href="/">@Configuracion["Negocio:Nombre"]</a>
+        @if (conMenu)
+        {
+            <nav class="menu" aria-label="Principal">
+                <a href="/" aria-current="@Actual("/")">Inicio</a>
+                @foreach (var m in CatalogoModulos.Para(User).Where(m => m.Ruta != null))
+                {
+                    <a href="@m.Ruta" aria-current="@Actual(m.Ruta!)">@m.Nombre</a>
+                }
+                <a href="/Cuenta/CambiarClave" aria-current="@Actual("/Cuenta/CambiarClave")">Contraseña</a>
+            </nav>
+        }
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <form method="post" asp-page="/Cuenta/Salir" class="salir">
+                <span class="quien">@User.Identity.Name</span>
+                <button class="boton-barra">Salir</button>
+            </form>
+        }
+    </header>
+    <main class="contenido">
+        @if (TempData["Mensaje"] is string mensaje)
+        {
+            <p class="aviso aviso-bien" role="status">@mensaje</p>
+        }
+        @RenderBody()
+    </main>
+</body>
+</html>

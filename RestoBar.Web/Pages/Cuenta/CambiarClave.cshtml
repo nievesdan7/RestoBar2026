@@ -1,0 +1,23 @@
+@page
+@model CambiarClaveModel
+@{
+    ViewData["Title"] = "Cambiar contraseña";
+}
+<div class="titulo">
+    <h1>Cambiar contraseña</h1>
+    @if (User.DebeCambiarClave())
+    {
+        <p>Entraste con una contraseña temporal. Crea la tuya para continuar.</p>
+    }
+</div>
+<form method="post" class="formulario formulario-corto">
+    <div asp-validation-summary="ModelOnly" class="aviso aviso-mal" role="alert"></div>
+    <label asp-for="Actual">Contraseña actual</label>
+    <input asp-for="Actual" type="password" required autocomplete="current-password" />
+    <label asp-for="Nueva">Contraseña nueva</label>
+    <input asp-for="Nueva" type="password" required minlength="@ServicioClaves.LargoMinimo" autocomplete="new-password" aria-describedby="ayuda-clave" />
+    <small id="ayuda-clave">Al menos @ServicioClaves.LargoMinimo caracteres.</small>
+    <label asp-for="Repetida">Repite la contraseña nueva</label>
+    <input asp-for="Repetida" type="password" required autocomplete="new-password" />
+    <button class="boton">Cambiar contraseña</button>
+</form>

@@ -1,0 +1,9 @@
+@page
+@model ErrorModel
+@{
+    Layout = "_LayoutIngreso";
+    ViewData["Title"] = "Error";
+}
+<h1>@Model.Titulo</h1>
+<p>@Model.Explicacion</p>
+<a class="boton" href="/">Volver a intentar</a>
