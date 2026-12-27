@@ -207,7 +207,9 @@ legend { margin-bottom: .75rem; padding: 0; font: 400 1.6rem/1.2 var(--letra-tit
 /* Mesas */
 /* Salón: el dibujo del local abajo y, encima, un enlace por mesa ubicado en porcentajes (Plano.cs) */
 /* Más ancho que el resto de la página: usa casi toda la ventana */
-.salon { --mitad: min(640px, 50vw - 1.75rem); position: relative; margin: 0 calc(50% - var(--mitad)); }
+.salon-caja { --mitad: min(640px, 50vw - 1.75rem); margin: 0 calc(50% - var(--mitad)); }
+.salon { position: relative; }
+.salon-botones { display: none; }
 .salon > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .letrero { fill: var(--sobre-marca); font: 400 20px var(--letra-titulos); text-anchor: middle; dominant-baseline: central; letter-spacing: .04em; }
 .letrero-frente { fill: var(--acento); font-size: 13px; }
@@ -421,9 +423,17 @@ legend { margin-bottom: .75rem; padding: 0; font: 400 1.6rem/1.2 var(--letra-tit
     .tabla-receta tbody tr, .tabla-receta tbody tr + tr { padding: .75rem 0; border-top: 1px solid var(--borde); border-radius: 0; margin: 0; }
     .paginas-botones { flex: 1 1 100%; }
     .paginas-botones .boton { flex: 1; }
-    .salon { margin: 0 -.75rem; }
-    .mesa-palabra, .letrero { display: none; }
-    .mesa-cartel { max-width: 3.6rem; min-width: 1.5rem; padding: 0 .3rem; border-radius: 6px; }
+    /* El local se agranda dentro de su marco (salon.js). Un dedo lo mueve o baja la página; dos dedos lo agrandan */
+    .salon-caja { position: relative; margin: 0 -1rem; }
+    .salon-marco { max-height: 60vh; max-height: 60svh; overflow: auto; scrollbar-width: none; touch-action: pan-x pan-y; }
+    .salon { width: calc(var(--zoom, 1.5) * 100%); }
+    .salon-botones { position: absolute; bottom: calc(100% + 3.1rem); right: 1rem; display: flex; gap: .5rem; } /* a la derecha del título */
+    .salon-botones button { width: 46px; height: 46px; padding: 0; border: 1px solid var(--borde); border-radius: var(--redondeo); background: var(--superficie); color: var(--texto); font: 600 1.5rem/1 var(--letra-texto); }
+    .salon-botones button:last-child { font-size: .9rem; }
+    .salon-marco:not(.salon-cerca) :is(.mesa-palabra, .letrero) { display: none; }
+    .salon-cerca .mesa-cartel { max-width: 8.5rem; }
+    .salon-marco:not(.salon-cerca) .mesa-cartel { max-width: 3.6rem; }
+    .mesa-cartel { min-width: 1.5rem; padding: 0 .3rem; border-radius: 6px; }
     .mesa-cartel strong { font-size: .95rem; }
     .mesa-barra .mesa-cartel { top: 52%; left: 52%; }
     .cuentas { display: grid; gap: .6rem; margin-top: 1.25rem; }
