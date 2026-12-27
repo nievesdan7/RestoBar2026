@@ -27,9 +27,5 @@
     }
     <span class="mesa-cartel">
         <strong>@if (numerada) {<span class="mesa-palabra">Mesa </span>}@(numerada ? Model.Nombre[5..] : Model.Nombre)</strong>
-        @if (ocupada)
-        {
-            <span class="mesa-estado">@Model.Estado</span>
-        }
     </span>
 </a>
