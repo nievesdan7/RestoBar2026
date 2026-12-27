@@ -77,11 +77,11 @@ Un producto que se prepara pero no tiene receta también se puede pedir, y en es
 
 ## Pedidos de los clientes con QR
 
-1. En *Pedidos > Editar mesas > Códigos QR* revisa la dirección de la PC y pulsa *Imprimir*. Sale una tarjeta por mesa.
+1. En *Pedidos > Editar mesas > Códigos QR* pulsa *Imprimir*. Sale una tarjeta por mesa. La página detecta sola la dirección de la PC; si está en varias redes, elige la de los clientes en *Red de esta PC*.
 2. El cliente se conecta al wifi, escanea el de su mesa, elige y pulsa *Enviar a cocina*. No se registra ni inicia sesión.
 3. El pedido pasa directo a *Cocina*, como *Cliente, desde su mesa*. El cliente ve si está en preparación o entregado y cuánto falta pagar. Si fue por error, el mesero lo cancela y el stock vuelve.
 
-- **Si la dirección de la PC cambia**, los códigos impresos dejan de abrir. Para evitarlo, reserva su dirección en el router.
+- **Si la dirección de la PC cambia**, la pantalla muestra los códigos nuevos, pero los ya impresos dejan de abrir. Para evitarlo, reserva su dirección en el router.
 - **Si alguien usa mal un código**, elige la mesa y pulsa *Cambiar los códigos*. El anterior deja de servir.
 - **Solo mirar:** `/Carta` muestra la misma carta, sin mesa y sin poder pedir.
 
