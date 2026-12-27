@@ -356,6 +356,67 @@ legend { margin-bottom: .75rem; padding: 0; font: 400 1.6rem/1.2 var(--letra-tit
 .ingreso-panel label { margin-top: 1rem; }
 .ingreso-panel .boton { margin-top: 1.5rem; width: 100%; }
 
+/* La carta para los clientes: el "Nuestro Menú" del tríptico, con fotos redondas */
+@media (prefers-reduced-motion: no-preference) { html:has(.carta-publica) { scroll-behavior: smooth; } }
+.carta-publica main { max-width: 1000px; margin: 0 auto; padding: 0 1.25rem 2rem; }
+.carta-portada { position: relative; display: flex; flex-direction: column; align-items: center; gap: .25rem; padding: 1.5rem 1rem 1.25rem; text-align: center; }
+.carta-portada::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 118px; background: var(--pino) 0 0 / 480px; -webkit-mask: var(--curva) 0 0 / 100% 100% no-repeat; mask: var(--curva) 0 0 / 100% 100% no-repeat; --curva: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V52C72 40 52 46 34 62 20 76 10 88 0 94Z'/%3E%3C/svg%3E"); }
+.carta-portada img { filter: drop-shadow(0 6px 14px rgb(0 0 0 / .6)); }
+.carta-portada h1 { font-size: 3.4rem; }
+.carta-categorias { position: sticky; top: 0; z-index: 1; display: flex; gap: .5rem; margin: 0 -1.25rem 1.5rem; padding: .6rem 1.25rem; overflow-x: auto; scrollbar-width: none; background: var(--fondo) var(--madera); }
+.carta-categorias a { display: flex; flex: none; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--marca); border-radius: var(--redondeo); color: var(--marca); font: 1.2rem var(--letra-titulos); text-decoration: none; }
+.carta-categorias a:first-child { margin-left: auto; } /* centradas si entran; si no, se deslizan */
+.carta-categorias a:last-child { margin-right: auto; }
+.carta-grupo { margin-bottom: 2.5rem; scroll-margin-top: 76px; }
+.carta-grupo h2 { margin-bottom: 1.25rem; font-size: 2.1rem; text-align: center; overflow-wrap: anywhere; }
+.carta-grupo ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 1.5rem 2rem; }
+.carta-plato { display: flex; align-items: center; gap: 1.1rem; min-width: 0; }
+.carta-plato img { flex: none; border: 3px solid var(--texto); border-radius: 50%; object-fit: cover; }
+.carta-plato > div { min-width: 0; overflow-wrap: anywhere; }
+.carta-plato h3 { margin: 0; font: 400 1.45rem/1.15 var(--letra-titulos); }
+.carta-plato p { margin: .15rem 0; color: var(--texto-suave); }
+.carta-plato strong { color: var(--marca); font-size: 1.15rem; }
+.carta-plato em { color: var(--mal-texto); font-style: normal; }
+.carta-publica .aviso { max-width: 560px; margin-inline: auto; text-align: center; }
+.carta-agotado img { filter: grayscale(1); opacity: .55; }
+.carta-agotado :is(h3, strong) { color: var(--texto-suave); }
+.carta-pie { padding: 1.5rem 1.25rem 2.5rem; color: var(--texto-suave); text-align: center; overflow-wrap: anywhere; }
+.carta-pie p:first-child { color: var(--texto); font: 1.5rem/1.2 var(--letra-titulos); }
+
+.carta-precio { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; }
+.carta-plato > div { flex: 1; }
+.carta-precio .contador { margin-left: auto; }
+.carta-elegido img { border-color: var(--marca); }
+.carta-mesa { max-width: 560px; margin: 0 auto 1rem; padding: 1rem 1.25rem; border-radius: var(--redondeo); background: var(--superficie); text-align: center; }
+.carta-mesa ul { margin: .5rem 0; text-align: left; }
+.carta-mesa li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--borde); }
+.carta-mesa li span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.carta-mesa .etiqueta { flex: none; }
+.carta-mesa p { color: var(--texto-suave); }
+.carta-mesa p strong { color: var(--texto); }
+.carta-barra { position: sticky; bottom: 0; z-index: 1; margin: 0 -1.25rem; padding: .75rem 1.25rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--pino) 0 0 / 480px 5px repeat-x, var(--madera) var(--fondo); text-align: center; }
+.carta-barra .boton { justify-content: space-between; gap: 1.5rem; width: 100%; max-width: 440px; min-height: 54px; font-size: 1.1rem; }
+#resumen { width: min(480px, 100% - 2rem); max-height: 85vh; padding: 1.25rem; border: 1px solid var(--borde); border-radius: var(--redondeo); background: var(--superficie); color: var(--texto); }
+#resumen::backdrop { background: rgb(0 0 0 / .65); }
+#resumen label { margin: 1rem 0 .35rem; }
+#resumen .boton { width: 100%; margin-top: .75rem; }
+#resumen .lineas span:not(.monto) { flex: 1; min-width: 40%; overflow-wrap: anywhere; }
+
+/* Tarjetas con el QR de cada mesa. Siempre negro sobre blanco, que es lo que mejor leen las cámaras */
+.qr-datos .formulario { margin-bottom: 1.25rem; }
+.qr-datos small { display: block; margin-top: .75rem; }
+.qr-hoja { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.qr-tarjeta { padding: 1.1rem; border-radius: var(--redondeo); background: #fff; color: #000; text-align: center; }
+.qr-tarjeta svg { display: block; width: 100%; max-width: 260px; margin: 0 auto; }
+.qr-titulo { font: 2rem/1.1 var(--letra-titulos); overflow-wrap: anywhere; }
+@media print {
+    .qr-datos { display: none; }
+    .qr-hoja { grid-template-columns: repeat(2, 78mm); justify-content: center; gap: 4mm; margin: 0; }
+    .qr-tarjeta { height: 85mm; padding: 4mm; border: 1px dashed #999; border-radius: 0; font-size: 10pt; line-height: 1.25; break-inside: avoid; }
+    .qr-tarjeta svg { width: 54mm; }
+    .qr-titulo { font-size: 20pt; }
+}
+
 /* Al pasar el cursor. Solo con mouse: en un celular el efecto se quedaría pegado después de tocar */
 @media (hover: hover) and (pointer: fine) {
     .menu a:hover { background: var(--superficie); }
@@ -452,5 +513,6 @@ legend { margin-bottom: .75rem; padding: 0; font: 400 1.6rem/1.2 var(--letra-tit
     .cifra-principal { grid-column: 1 / -1; }
     .linea-compra { grid-template-columns: 1fr 1fr; }
     .linea-articulo { grid-column: 1 / -1; }
+    .carta-plato img { width: 84px; height: 84px; }
     .enviar { bottom: calc(61px + env(safe-area-inset-bottom)); }
 }

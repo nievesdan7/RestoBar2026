@@ -40,9 +40,15 @@ public class ProductoRepositorio(NpgsqlDataSource bd)
         return await r.ReadAsync() ? Leer(r) : null;
     }
 
-    public async Task<string?> FotoAsync(string codigo)
+    /// <param name="soloEnCarta">true: solo si el producto y su categoría están habilitados.</param>
+    public async Task<string?> FotoAsync(string codigo, bool soloEnCarta)
     {
-        await using var cmd = bd.CreateCommand("select capdfotpro from aproduc where papdcodpro = @codigo");
+        await using var cmd = bd.CreateCommand(
+            """
+            select p.capdfotpro from aproduc p join acatpro c on c.pacpcodcat = p.fapdcodcat
+            where p.papdcodpro = @codigo and (not @soloencarta or (p.capdestpro and c.cacpestcat))
+            """);
+        cmd.Parameters.AddWithValue("soloencarta", soloEnCarta);
         cmd.Parameters.AddWithValue("codigo", codigo);
         return await cmd.ExecuteScalarAsync() as string;
     }

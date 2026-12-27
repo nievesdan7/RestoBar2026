@@ -7,7 +7,7 @@
 }
 <div class="titulo">
     <h1>Pedido @p.Numero</h1>
-    <p>@p.NombreMesa, @p.Fecha.ToString("dd/MM/yyyy HH:mm"), atendió @p.Usuario. <partial name="_EstadoPedido" model="p.Estado" /></p>
+    <p>@p.NombreMesa, @p.Fecha.ToString("dd/MM/yyyy HH:mm"). Atendió: @p.Atendio. <partial name="_EstadoPedido" model="p.Estado" /></p>
 </div>
 <div class="formulario">
     <ul class="lineas">

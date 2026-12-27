@@ -26,10 +26,11 @@ public static class Foto
         b.StartsWith((ReadOnlySpan<byte>)[0x89, 0x50, 0x4E, 0x47]) ? "image/png" :
         b.Length > 12 && b.StartsWith("RIFF"u8) && b[8..12].SequenceEqual("WEBP"u8) ? "image/webp" : null;
 
-    /// <summary>Dirección /fotos/{codigo}. La ve cualquiera que haya iniciado sesión.</summary>
+    /// <summary>Dirección /fotos/{codigo}. El personal ve todas; los clientes, solo las de productos que están en la carta.</summary>
     public static async Task<IResult> EnviarAsync(string codigo, ProductoRepositorio productos, HttpContext http)
     {
-        string? base64 = await productos.FotoAsync(codigo);
+        bool esPersonal = http.User.IsInRole(Roles.Administrador) || http.User.IsInRole(Roles.Mesero);
+        string? base64 = await productos.FotoAsync(codigo, soloEnCarta: !esPersonal);
         if (string.IsNullOrWhiteSpace(base64)) return Results.NotFound();
         byte[] bytes = Convert.FromBase64String(base64);
         if (Tipo(bytes) is not { } tipo) return Results.NotFound();

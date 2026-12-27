@@ -35,7 +35,7 @@ public static class CatalogoModulos
                 new("Editar mesas", "/Mesas", Roles.Administrador)
             ]
         },
-        new("Carta", "Ver los platos y bebidas disponibles.", null, Roles.Cliente),
+        new("Carta", "Ver los platos y bebidas disponibles.", "/Carta", Roles.Cliente),
         new("Productos", "Platos, bebidas, categorías, ingredientes y recetas.", "/Productos", Roles.Administrador)
         {
             Secciones =

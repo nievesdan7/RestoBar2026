@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Npgsql;
 using RestoBar.Web.Comun;
 using RestoBar.Web.Modulos.Impresion;
 using RestoBar.Web.Modulos.Mesas;
@@ -10,8 +9,7 @@ using RestoBar.Web.Modulos.Usuarios;
 namespace RestoBar.Web.Pages.Pedidos;
 
 /// <summary>La carta con contadores, pensada para tomar el pedido desde el celular.</summary>
-public class NuevoModel(
-    PedidoRepositorio pedidos, MesaRepositorio mesas, Documentos documentos, ServicioImpresion impresion) : PageModel
+public class NuevoModel(PedidoRepositorio pedidos, MesaRepositorio mesas, ImpresionComandas comandas) : PageModel
 {
     [BindProperty(SupportsGet = true)] public string Mesa { get; set; } = "";
 
@@ -45,21 +43,8 @@ public class NuevoModel(
             return await MostrarAsync();
         }
 
-        // El pedido ya está guardado: si la impresora falla solo se avisa
         TempData["Mensaje"] = "El pedido fue enviado.";
-        try
-        {
-            if (pedido != null && await documentos.ComandaAsync(pedido) is { } comanda)
-            {
-                var fallaron = await impresion.ImprimirAsync(Impresora.Cocina, comanda);
-                if (fallaron?.Count > 0)
-                    TempData["Error"] = $"La comanda no salió en {string.Join(", ", fallaron)}. Avisa a cocina o imprímela desde el pedido.";
-            }
-        }
-        catch (NpgsqlException)
-        {
-            TempData["Error"] = "El pedido se guardó, pero no se pudo preparar la comanda. Avisa a cocina.";
-        }
+        if (pedido != null && await comandas.EnviarAsync(pedido) is { } aviso) TempData["Error"] = aviso;
         return RedirectToPage("/Pedidos/Mesa", new { codigo = Mesa });
     }
 

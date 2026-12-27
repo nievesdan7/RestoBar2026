@@ -7,7 +7,10 @@
 }
 <div class="titulo titulo-con-accion">
     <h1>Editar mesas</h1>
-    <a class="boton" href="/Mesas/Editar">Nueva mesa</a>
+    <div class="acciones">
+        <a href="/Mesas/Codigos">Códigos QR</a>
+        <a class="boton" href="/Mesas/Editar">Nueva mesa</a>
+    </div>
 </div>
 <partial name="_Buscador" model="Model.Tabla" />
 @if (Model.Tabla.Total > 0)

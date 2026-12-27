@@ -131,10 +131,11 @@ public class PedidoRepositorio(NpgsqlDataSource bd)
     /// <summary>
     /// Registra el pedido y descuenta el stock en una sola transacción: o se guarda todo, o nada.
     /// </summary>
+    /// <param name="usuario">Quién lo registra, o null si lo hace el cliente con el QR de su mesa.</param>
     /// <param name="envio">Clave que identifica este envío. Repetirla devuelve el pedido ya creado.</param>
     /// <param name="cantidades">Código de producto y cuántos. El precio sale de la base, nunca del celular.</param>
     /// <returns>El código del pedido, o null si este envío ya estaba registrado.</returns>
-    public async Task<string?> CrearAsync(string mesa, string usuario, Guid envio, string? observacion, Dictionary<string, int> cantidades)
+    public async Task<string?> CrearAsync(string mesa, string? usuario, Guid envio, string? observacion, Dictionary<string, int> cantidades)
     {
         if (cantidades.Count == 0) throw new ReglaException("Elige al menos un producto.");
         if (cantidades.Values.Any(c => c is < 1 or > 99)) throw new ReglaException("Cada cantidad debe ser de 1 a 99.");
@@ -219,7 +220,7 @@ public class PedidoRepositorio(NpgsqlDataSource bd)
                     faltantes.Add($"{r.GetString(1)} (hay {Formato.Cantidad(hay)} {unidad} y se necesitan {Formato.Cantidad(necesita)} {unidad})");
             }
         }
-        if (faltantes.Count > 0) throw new ReglaException($"No alcanza el stock: {string.Join(", ", faltantes)}.");
+        if (faltantes.Count > 0) throw new SinStockException($"No alcanza el stock: {string.Join(", ", faltantes)}.");
 
         // 4. Guardar el pedido
         string codigo = await Correlativo.SiguienteAsync(cn, tx, "apedido");
@@ -232,7 +233,7 @@ public class PedidoRepositorio(NpgsqlDataSource bd)
                 """, cn, tx);
             cmd.Parameters.AddWithValue("codigo", codigo);
             cmd.Parameters.AddWithValue("mesa", mesa);
-            cmd.Parameters.AddWithValue("usuario", usuario);
+            cmd.Parameters.AddWithValue("usuario", (object?)usuario ?? DBNull.Value);
             cmd.Parameters.AddWithValue("observacion", observacion);
             cmd.Parameters.AddWithValue("total", productos.Sum(p => p.Precio * cantidades[p.Codigo]));
             cmd.Parameters.AddWithValue("envio", envio.ToString());

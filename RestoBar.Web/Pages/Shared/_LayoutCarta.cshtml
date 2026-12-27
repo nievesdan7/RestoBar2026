@@ -1,0 +1,29 @@
+@{
+    // Lo ven los clientes: aquí no va ningún enlace del personal
+    var local = await Negocio.ObtenerAsync();
+}
+<!DOCTYPE html>
+<html lang="es">
+<partial name="_Cabecera" />
+<body class="carta-publica">
+    <header class="carta-portada">
+        <img src="~/img/logo.webp" alt="@local.Nombre" width="128" height="128" />
+        <h1><span class="saludo">Nuestro</span> Menú</h1>
+    </header>
+    <main>
+        @RenderBody()
+    </main>
+    <footer class="carta-pie">
+        <p>@local.Nombre</p>
+        @foreach (string? dato in new[] { local.Direccion, local.Telefono }.Where(d => !string.IsNullOrEmpty(d)))
+        {
+            <p>@dato</p>
+        }
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a href="/">Volver al inicio</a>
+        }
+    </footer>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

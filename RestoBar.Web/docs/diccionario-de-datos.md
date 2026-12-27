@@ -188,6 +188,7 @@ Mesas del local.
 | `camscapmes` | integer | Sí | Cantidad de personas que entran. Depende del tipo |
 | `camsestmes` | boolean | Sí | Estado: true en uso, false fuera de uso |
 | `camstipmes` | varchar(12) | Sí | Tipo de mesa, para su dibujo: CUADRADA, RECTANGULAR, REDONDA o BARRA |
+| `camsclaqr` | varchar(32) | No | Clave al azar del QR de la mesa; vacía si nunca se generó |
 
 ## `apedido`
 
@@ -197,7 +198,7 @@ Pedidos.
 |---|---|---|---|
 | `papecodped` | varchar(25) | Sí | Código del pedido |
 | `capecodmes` | varchar(10) | Sí | Mesa del pedido. Es clave foránea aunque empiece con c: conserva el nombre que ya usaba el código. Apunta a `amesas` |
-| `fapecodusu` | varchar(25) | No | Usuario que registró el pedido. Apunta a `aususis` |
+| `fapecodusu` | varchar(25) | No | Usuario que registró el pedido; vacío si lo hizo el cliente con el QR de su mesa. Apunta a `aususis` |
 | `capeestped` | varchar(20) | Sí | Estado: EN PREPARACION, ENTREGADO o CANCELADO |
 | `capeobsped` | varchar(200) | Sí | Observación, por ejemplo sin cebolla |
 | `capetotped` | numeric(12,2) | Sí | Total del pedido |

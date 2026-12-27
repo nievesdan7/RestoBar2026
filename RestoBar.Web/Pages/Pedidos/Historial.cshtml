@@ -29,7 +29,7 @@
                 <tr>
                     <td class="principal">@p.Numero <span class="suave">@p.Fecha.ToString("dd/MM/yyyy HH:mm")</span></td>
                     <td data-titulo="Mesa">@p.NombreMesa</td>
-                    <td data-titulo="Atendió">@p.Usuario</td>
+                    <td data-titulo="Atendió">@p.Atendio</td>
                     <td data-titulo="Total" class="numero">@Formato.Dinero(p.Total)</td>
                     <td data-titulo="Debe" class="numero">@(p.Debe > 0 ? Formato.Dinero(p.Debe) : "–")</td>
                     <td data-titulo="Estado"><partial name="_EstadoPedido" model="p.Estado" /></td>

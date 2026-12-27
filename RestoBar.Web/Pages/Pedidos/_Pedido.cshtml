@@ -5,7 +5,7 @@
         <h2>@(ViewData["ConMesa"] is true ? Model.NombreMesa : $"Pedido {Model.Numero}")</h2>
         <partial name="_EstadoPedido" model="Model.Estado" />
     </header>
-    <p class="pedido-dato">@(ViewData["ConMesa"] is true ? $"Pedido {Model.Numero}, " : "")@Model.Hace(), @Model.Usuario</p>
+    <p class="pedido-dato">@(ViewData["ConMesa"] is true ? $"Pedido {Model.Numero}, " : "")@Model.Hace(), @Model.Atendio</p>
     <ul class="lineas">
         @foreach (var l in Model.Lineas)
         {
