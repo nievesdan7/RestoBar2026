@@ -63,9 +63,11 @@ La conexión dentro del local usa HTTP, sin cifrar. Por eso el wifi del personal
 
 Nada se borra: se inhabilita. Así los pedidos antiguos conservan sus productos.
 
+**Mesas:** vienen 10. En *Pedidos > Editar mesas* se agregan, se cambian de nombre o se inhabilitan, y se elige su tipo: redonda, con sillones, esquinera o barra. El dibujo del salón crece solo.
+
 ## Atender una mesa
 
-1. **Mesas:** toca una mesa y pulsa *Nuevo pedido*. Las ocupadas se ven en naranja con lo que deben.
+1. **Mesas:** toca una mesa y pulsa *Nuevo pedido*. Es un dibujo del salón: las ocupadas se ven en naranja, con los platos servidos y lo que deben. En el celular, el detalle sale debajo del dibujo.
 2. **Cocina:** muestra lo que está en preparación y se actualiza sola. Al servirlo, pulsa *Entregado*.
 3. **Cobrar:** en la mesa elige efectivo o QR. Para dividir la cuenta, cobra una parte y después el resto.
 
@@ -154,5 +156,7 @@ Si el navegador agrega la fecha y la dirección de la página en los bordes, des
 **¿Cómo sabe la página qué scripts faltan?** Anota en `xactbas` cada script que ejecuta. En la primera visita después de iniciar compara esa lista con los archivos de `BaseDatos/` y ejecuta los que faltan (`Comun/ActualizadorBaseDatos.cs`). Cada script va en una transacción: si falla, no deja cambios a medias.
 
 **¿Por qué lo vendido y lo cobrado pueden ser distintos?** Porque un pedido se puede tomar hoy y pagar mañana, o pagar en partes. Lo vendido sale de `apedido` y lo cobrado de `apagos`, cada uno en su fecha. Se suman por separado (`ReporteRepositorio.VentasAsync`): si se unieran directamente, un pedido con dos pagos contaría doble.
+
+**¿Cómo está hecho el salón en 3D?** Es un dibujo SVG en vista isométrica: parece 3D, pero no usa un motor 3D, así que abre rápido en cualquier celular. Los muebles y adornos están en `wwwroot/img/mesas.svg`. `Modulos/Pedidos/Salon.cs` calcula el lugar de cada mesa y pasa las medidas del piso a la pantalla con dos fórmulas: `x = (a - b) × 0,866` y `y = (a + b) / 2 - altura`. `Pages/Shared/_Salon.cshtml` lo dibuja y pone encima un enlace por mesa.
 
 **¿Con qué está hecho el gráfico?** Con HTML y CSS, sin librerías. Cada barra es un elemento cuya altura es un porcentaje, y por eso funciona sin internet.

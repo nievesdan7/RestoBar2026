@@ -14,8 +14,8 @@ body {
 /* Respuesta inmediata al tocar */
 a, button, label { touch-action: manipulation; }
 button, .boton, .menu a, .pestanas a, .mesa, .modulo { user-select: none; -webkit-user-select: none; }
-.boton, .boton-barra, .mesa, .modulo, .contador button, .rapidos a { transition: transform 120ms cubic-bezier(.23, 1, .32, 1); }
-.boton:active, .boton-barra:active, .mesa:active, a.modulo:active, .contador button:active, .rapidos a:active { transform: scale(.97); }
+.boton, .boton-barra, .modulo, .contador button, .rapidos a { transition: transform 120ms cubic-bezier(.23, 1, .32, 1); }
+.boton:active, .boton-barra:active, a.modulo:active, .contador button:active, .rapidos a:active { transform: scale(.97); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 h1, h2, .marca, .modulo strong {
@@ -108,7 +108,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .modulo em { margin-top: auto; font-style: normal; font-size: .875rem; }
 
 /* Formularios */
-label { display: block; font-weight: 600; }
+label, .rotulo { display: block; font-weight: 600; }
 label i { font-weight: 400; color: var(--texto-suave); }
 input, select, textarea {
     width: 100%;
@@ -205,14 +205,28 @@ legend { margin-bottom: .75rem; padding: 0; font: 400 1.6rem/1.2 var(--letra-tit
 .pestanas a:focus-visible { outline-offset: -3px; }
 
 /* Mesas */
-.sala { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: .75rem; }
-.mesa { display: flex; flex-direction: column; height: 100%; min-height: 92px; padding: .75rem .9rem; border: 1px solid var(--borde); border-radius: var(--redondeo); background: var(--superficie); color: var(--texto-suave); text-decoration: none; }
-.mesa strong { color: var(--texto); font: 400 1.45rem/1.2 var(--letra-titulos); }
-.mesa span { white-space: nowrap; }
-.mesa em { margin-top: auto; font-style: normal; font-size: .875rem; }
-.mesa-ocupada { border-color: var(--marca); background: var(--marca); color: var(--sobre-marca); }
-.mesa-ocupada strong { color: inherit; }
-.mesa-ocupada em { font-weight: 600; }
+/* Salón: el dibujo abajo y, encima, un enlace por mesa ubicado en porcentajes */
+.salon-marco { overflow-x: auto; }
+.salon { position: relative; max-width: 960px; margin: 0 auto; }
+.salon svg { display: block; width: 100%; height: 100%; }
+.salon ul { position: absolute; inset: 0; }
+.salon li { position: absolute; pointer-events: none; }
+.mesa { position: absolute; inset: 0; color: var(--texto); text-decoration: none; }
+/* El lugar de la mesa es un rombo: así no tapa a las vecinas */
+.mesa-zona { position: absolute; inset: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); pointer-events: auto; }
+.mesa-cartel { position: absolute; top: 76%; left: 50%; display: flex; flex-direction: column; align-items: center; max-width: 9.5rem; padding: .2rem .7rem .3rem; border: 1px solid var(--borde); border-radius: var(--redondeo); background: var(--superficie); line-height: 1.25; transform: translate(-50%, -50%); pointer-events: auto; }
+.mesa-cartel strong { max-width: 100%; overflow: hidden; font: 400 1.2rem/1.2 var(--letra-titulos); text-overflow: ellipsis; white-space: nowrap; }
+.mesa-estado { color: var(--texto-suave); font-size: .85rem; font-style: normal; white-space: nowrap; }
+.mesa-ocupada .mesa-cartel { border-color: var(--sobre-marca); background: var(--marca); color: var(--sobre-marca); }
+.mesa-ocupada .mesa-estado { color: inherit; font-weight: 600; }
+.mesa:focus-visible { outline: none; }
+.mesa:focus-visible .mesa-cartel { outline: 3px solid var(--acento); outline-offset: 2px; }
+.alfombra { fill: var(--marca); fill-opacity: .55; stroke: var(--marca); stroke-width: 2; }
+.cuentas { display: none; }
+.dibujo-mesa { display: block; width: 100%; height: auto; }
+.tipos-mesa { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .75rem; }
+.tipos-mesa .opcion { flex-direction: column; align-items: stretch; }
+.tipos-mesa .opcion span { display: flex; align-items: center; justify-content: center; gap: .5rem; }
 
 /* Pedidos */
 .pedidos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); align-items: start; gap: 1rem; }
@@ -335,7 +349,8 @@ legend { margin-bottom: .75rem; padding: 0; font: 400 1.6rem/1.2 var(--letra-tit
     .tabla th a:hover { text-decoration: underline; }
     .tabla tbody tr:hover { background: var(--fondo); }
     .pestanas a:hover { color: var(--texto); }
-    .mesa:hover { border-color: var(--marca); }
+    .mesa:hover .mesa-zona { background: rgb(255 255 255 / .22); }
+    .mesa:hover .mesa-cartel { border-color: var(--marca); }
     .grafico-barras li:hover .barra-valor { background: var(--marca-fuerte); }
     .grafico-barras li:hover .dato { display: block; }
 }
@@ -390,8 +405,16 @@ legend { margin-bottom: .75rem; padding: 0; font: 400 1.6rem/1.2 var(--letra-tit
     .tabla-receta tbody tr, .tabla-receta tbody tr + tr { padding: .75rem 0; border-top: 1px solid var(--borde); border-radius: 0; margin: 0; }
     .paginas-botones { flex: 1 1 100%; }
     .paginas-botones .boton { flex: 1; }
-    .sala { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: .6rem; }
-    .mesa { padding: .65rem .6rem; font-size: .925rem; }
+    .salon-marco { margin: 0 -.75rem; }
+    .mesa-palabra, .mesa-estado { display: none; }
+    .mesa-cartel { max-width: 4.6rem; min-width: 1.9rem; padding: .1rem .45rem; }
+    .mesa-cartel strong { font-size: 1.15rem; }
+    .cuentas { display: grid; gap: .6rem; margin-top: 1.25rem; }
+    .cuentas a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; min-height: 56px; padding: .6rem 1rem; border-radius: var(--redondeo); background: var(--marca); color: var(--sobre-marca); text-decoration: none; }
+    .cuentas strong { font: 400 1.4rem/1.2 var(--letra-titulos); overflow-wrap: anywhere; }
+    .cuentas span { font-weight: 600; }
+    .cuentas em { flex-basis: 100%; font-size: .9rem; font-style: normal; }
+    .tipos-mesa { grid-template-columns: 1fr 1fr; }
     .tabla .principal:has(.proporcion) { display: block; }
     .fechas { flex-wrap: wrap; width: 100%; }
     .fechas .boton { width: 100%; }

@@ -187,6 +187,7 @@ Mesas del local.
 | `camsnommes` | varchar(50) | Sí | Nombre visible, por ejemplo Mesa 1 |
 | `camscapmes` | integer | Sí | Cantidad de personas que entran |
 | `camsestmes` | boolean | Sí | Estado: true en uso, false fuera de uso |
+| `camstipmes` | varchar(10) | Sí | Tipo de mesa, para su dibujo: REDONDA, SILLONES, ESQUINA o BARRA |
 
 ## `apedido`
 

@@ -7,7 +7,7 @@ namespace RestoBar.Web.Modulos.Mesas;
 /// <summary>Consultas SQL de mesas (tabla amesas).</summary>
 public class MesaRepositorio(NpgsqlDataSource bd)
 {
-    const string Seleccion = "select m.pamscodmes, m.camsnommes, m.camscapmes, m.camsestmes from amesas m";
+    const string Seleccion = "select m.pamscodmes, m.camsnommes, m.camscapmes, m.camsestmes, m.camstipmes from amesas m";
 
     static readonly DefinicionTabla tabla = new(
         Consulta: Seleccion,
@@ -31,7 +31,7 @@ public class MesaRepositorio(NpgsqlDataSource bd)
         return await r.ReadAsync() ? Leer(r) : null;
     }
 
-    /// <summary>Nombre para la siguiente mesa: si la última es la 50, propone "Mesa 51".</summary>
+    /// <summary>Nombre para la siguiente mesa: si la última es la 10, propone "Mesa 11".</summary>
     public async Task<string> SiguienteNombreAsync()
     {
         await using var cmd = bd.CreateCommand(SiguienteNumero);
@@ -45,6 +45,7 @@ public class MesaRepositorio(NpgsqlDataSource bd)
     public async Task GuardarAsync(Mesa m)
     {
         string nombre = m.Nombre!.Trim();
+        if (!TipoMesa.Todos.Any(t => t.Valor == m.Tipo)) throw new ReglaException("Elige el tipo de mesa.");
         await using var cn = await bd.OpenConnectionAsync();
         await using var tx = await cn.BeginTransactionAsync();
 
@@ -70,14 +71,15 @@ public class MesaRepositorio(NpgsqlDataSource bd)
         }
 
         await using (var cmd = new NpgsqlCommand(nueva
-            ? "insert into amesas (pamscodmes, camsnommes, camscapmes, camsestmes) values (@codigo, @nombre, @capacidad, @activa)"
-            : "update amesas set camsnommes = @nombre, camscapmes = @capacidad, camsestmes = @activa where pamscodmes = @codigo",
+            ? "insert into amesas (pamscodmes, camsnommes, camscapmes, camsestmes, camstipmes) values (@codigo, @nombre, @capacidad, @activa, @tipo)"
+            : "update amesas set camsnommes = @nombre, camscapmes = @capacidad, camsestmes = @activa, camstipmes = @tipo where pamscodmes = @codigo",
             cn, tx))
         {
             cmd.Parameters.AddWithValue("codigo", codigo);
             cmd.Parameters.AddWithValue("nombre", nombre);
             cmd.Parameters.AddWithValue("capacidad", m.Capacidad!.Value);
             cmd.Parameters.AddWithValue("activa", m.Activa);
+            cmd.Parameters.AddWithValue("tipo", m.Tipo);
             await cmd.ExecuteNonQueryAsync();
         }
         await tx.CommitAsync();
@@ -88,6 +90,7 @@ public class MesaRepositorio(NpgsqlDataSource bd)
         Codigo = r.GetString(0),
         Nombre = r.GetString(1),
         Capacidad = r.GetInt32(2),
-        Activa = r.GetBoolean(3)
+        Activa = r.GetBoolean(3),
+        Tipo = r.GetString(4)
     };
 }

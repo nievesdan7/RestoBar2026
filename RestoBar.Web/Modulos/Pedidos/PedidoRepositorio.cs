@@ -49,7 +49,7 @@ public class PedidoRepositorio(NpgsqlDataSource bd)
     {
         await using var cmd = bd.CreateCommand(
             $"""
-            select m.pamscodmes, m.camsnommes, count(p.papecodped)::int,
+            select m.pamscodmes, m.camsnommes, m.camstipmes, count(p.papecodped)::int,
                    (count(*) filter (where p.capeestped = 'EN PREPARACION'))::int,
                    coalesce(sum(p.capetotped - {Pagado}), 0)
             from amesas m left join apedido p on p.capecodmes = m.pamscodmes and {EstaAbierto}
@@ -59,7 +59,7 @@ public class PedidoRepositorio(NpgsqlDataSource bd)
         var lista = new List<MesaEnSala>();
         await using var r = await cmd.ExecuteReaderAsync();
         while (await r.ReadAsync())
-            lista.Add(new(r.GetString(0), r.GetString(1), r.GetInt32(2), r.GetInt32(3), r.GetDecimal(4)));
+            lista.Add(new(r.GetString(0), r.GetString(1), r.GetString(2), r.GetInt32(3), r.GetInt32(4), r.GetDecimal(5)));
         return lista;
     }
 
