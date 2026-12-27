@@ -4,18 +4,37 @@
     ViewData["Title"] = "Mesas";
     int ocupadas = Model.Mesas.Count(m => m.Pedidos > 0);
 }
-<div data-refrescar>
-    <div class="titulo">
-        <h1>Mesas</h1>
-        <p>@ocupadas @(ocupadas == 1 ? "lugar ocupado" : "lugares ocupados") de @Model.Mesas.Count.</p>
+<div data-refrescar class="titulo">
+    <h1>Mesas</h1>
+    <p>@ocupadas @(ocupadas == 1 ? "lugar ocupado" : "lugares ocupados") de @Model.Mesas.Count.</p>
+</div>
+@* El marco queda fuera de lo que se refresca, para no perder el acercamiento. Los botones solo salen en el celular *@
+<div class="salon-caja">
+    <div class="salon-marco">
+        <div data-refrescar>
+            <partial name="_Salon" model="Model.Mesas" />
+        </div>
     </div>
-    @if (Model.Mesas.Count == 0)
+    <div class="salon-botones">
+        <button type="button" data-acercar="1.4" aria-label="Acercar el local">+</button>
+        <button type="button" data-acercar="0.7" aria-label="Alejar el local">&minus;</button>
+        <button type="button" data-acercar="0" aria-label="Ver el local completo">Todo</button>
+    </div>
+</div>
+<div data-refrescar>
+    @if (Model.Mesas.Any(Plano.FueraDelPlano))
     {
-        <p class="vacio">No hay mesas habilitadas.</p>
-    }
-    else
-    {
-        <partial name="_Salon" model="Model.Mesas" />
+        <h2>Otras mesas</h2>
+        <ul class="otras-mesas">
+            @foreach (var m in Model.Mesas.Where(Plano.FueraDelPlano))
+            {
+                <li>
+                    <a class="otra-mesa @(m.Pedidos == 0 ? "" : m.EnPreparacion > 0 ? "otra-ocupada" : "otra-ocupada otra-servida")" asp-page="/Pedidos/Mesa" asp-route-codigo="@m.Codigo">
+                        <strong>@m.Nombre</strong> <span>@m.Estado</span>
+                    </a>
+                </li>
+            }
+        </ul>
     }
     @if (ocupadas > 0)
     {

@@ -46,17 +46,3 @@
         <partial name="_MesaEnSalon" model="barra" />
     }
 </nav>
-@if (Model.Any(Plano.FueraDelPlano))
-{
-    <h2>Otras mesas</h2>
-    <ul class="otras-mesas">
-        @foreach (var m in Model.Where(Plano.FueraDelPlano))
-        {
-            <li>
-                <a class="otra-mesa @(m.Pedidos == 0 ? "" : m.EnPreparacion > 0 ? "otra-ocupada" : "otra-ocupada otra-servida")" asp-page="/Pedidos/Mesa" asp-route-codigo="@m.Codigo">
-                    <strong>@m.Nombre</strong> <span>@m.Estado</span>
-                </a>
-            </li>
-        }
-    </ul>
-}
