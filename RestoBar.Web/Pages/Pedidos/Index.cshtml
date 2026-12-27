@@ -7,7 +7,7 @@
 <div data-refrescar>
     <div class="titulo">
         <h1>Mesas</h1>
-        <p>@ocupadas @(ocupadas == 1 ? "ocupada" : "ocupadas") de @Model.Mesas.Count.</p>
+        <p>@ocupadas @(ocupadas == 1 ? "lugar ocupado" : "lugares ocupados") de @Model.Mesas.Count.</p>
     </div>
     @if (Model.Mesas.Count == 0)
     {
@@ -15,7 +15,7 @@
     }
     else
     {
-        <partial name="_Salon" model="new Salon(Model.Mesas)" />
+        <partial name="_Salon" model="Model.Mesas" />
     }
     @if (ocupadas > 0)
     {
@@ -26,7 +26,7 @@
                 <li>
                     <a asp-page="/Pedidos/Mesa" asp-route-codigo="@m.Codigo">
                         <strong>@m.Nombre</strong>
-                        <span>@(m.Debe > 0 ? Formato.Dinero(m.Debe) : "Pagada")</span>
+                        <span>@m.Estado</span>
                         @if (m.EnPreparacion > 0)
                         {
                             <em>En preparación</em>
@@ -38,5 +38,6 @@
     }
 </div>
 @section Scripts {
+    <script src="~/js/salon.js" asp-append-version="true"></script>
     <script src="~/js/refrescar.js" asp-append-version="true"></script>
 }

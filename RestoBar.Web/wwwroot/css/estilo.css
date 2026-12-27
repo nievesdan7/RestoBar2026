@@ -205,23 +205,32 @@ legend { margin-bottom: .75rem; padding: 0; font: 400 1.6rem/1.2 var(--letra-tit
 .pestanas a:focus-visible { outline-offset: -3px; }
 
 /* Mesas */
-/* Salón: el dibujo abajo y, encima, un enlace por mesa ubicado en porcentajes */
-.salon-marco { overflow-x: auto; }
-.salon { position: relative; max-width: 960px; margin: 0 auto; }
-.salon svg { display: block; width: 100%; height: 100%; }
-.salon ul { position: absolute; inset: 0; }
-.salon li { position: absolute; pointer-events: none; }
-.mesa { position: absolute; inset: 0; color: var(--texto); text-decoration: none; }
+/* Salón: el dibujo del local abajo y, encima, un enlace por mesa ubicado en porcentajes (Plano.cs) */
+.salon { position: relative; max-width: 1080px; margin: 0 auto; }
+.salon > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.letrero { fill: var(--sobre-marca); font: 400 20px var(--letra-titulos); text-anchor: middle; dominant-baseline: central; letter-spacing: .04em; }
+.letrero-frente { fill: var(--acento); font-size: 13px; }
+.mesa { position: absolute; color: var(--texto); text-decoration: none; pointer-events: none; }
 /* El lugar de la mesa es un rombo: así no tapa a las vecinas */
-.mesa-zona { position: absolute; inset: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); pointer-events: auto; }
-.mesa-cartel { position: absolute; top: 76%; left: 50%; display: flex; flex-direction: column; align-items: center; max-width: 9.5rem; padding: .2rem .7rem .3rem; border: 1px solid var(--borde); border-radius: var(--redondeo); background: var(--superficie); line-height: 1.25; transform: translate(-50%, -50%); pointer-events: auto; }
-.mesa-cartel strong { max-width: 100%; overflow: hidden; font: 400 1.2rem/1.2 var(--letra-titulos); text-overflow: ellipsis; white-space: nowrap; }
-.mesa-estado { color: var(--texto-suave); font-size: .85rem; font-style: normal; white-space: nowrap; }
+.mesa-zona { position: absolute; inset: 0; clip-path: var(--rombo); pointer-events: auto; }
+.mesa-ocupada .mesa-zona { background: color-mix(in srgb, var(--marca) 60%, transparent); }
+.mueble { position: absolute; bottom: 0; left: 0; width: 100%; height: auto; overflow: visible; }
+.mueble g { transition: transform 180ms cubic-bezier(.23, 1, .32, 1); }
+.mesa-cartel { position: absolute; z-index: 1; top: 80%; left: 50%; display: flex; flex-direction: column; align-items: center; width: max-content; max-width: 8.5rem; padding: .05rem .55rem .15rem; border: 1px solid var(--borde); border-radius: 8px; background: var(--superficie); line-height: 1.2; transform: translate(-50%, -50%); pointer-events: auto; }
+.mesa-barra .mesa-cartel { top: 42%; left: 60%; transform: translate(-25%, -50%); }
+.mesa-barra.mesa-ocupada .mesa-zona { background: color-mix(in srgb, var(--marca) 30%, transparent); }
+.mesa-cartel strong { max-width: 100%; overflow: hidden; font: 400 1.1rem/1.2 var(--letra-titulos); text-overflow: ellipsis; white-space: nowrap; }
+.mesa-estado { font-size: .8rem; font-style: normal; font-weight: 600; white-space: nowrap; }
 .mesa-ocupada .mesa-cartel { border-color: var(--sobre-marca); background: var(--marca); color: var(--sobre-marca); }
-.mesa-ocupada .mesa-estado { color: inherit; font-weight: 600; }
+/* La mesa se eleva al tocarla (salon.js) o al llegar con el teclado. Con el mouse, ver "hover" más abajo */
 .mesa:focus-visible { outline: none; }
 .mesa:focus-visible .mesa-cartel { outline: 3px solid var(--acento); outline-offset: 2px; }
-.alfombra { fill: var(--marca); fill-opacity: .55; stroke: var(--marca); stroke-width: 2; }
+.mesa:is(.mesa-tocada, :active, :focus-visible) .mueble g { transform: translateY(-16px); }
+.mesa:is(.mesa-tocada, :active) .mesa-zona { background: rgb(255 255 255 / .35); }
+.otras-mesas { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .75rem; }
+.otra-mesa { display: block; height: 100%; padding: .75rem 1rem; border: 1px solid var(--borde); border-radius: var(--redondeo); background: var(--superficie); color: var(--texto-suave); text-decoration: none; }
+.otra-mesa strong { display: block; color: var(--texto); font: 400 1.4rem/1.2 var(--letra-titulos); overflow-wrap: anywhere; }
+.otra-ocupada, .otra-ocupada strong { background: var(--marca); color: var(--sobre-marca); }
 .cuentas { display: none; }
 .dibujo-mesa { display: block; width: 100%; height: auto; }
 .tipos-mesa { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .75rem; }
@@ -349,8 +358,9 @@ legend { margin-bottom: .75rem; padding: 0; font: 400 1.6rem/1.2 var(--letra-tit
     .tabla th a:hover { text-decoration: underline; }
     .tabla tbody tr:hover { background: var(--fondo); }
     .pestanas a:hover { color: var(--texto); }
-    .mesa:hover .mesa-zona { background: rgb(255 255 255 / .22); }
-    .mesa:hover .mesa-cartel { border-color: var(--marca); }
+    .mesa:hover .mueble g { transform: translateY(-16px); }
+    .mesa:not(.mesa-ocupada):hover .mesa-zona { background: rgb(255 255 255 / .28); }
+    .mesa:hover .mesa-cartel, .otra-mesa:hover { border-color: var(--acento); }
     .grafico-barras li:hover .barra-valor { background: var(--marca-fuerte); }
     .grafico-barras li:hover .dato { display: block; }
 }
@@ -405,10 +415,10 @@ legend { margin-bottom: .75rem; padding: 0; font: 400 1.6rem/1.2 var(--letra-tit
     .tabla-receta tbody tr, .tabla-receta tbody tr + tr { padding: .75rem 0; border-top: 1px solid var(--borde); border-radius: 0; margin: 0; }
     .paginas-botones { flex: 1 1 100%; }
     .paginas-botones .boton { flex: 1; }
-    .salon-marco { margin: 0 -.75rem; }
-    .mesa-palabra, .mesa-estado { display: none; }
-    .mesa-cartel { max-width: 4.6rem; min-width: 1.9rem; padding: .1rem .45rem; }
-    .mesa-cartel strong { font-size: 1.15rem; }
+    .salon { margin: 0 -.75rem; }
+    .mesa-palabra, .mesa-estado, .letrero { display: none; }
+    .mesa-cartel { max-width: 3.6rem; min-width: 1.5rem; padding: 0 .3rem; border-radius: 6px; }
+    .mesa-cartel strong { font-size: 1rem; }
     .cuentas { display: grid; gap: .6rem; margin-top: 1.25rem; }
     .cuentas a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; min-height: 56px; padding: .6rem 1rem; border-radius: var(--redondeo); background: var(--marca); color: var(--sobre-marca); text-decoration: none; }
     .cuentas strong { font: 400 1.4rem/1.2 var(--letra-titulos); overflow-wrap: anywhere; }

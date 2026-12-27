@@ -1,3 +1,5 @@
+using RestoBar.Web.Comun;
+
 namespace RestoBar.Web.Modulos.Pedidos;
 
 /// <summary>Los mismos valores que acepta apedido.capeestped.</summary>
@@ -63,7 +65,10 @@ public record LineaPedido(string Producto, int Cantidad, decimal Precio)
 public record Pago(string Codigo, string Metodo, decimal Monto, string Referencia, bool Valido, DateTime Fecha, string Usuario);
 
 /// <summary>Una mesa en la pantalla principal de pedidos.</summary>
-public record MesaEnSala(string Codigo, string Nombre, string Tipo, int Pedidos, int EnPreparacion, decimal Debe);
+public record MesaEnSala(string Codigo, string Nombre, string Tipo, int Pedidos, int EnPreparacion, decimal Debe)
+{
+    public string Estado => Pedidos == 0 ? "Libre" : Debe > 0 ? Formato.Dinero(Debe) : "Pagada";
+}
 
 /// <summary>Un producto que se puede pedir.</summary>
 /// <param name="Quedan">Cuántos se pueden vender con el stock actual. Null si no lleva control (falta su receta).</param>

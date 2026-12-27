@@ -2,19 +2,21 @@ using System.ComponentModel.DataAnnotations;
 
 namespace RestoBar.Web.Modulos.Mesas;
 
-/// <summary>Valores de camstipmes. Cada uno tiene su dibujo, con el mismo nombre en minúsculas, en wwwroot/img/mesas.svg.</summary>
+/// <summary>
+/// Valores de camstipmes. Cada uno tiene su dibujo, con el mismo nombre en minúsculas, en wwwroot/img/local.svg.
+/// </summary>
 public static class TipoMesa
 {
-    public const string Redonda = "REDONDA";
+    public const string Cuadrada = "CUADRADA";
 
+    /// <summary>La barra es fija y hay una sola: no se elige al crear una mesa.</summary>
     public const string Barra = "BARRA";
 
-    public static readonly (string Valor, string Nombre)[] Todos =
+    public static readonly (string Valor, string Nombre, int Personas)[] Todos =
     [
-        (Redonda, "Redonda"),
-        ("SILLONES", "Con sillones"),
-        ("ESQUINA", "Esquinera"),
-        (Barra, "Barra")
+        (Cuadrada, "Cuadrada", 4),
+        ("RECTANGULAR", "Rectangular", 6),
+        ("REDONDA", "Circular", 4)
     ];
 }
 
@@ -27,12 +29,11 @@ public class Mesa
     [StringLength(50, ErrorMessage = "Máximo {1} caracteres.")]
     public string? Nombre { get; set; }
 
-    [Required(ErrorMessage = "Escribe cuántas personas entran.")]
-    [Range(1, 100, ErrorMessage = "Escribe un número de 1 a 100.")]
-    public int? Capacidad { get; set; } = 4;
+    /// <summary>Personas que entran. Lo decide el tipo de mesa.</summary>
+    public int Capacidad { get; set; }
 
-    /// <summary>Decide el dibujo de la mesa en la pantalla de pedidos.</summary>
-    public string Tipo { get; set; } = TipoMesa.Redonda;
+    /// <summary>Decide su dibujo en el salón y cuántas personas entran.</summary>
+    public string Tipo { get; set; } = TipoMesa.Cuadrada;
 
     public bool Activa { get; set; } = true;
 }
