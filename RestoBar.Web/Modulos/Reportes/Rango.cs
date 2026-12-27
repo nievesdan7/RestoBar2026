@@ -3,6 +3,12 @@ namespace RestoBar.Web.Modulos.Reportes;
 /// <summary>Fechas de un reporte. Llegan en la dirección: ?desde=2026-12-01&amp;hasta=2026-12-31</summary>
 public class Rango
 {
+    /// <summary>
+    /// Hora en que termina la noche. Lo que pasa antes de esta hora cuenta para el día anterior:
+    /// con 6, un pedido del domingo a la 1:00 es una venta del sábado.
+    /// </summary>
+    public static readonly TimeSpan Cierre = TimeSpan.FromHours(6);
+
     const int MaximoDias = 366 * 5;
     static readonly DateOnly primera = new(2000, 1, 1);
 
@@ -43,5 +49,5 @@ public class Rango
         ];
     }
 
-    static DateOnly Hoy => DateOnly.FromDateTime(DateTime.Now);
+    static DateOnly Hoy => DateOnly.FromDateTime(DateTime.Now - Cierre);
 }

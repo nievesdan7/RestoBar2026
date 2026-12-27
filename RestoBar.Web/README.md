@@ -46,7 +46,7 @@ La conexión dentro del local usa HTTP, sin cifrar. Por eso el wifi del personal
 | `wwwroot/css/tema.css` | Colores, letras y bordes de toda la página |
 | `Program.cs` | Arranque: conexión, permisos y orden de cada solicitud |
 
-**Cambiar el estilo:** edita `wwwroot/css/tema.css`. El nombre del local se cambia en la página, en *Ajustes > Local*.
+**Cambiar el estilo:** colores, letras y texturas están en `wwwroot/css/tema.css`. El logo es `wwwroot/img/logo.webp`: reemplázalo por otro con el mismo nombre. El nombre del local se cambia en la página, en *Ajustes > Local*.
 
 **Agregar un módulo:** crea su carpeta en `Modulos/` y en `Pages/`, agrega su línea en `Comun/CatalogoModulos.cs` para que salga en el menú, y declara su permiso en `Program.cs`.
 
@@ -65,7 +65,7 @@ Nada se borra: se inhabilita. Así los pedidos antiguos conservan sus productos.
 
 ## Atender una mesa
 
-1. **Mesas:** toca una mesa y pulsa *Nuevo pedido*. Las ocupadas se ven en verde con lo que deben.
+1. **Mesas:** toca una mesa y pulsa *Nuevo pedido*. Las ocupadas se ven en naranja con lo que deben.
 2. **Cocina:** muestra lo que está en preparación y se actualiza sola. Al servirlo, pulsa *Entregado*.
 3. **Cobrar:** en la mesa elige efectivo o QR. Para dividir la cuenta, cobra una parte y después el resto.
 
@@ -91,7 +91,7 @@ Solo los ve el administrador.
 - **Más vendidos:** por unidades o por monto.
 - **Stock bajo:** lo agotado y lo que llegó a su mínimo. El mínimo se escribe en *Avisar cuando queden*, al modificar un ingrediente o un producto por unidad.
 
-Los dos primeros se pueden imprimir o guardar en PDF. El día cambia a medianoche: un pedido de la 1 de la mañana cuenta para el día nuevo.
+Los dos primeros se pueden imprimir o guardar en PDF. Cada día termina a las 6:00 de la mañana siguiente: un pedido del domingo a la 1:00 cuenta para la noche del sábado. Esa hora se cambia en `Modulos/Reportes/Rango.cs`, en `Cierre`.
 
 ## Imprimir comandas y recibos
 

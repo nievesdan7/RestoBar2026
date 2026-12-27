@@ -15,21 +15,22 @@ public class ReporteRepositorio(NpgsqlDataSource bd)
             select d::date, coalesce(p.pedidos, 0), coalesce(p.vendido, 0), coalesce(g.efectivo, 0), coalesce(g.qr, 0)
             from generate_series(@desde::timestamp, @hasta::timestamp, interval '1 day') d
             left join (
-                select capefeccre::date fecha, count(*)::int pedidos, sum(capetotped) vendido
+                select (capefeccre - @cierre)::date fecha, count(*)::int pedidos, sum(capetotped) vendido
                 from apedido
-                where capeestped <> 'CANCELADO' and capefeccre >= @desde and capefeccre < @hasta + 1
+                where capeestped <> 'CANCELADO' and capefeccre >= @desde + @cierre and capefeccre < @hasta + 1 + @cierre
                 group by 1) p on p.fecha = d::date
             left join (
-                select capgfeccre::date fecha,
+                select (capgfeccre - @cierre)::date fecha,
                        sum(capgmonpag) filter (where capgmetpag = 'EFECTIVO') efectivo,
                        sum(capgmonpag) filter (where capgmetpag = 'QR') qr
                 from apagos
-                where capgestpag and capgfeccre >= @desde and capgfeccre < @hasta + 1
+                where capgestpag and capgfeccre >= @desde + @cierre and capgfeccre < @hasta + 1 + @cierre
                 group by 1) g on g.fecha = d::date
             order by 1
             """);
         cmd.Parameters.AddWithValue("desde", rango.Inicio);
         cmd.Parameters.AddWithValue("hasta", rango.Fin);
+        cmd.Parameters.AddWithValue("cierre", Rango.Cierre);
         var dias = new List<VentasDeFecha>();
         await using var r = await cmd.ExecuteReaderAsync();
         while (await r.ReadAsync())
@@ -50,13 +51,14 @@ public class ReporteRepositorio(NpgsqlDataSource bd)
             join apedido e on e.papecodped = d.fpdecodped
             join aproduc p on p.papdcodpro = d.fpdecodpro
             join acatpro c on c.pacpcodcat = p.fapdcodcat
-            where e.capeestped <> 'CANCELADO' and e.capefeccre >= @desde and e.capefeccre < @hasta + 1
+            where e.capeestped <> 'CANCELADO' and e.capefeccre >= @desde + @cierre and e.capefeccre < @hasta + 1 + @cierre
             group by p.papdcodpro, c.pacpcodcat
             order by {(porMonto ? "monto desc, unidades desc" : "unidades desc, monto desc")}, lower(p.capdnompro)
             limit 50
             """);
         cmd.Parameters.AddWithValue("desde", rango.Inicio);
         cmd.Parameters.AddWithValue("hasta", rango.Fin);
+        cmd.Parameters.AddWithValue("cierre", Rango.Cierre);
         var lista = new List<ProductoVendido>();
         await using var r = await cmd.ExecuteReaderAsync();
         while (await r.ReadAsync()) lista.Add(new(r.GetString(0), r.GetString(1), r.GetInt32(2), r.GetDecimal(3)));

@@ -1,34 +1,66 @@
-/* Aspecto de toda la página. Para cambiar colores, letras o bordes se edita solo este archivo.
-   El nombre del negocio está en appsettings.json. */
+/* Aspecto de toda la página, tomado del tríptico del local: madera oscura, pino claro y naranja.
+   Para cambiar colores, letras, texturas o bordes se edita solo este archivo.
+   El logo es wwwroot/img/logo.webp. El nombre se cambia en Ajustes > Local. */
 
 @font-face {
-    font-family: "Bricolage Grotesque";
-    src: url("../fuentes/bricolage-grotesque.woff2") format("woff2");
-    font-weight: 200 800;
+    font-family: "Caveat Brush";
+    src: url("../fuentes/caveat-brush.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Alex Brush";
+    src: url("../fuentes/alex-brush.woff2") format("woff2");
     font-display: swap;
 }
 
 :root {
-    --letra-titulos: "Bricolage Grotesque", "Segoe UI", sans-serif;
+    color-scheme: dark;         /* calendarios y listas del navegador también oscuros */
+
+    --letra-titulos: "Caveat Brush", "Segoe UI", sans-serif;
+    --letra-manuscrita: "Alex Brush", "Segoe Script", cursive;
     --letra-texto: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
 
-    --marca: #123f33;           /* barra superior y botones */
-    --marca-fuerte: #0b2b23;    /* botón al pasar el cursor */
-    --sobre-marca: #ffffff;     /* texto encima de la marca */
-    --acento: #f5b52e;          /* detalles que resaltan */
+    --marca: #f49b1b;           /* títulos, botones y barras de los gráficos */
+    --marca-fuerte: #ffb54a;    /* botón al pasar el cursor */
+    --sobre-marca: #1d0c04;     /* texto encima de la marca */
+    --acento: #ffd894;          /* detalles que resaltan: el aro del logo */
 
-    --fondo: #eef2ef;
-    --superficie: #ffffff;
-    --texto: #17211d;
-    --texto-suave: #52605a;
-    --borde: #c3cdc7;
+    --fondo: #1d0e07;
+    --superficie: #321c10;
+    --campo: #1a0c05;           /* donde se escribe */
+    --texto: #fff6e9;
+    --texto-suave: #d3b99f;
+    --borde: #624330;
 
-    --bien-fondo: #d9efe0;
-    --bien-texto: #14532d;
-    --espera-fondo: #fdeac0;
-    --espera-texto: #6b4300;
-    --mal-fondo: #fbe0dc;
-    --mal-texto: #8c1d12;
+    --bien-fondo: #21401f;
+    --bien-texto: #c3efb8;
+    --espera-fondo: #5a3c06;
+    --espera-texto: #ffe0a0;
+    --mal-fondo: #5b1a12;
+    --mal-texto: #ffb9ab;
+
+    --madera: url("../img/madera.webp");
+    --pino: url("../img/pino.webp");
 
     --redondeo: 10px;
+}
+
+/* En papel: letras negras sobre blanco, para no gastar tinta */
+@media print {
+    :root {
+        color-scheme: light;
+        --marca: #a85f00;
+        --marca-fuerte: #a85f00;
+        --fondo: #fff;
+        --superficie: #fff;
+        --texto: #000;
+        --texto-suave: #444;
+        --borde: #bbb;
+        --bien-fondo: #fff;
+        --bien-texto: #000;
+        --espera-fondo: #fff;
+        --espera-texto: #000;
+        --mal-fondo: #fff;
+        --mal-texto: #000;
+    }
 }

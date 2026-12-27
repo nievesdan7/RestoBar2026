@@ -4,7 +4,7 @@
     string rol = Roles.Todos.First(User.IsInRole);
 }
 <div class="titulo">
-    <h1>Hola, @User.Identity!.Name</h1>
+    <h1><span class="saludo">Hola,</span> @User.Identity!.Name</h1>
     <p>Entraste como @Roles.Texto(rol).ToLowerInvariant().</p>
 </div>
 <ul class="modulos">
