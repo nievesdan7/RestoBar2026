@@ -32,7 +32,7 @@ Haz *Pull* y presiona F5. Si la nueva versión trae cambios en la base de datos,
 
 Si no carga, permite el acceso cuando lo pregunte el Firewall de Windows y comprueba que la red esté marcada como *Privada*. No hace falta internet.
 
-La conexión dentro del local usa HTTP, sin cifrar. Por eso el wifi del personal debe tener contraseña y estar separado del wifi de los clientes.
+La conexión dentro del local usa HTTP, sin cifrar. Por eso el wifi del personal debe tener contraseña y estar separado del wifi de los clientes. Para que los clientes pidan con el QR, su wifi tiene que llegar a la PC: configura el router para que desde esa red solo se pueda entrar a la PC por el puerto 5080. Las redes "de invitados" normalmente bloquean eso.
 
 ## Cómo está organizado
 
@@ -74,6 +74,16 @@ Nada se borra: se inhabilita. Así los pedidos antiguos conservan sus productos.
 La mesa queda libre cuando todo está entregado y pagado. Solo el administrador puede anular un pago, desde *Historial*.
 
 Un producto que se prepara pero no tiene receta también se puede pedir, y en ese caso no descuenta nada.
+
+## Pedidos de los clientes con QR
+
+1. En *Pedidos > Editar mesas > Códigos QR* revisa la dirección de la PC y pulsa *Imprimir*. Sale una tarjeta por mesa.
+2. El cliente se conecta al wifi, escanea el de su mesa, elige y pulsa *Enviar a cocina*. No se registra ni inicia sesión.
+3. El pedido pasa directo a *Cocina*, como *Cliente, desde su mesa*. El cliente ve si está en preparación o entregado y cuánto falta pagar. Si fue por error, el mesero lo cancela y el stock vuelve.
+
+- **Si la dirección de la PC cambia**, los códigos impresos dejan de abrir. Para evitarlo, reserva su dirección en el router.
+- **Si alguien usa mal un código**, elige la mesa y pulsa *Cambiar los códigos*. El anterior deja de servir.
+- **Solo mirar:** `/Carta` muestra la misma carta, sin mesa y sin poder pedir.
 
 ## Registrar una compra
 
@@ -148,6 +158,10 @@ Si el navegador agrega la fecha y la dirección de la página en los bordes, des
 **¿Por qué una compra se anula y no se borra?** Para que quede registro de lo que pasó. Al anularla solo cambia su estado (`cacmestcom`) y se resta su stock.
 
 **¿Por qué el recibo sale igual en papel, PDF y térmica?** `Documentos.cs` arma una lista de líneas (`Ticket`) sin decidir cómo se imprimen. La página las muestra como HTML y `EscPos.cs` las convierte para la térmica.
+
+**¿Cómo pide un cliente sin iniciar sesión?** El QR lleva una clave de 20 caracteres al azar que identifica la mesa (`amesas.camsclaqr`), no su número. Cambiar un número en la dirección no sirve para pedir en otra mesa. Solo esa página y las fotos de la carta están abiertas: el resto exige sesión.
+
+**¿Y si un cliente cambia el precio o la cantidad en su navegador?** El precio no se envía: el servidor lo toma de la base. Las cantidades se vuelven a comprobar, hasta 20 por producto, y una mesa puede tener hasta 5 pedidos de clientes en preparación.
 
 **¿Qué es ESC/POS?** El lenguaje de las impresoras térmicas. Son bytes: por ejemplo, 27 y 64 la reinician, y 29 y 86 cortan el papel. La página los envía desde la PC servidor por la red (puerto 9100) o por la cola de impresión de Windows.
 

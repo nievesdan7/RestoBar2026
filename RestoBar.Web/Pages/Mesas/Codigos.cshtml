@@ -1,0 +1,66 @@
+@page
+@model CodigosModel
+@using RestoBar.Web.Modulos.Carta
+@{
+    ViewData["Title"] = "Códigos QR de las mesas";
+}
+<div class="qr-datos">
+    <div class="titulo titulo-con-accion">
+        <div>
+            <h1>@ViewData["Title"]</h1>
+            <p>El cliente escanea el de su mesa, ve la carta y pide sin iniciar sesión. El pedido pasa directo a cocina.</p>
+        </div>
+        <a class="boton boton-suave" asp-page="/Carta/Index" asp-route-clave="">Ver la carta</a>
+    </div>
+    <form method="get" class="formulario">
+        <div class="ajuste">
+            <div class="campo">
+                <label asp-for="Mesa">Mesas</label>
+                <select asp-for="Mesa">
+                    <option value="">Todas</option>
+                    @foreach (var m in Model.Mesas)
+                    {
+                        <option value="@m.Codigo">@m.Nombre</option>
+                    }
+                </select>
+            </div>
+            <div class="campo">
+                <label asp-for="Direccion">Dirección de esta PC en la red</label>
+                <input asp-for="Direccion" type="url" required maxlength="200" />
+            </div>
+            <button class="boton boton-suave">Aplicar</button>
+        </div>
+        <span asp-validation-for="Direccion" class="error"></span>
+        <small>Los códigos solo abren en un celular conectado a la misma red que esta PC. Si su dirección cambia, imprímelos otra vez.</small>
+    </form>
+    @if (Model.Servidor?.IsLoopback == true)
+    {
+        <p class="aviso aviso-mal" role="alert">Esa dirección solo abre en esta PC. Escribe su dirección IPv4 en lugar de "localhost".</p>
+    }
+    @if (Model.Servidor != null)
+    {
+        <form method="post" asp-page-handler="Renovar" class="acciones">
+            <input type="hidden" name="Mesa" value="@Model.Mesa" />
+            <input type="hidden" name="Direccion" value="@Model.Direccion" />
+            <button type="button" class="boton" data-imprimir>Imprimir</button>
+            <button class="enlace" data-confirmar="¿Cambiar los códigos? Los que ya están impresos dejarán de servir.">Cambiar los códigos</button>
+        </form>
+    }
+</div>
+<div class="qr-hoja">
+    @foreach (var t in Model.Tarjetas)
+    {
+        <div class="qr-tarjeta">
+            <p class="qr-titulo">@t.Nombre</p>
+            <a href="@t.Enlace" aria-label="Abrir la carta de @t.Nombre">@Html.Raw(DireccionCarta.Qr(t.Enlace))</a>
+            <p>Conéctate al wifi del local, escanea y pide desde tu celular</p>
+        </div>
+    }
+</div>
+@section Scripts {
+    <script src="~/js/confirmar.js" asp-append-version="true"></script>
+    @if (Model.Servidor != null)
+    {
+        <script src="~/js/imprimir.js" asp-append-version="true"></script>
+    }
+}

@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using Npgsql;
 using RestoBar.Web.Comun;
 using RestoBar.Web.Modulos.Pedidos;
@@ -29,6 +30,57 @@ public class MesaRepositorio(NpgsqlDataSource bd)
         cmd.Parameters.AddWithValue("codigo", codigo);
         await using var r = await cmd.ExecuteReaderAsync();
         return await r.ReadAsync() ? Leer(r) : null;
+    }
+
+    // ----- Código QR -------------------------------------------------------
+
+    /// <summary>La mesa en uso que tiene esa clave en su QR.</summary>
+    public async Task<Mesa?> BuscarPorClaveAsync(string clave)
+    {
+        await using var cmd = bd.CreateCommand(Seleccion + " where m.camsclaqr = @clave and m.camsestmes");
+        cmd.Parameters.AddWithValue("clave", clave);
+        await using var r = await cmd.ExecuteReaderAsync();
+        return await r.ReadAsync() ? Leer(r) : null;
+    }
+
+    /// <summary>Las mesas en uso con la clave de su QR. A la que no tiene se le genera.</summary>
+    public async Task<List<(string Codigo, string Nombre, string Clave)>> ClavesAsync()
+    {
+        await CambiarClavesAsync("m.camsestmes and m.camsclaqr is null");
+        await using var cmd = bd.CreateCommand(
+            "select pamscodmes, camsnommes, camsclaqr from amesas where camsestmes order by length(pamscodmes), pamscodmes");
+        var lista = new List<(string, string, string)>();
+        await using var r = await cmd.ExecuteReaderAsync();
+        while (await r.ReadAsync()) lista.Add((r.GetString(0), r.GetString(1), r.GetString(2)));
+        return lista;
+    }
+
+    /// <summary>Cambia la clave de una mesa o, si no se indica, de todas. Los QR impresos dejan de servir.</summary>
+    public Task RenovarClavesAsync(string? mesa) => CambiarClavesAsync("@mesa = '' or m.pamscodmes = @mesa", mesa);
+
+    /// <param name="cuales">Condición sobre "m", escrita en el código.</param>
+    async Task CambiarClavesAsync(string cuales, string? mesa = null)
+    {
+        var codigos = new List<string>();
+        await using (var cmd = bd.CreateCommand($"select m.pamscodmes from amesas m where {cuales}"))
+        {
+            cmd.Parameters.AddWithValue("mesa", mesa ?? "");
+            await using var r = await cmd.ExecuteReaderAsync();
+            while (await r.ReadAsync()) codigos.Add(r.GetString(0));
+        }
+        if (codigos.Count == 0) return;
+
+        // La condición se repite: si dos personas abren la página a la vez, no se pisan las claves
+        await using var cambio = bd.CreateCommand(
+            $"""
+            update amesas m set camsclaqr = n.clave from unnest(@codigos, @claves) as n(codigo, clave)
+            where m.pamscodmes = n.codigo and ({cuales})
+            """);
+        cambio.Parameters.AddWithValue("mesa", mesa ?? "");
+        cambio.Parameters.AddWithValue("codigos", codigos.ToArray());
+        // 20 letras y números al azar: imposible de adivinar probando
+        cambio.Parameters.AddWithValue("claves", codigos.Select(_ => RandomNumberGenerator.GetString("abcdefghijkmnpqrstuvwxyz23456789", 20)).ToArray());
+        await cambio.ExecuteNonQueryAsync();
     }
 
     /// <summary>Nombre para la siguiente mesa: si la última es la 14, propone "Mesa 15".</summary>

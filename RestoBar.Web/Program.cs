@@ -57,6 +57,7 @@ builder.Services.AddSingleton<NegocioRepositorio>();
 builder.Services.AddSingleton<ImpresoraRepositorio>();
 builder.Services.AddSingleton<ServicioImpresion>();
 builder.Services.AddSingleton<Documentos>();
+builder.Services.AddSingleton<ImpresionComandas>();
 
 // --- Inicio de sesión y permisos ---------------------------------------
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -159,7 +160,7 @@ app.Use(async (http, siguiente) =>
 });
 
 app.MapRazorPages();
-app.MapGet("/fotos/{codigo}", Foto.EnviarAsync);
+app.MapGet("/fotos/{codigo}", Foto.EnviarAsync).AllowAnonymous(); // la carta se ve sin iniciar sesión
 
 // Al ejecutar desde Visual Studio, la página la abre el programa y no Visual Studio.
 // Si la abre Visual Studio, con Brave cree que el navegador se cerró al elegir una foto y apaga el servidor.

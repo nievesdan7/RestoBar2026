@@ -1,0 +1,127 @@
+@page "{clave?}"
+@model IndexModel
+@{
+    Layout = "_LayoutCarta";
+    ViewData["Title"] = "Nuestro menú";
+    bool puedePedir = Model.Mesa != null;
+    var invariante = System.Globalization.CultureInfo.InvariantCulture;
+}
+@if (TempData["Mensaje"] is string mensaje)
+{
+    <p class="aviso aviso-bien" role="status">@mensaje</p>
+}
+@if (Model.Clave != null && !puedePedir)
+{
+    <p class="aviso aviso-mal" role="alert">Este código ya no sirve para pedir. Puedes ver el menú y llamar a tu mesero.</p>
+}
+<div asp-validation-summary="All" class="aviso aviso-mal" role="alert"></div>
+@if (puedePedir)
+{
+    <div data-refrescar>
+        <section class="carta-mesa">
+            <h2>@Model.Mesa!.Nombre</h2>
+            @if (Model.Pedidos.Count == 0)
+            {
+                <p>Elige lo que quieras y envía tu pedido. Te lo llevamos a la mesa.</p>
+            }
+            else
+            {
+                <ul>
+                    @foreach (var p in Model.Pedidos)
+                    {
+                        <li>
+                            <span>@string.Join(", ", p.Lineas.Select(l => $"{l.Cantidad} {l.Producto}"))</span>
+                            <partial name="/Pages/Pedidos/_EstadoPedido.cshtml" model="p.Estado" />
+                        </li>
+                    }
+                </ul>
+                <p>Por pagar: <strong>@Formato.Dinero(Model.Pedidos.Sum(p => p.Debe))</strong>. Para la cuenta, llama a tu mesero.</p>
+            }
+        </section>
+    </div>
+}
+@* Solo para mirar se actualiza sola. Mientras se pide no, para no borrar lo elegido: el servidor avisa si algo se agotó *@
+@Html.Raw(puedePedir ? "<div>" : "<div data-refrescar>")
+@if (Model.Categorias.Count > 1)
+{
+    <nav class="carta-categorias" aria-label="Categorías">
+        @for (int i = 0; i < Model.Categorias.Count; i++)
+        {
+            <a href="#categoria-@i">@Model.Categorias[i].Key</a>
+        }
+    </nav>
+}
+<form method="post" id="pedido-cliente" autocomplete="off" asp-antiforgery="@puedePedir">
+    @if (puedePedir)
+    {
+        <input type="hidden" name="Envio" value="@Model.Envio" />
+    }
+    @if (Model.Categorias.Count == 0)
+    {
+        <p class="vacio">Estamos preparando nuestro menú. Pregunta a tu mesero.</p>
+    }
+    @for (int i = 0; i < Model.Categorias.Count; i++)
+    {
+        <section class="carta-grupo" id="categoria-@i">
+            <h2>@Model.Categorias[i].Key</h2>
+            <ul>
+                @foreach (var p in Model.Categorias[i])
+                {
+                    bool agotado = p.Quedan == 0;
+                    int cantidad = Model.Cantidades.GetValueOrDefault(p.Codigo) ?? 0;
+                    <li class="carta-plato @(agotado ? "carta-agotado" : "")">
+                        @if (p.RutaFoto != null)
+                        {
+                            <img src="@p.RutaFoto" alt="" width="104" height="104" loading="lazy" />
+                        }
+                        <div>
+                            <h3>@p.Nombre</h3>
+                            @if (p.Descripcion != "")
+                            {
+                                <p>@p.Descripcion</p>
+                            }
+                            <div class="carta-precio">
+                                <strong>@Formato.Dinero(p.Precio)</strong>
+                                @if (agotado)
+                                {
+                                    <em>Agotado por hoy</em>
+                                }
+                                else if (puedePedir)
+                                {
+                                    <div class="contador">
+                                        <button type="button" data-sumar="-1" aria-label="Quitar un @p.Nombre">−</button>
+                                        <input type="number" name="Cantidades[@p.Codigo]" value="@cantidad" min="0" max="@IndexModel.MaximoPorProducto" inputmode="numeric"
+                                               data-precio="@p.Precio.ToString(invariante)" data-nombre="@p.Nombre" aria-label="Cantidad de @p.Nombre" />
+                                        <button type="button" data-sumar="1" aria-label="Agregar un @p.Nombre">+</button>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+    @if (puedePedir)
+    {
+        <div class="carta-barra" hidden>
+            <button type="button" class="boton" id="ver-pedido">Ver mi pedido <b></b></button>
+        </div>
+        <dialog id="resumen" aria-labelledby="resumen-titulo">
+            <h2 id="resumen-titulo">Tu pedido</h2>
+            <ul class="lineas"></ul>
+            <label for="Observacion">¿Algo especial? <i>(opcional)</i></label>
+            <textarea id="Observacion" name="Observacion" rows="2" maxlength="200" placeholder="Sin cebolla, bien cocido…">@Model.Observacion</textarea>
+            <button class="boton">Enviar a cocina</button>
+            <button type="button" class="boton boton-suave" data-cerrar>Seguir eligiendo</button>
+        </dialog>
+    }
+</form>
+@Html.Raw("</div>")
+@section Scripts {
+    @if (puedePedir)
+    {
+        <script src="~/js/carta.js" asp-append-version="true"></script>
+    }
+    <script src="~/js/refrescar.js" asp-append-version="true"></script>
+}

@@ -17,6 +17,9 @@ public static class EstadoPedido
     };
 }
 
+/// <summary>No hay stock para el pedido. El mensaje nombra lo que falta y cuánto queda: es para el personal.</summary>
+public class SinStockException(string mensaje) : ReglaException(mensaje);
+
 /// <summary>Los mismos valores que acepta apagos.capgmetpag.</summary>
 public static class MetodoPago
 {
@@ -36,7 +39,10 @@ public class Pedido
     public decimal Total { get; set; }
     public decimal Pagado { get; set; }
     public DateTime Fecha { get; set; }
+    /// <summary>Quien lo registró. Vacío si lo hizo el cliente con el QR de su mesa.</summary>
     public string Usuario { get; set; } = "";
+    public bool EsDeCliente => Usuario == "";
+    public string Atendio => EsDeCliente ? "Cliente, desde su mesa" : Usuario;
     public List<LineaPedido> Lineas { get; } = [];
 
     public decimal Debe => Estado == EstadoPedido.Cancelado ? 0 : Total - Pagado;
