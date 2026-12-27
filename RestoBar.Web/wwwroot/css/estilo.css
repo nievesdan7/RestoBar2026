@@ -221,10 +221,12 @@ legend { margin-bottom: .75rem; padding: 0; font: 400 1.6rem/1.2 var(--letra-tit
 .mesa-barra .mesa-cartel { top: 42%; left: 60%; transform: translate(-25%, -50%); }
 .mesa-barra.mesa-ocupada .mesa-zona { background: color-mix(in srgb, var(--marca) 30%, transparent); }
 .mesa-cartel strong { max-width: 100%; overflow: hidden; font: 400 1.1rem/1.2 var(--letra-titulos); text-overflow: ellipsis; white-space: nowrap; }
-.reloj { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-.leyenda { display: inline-flex; align-items: center; gap: .3rem; margin-left: .75rem; }
-.mesa-estado { display: flex; align-items: center; gap: .25rem; font-size: .8rem; font-style: normal; font-weight: 600; white-space: nowrap; }
+.mesa-estado { font-size: .8rem; font-style: normal; font-weight: 600; white-space: nowrap; }
 .mesa-ocupada .mesa-cartel { border-color: var(--sobre-marca); background: var(--marca); color: var(--sobre-marca); }
+/* Naranja: en preparación. Crema: ya se entregó todo y falta cobrar */
+.mesa-servida .mesa-cartel { background: var(--acento); }
+.mesa-servida .mesa-zona { background: color-mix(in srgb, var(--acento) 55%, transparent); }
+.mesa-barra.mesa-servida .mesa-zona { background: color-mix(in srgb, var(--acento) 30%, transparent); }
 /* La mesa se eleva al tocarla (salon.js) o al llegar con el teclado. Con el mouse, ver "hover" más abajo */
 .mesa:focus-visible { outline: none; }
 .mesa:focus-visible .mesa-cartel { outline: 3px solid var(--acento); outline-offset: 2px; }
@@ -233,7 +235,9 @@ legend { margin-bottom: .75rem; padding: 0; font: 400 1.6rem/1.2 var(--letra-tit
 .otras-mesas { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .75rem; }
 .otra-mesa { display: block; height: 100%; padding: .75rem 1rem; border: 1px solid var(--borde); border-radius: var(--redondeo); background: var(--superficie); color: var(--texto-suave); text-decoration: none; }
 .otra-mesa strong { display: block; color: var(--texto); font: 400 1.4rem/1.2 var(--letra-titulos); overflow-wrap: anywhere; }
-.otra-ocupada, .otra-ocupada strong { background: var(--marca); color: var(--sobre-marca); }
+.otra-ocupada { background: var(--marca); }
+.otra-servida { background: var(--acento); }
+.otra-ocupada, .otra-ocupada strong { color: var(--sobre-marca); }
 .cuentas { display: none; }
 .dibujo-mesa { display: block; width: 100%; height: auto; }
 .tipos-mesa { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .75rem; }
@@ -419,13 +423,13 @@ legend { margin-bottom: .75rem; padding: 0; font: 400 1.6rem/1.2 var(--letra-tit
     .paginas-botones { flex: 1 1 100%; }
     .paginas-botones .boton { flex: 1; }
     .salon { margin: 0 -.75rem; }
-    .leyenda { display: none; }
     .mesa-palabra, .mesa-estado, .letrero { display: none; }
     .mesa-cartel { max-width: 3.6rem; min-width: 1.5rem; padding: 0 .3rem; border-radius: 6px; }
     .mesa-cartel strong { font-size: .95rem; }
     .mesa-barra .mesa-cartel { top: 52%; left: 52%; }
     .cuentas { display: grid; gap: .6rem; margin-top: 1.25rem; }
     .cuentas a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; min-height: 56px; padding: .6rem 1rem; border-radius: var(--redondeo); background: var(--marca); color: var(--sobre-marca); text-decoration: none; }
+    .cuentas .cuenta-servida { background: var(--acento); }
     .cuentas strong { font: 400 1.4rem/1.2 var(--letra-titulos); overflow-wrap: anywhere; }
     .cuentas span { font-weight: 600; }
     .cuentas em { flex-basis: 100%; font-size: .9rem; font-style: normal; }

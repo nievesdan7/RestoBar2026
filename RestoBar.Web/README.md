@@ -67,7 +67,7 @@ Nada se borra: se inhabilita. Así los pedidos antiguos conservan sus productos.
 
 ## Atender una mesa
 
-1. **Mesas:** toca una mesa y pulsa *Nuevo pedido*. Es un dibujo del local, y la mesa se eleva al señalarla. La barra también recibe pedidos. Las ocupadas se ven en naranja, con los platos servidos y lo que deben. En el celular, el detalle sale debajo del dibujo.
+1. **Mesas:** toca una mesa y pulsa *Nuevo pedido*. Es un dibujo del local, y la mesa se eleva al señalarla. La barra también recibe pedidos. Las ocupadas muestran lo que deben: en naranja si hay algo en preparación, y en crema si ya se entregó todo y falta cobrar. En el celular, el detalle sale debajo del dibujo.
 2. **Cocina:** muestra lo que está en preparación y se actualiza sola. Al servirlo, pulsa *Entregado*.
 3. **Cobrar:** en la mesa elige efectivo o QR. Para dividir la cuenta, cobra una parte y después el resto.
 

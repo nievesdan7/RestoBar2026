@@ -8,7 +8,7 @@
     // Mismo ancho que la zona de la mesa (Plano.Zona), para que el mueble no se deforme
     const string vista = "-105.7 -69 211.4 122";
 }
-<a class="mesa @(ocupada ? "mesa-ocupada" : "") @(Model.Tipo == TipoMesa.Barra ? "mesa-barra" : "")" style="@Plano.Zona(Model)"
+<a class="mesa @(ocupada ? "mesa-ocupada" : "") @(ocupada && Model.EnPreparacion == 0 ? "mesa-servida" : "") @(Model.Tipo == TipoMesa.Barra ? "mesa-barra" : "")" style="@Plano.Zona(Model)"
    asp-page="/Pedidos/Mesa" asp-route-codigo="@Model.Codigo" title="@Model.Nombre"
    aria-label="@Model.Nombre @Model.Estado@(Model.EnPreparacion > 0 ? ", en preparación" : "")">
     <span class="mesa-zona"></span>
@@ -29,7 +29,7 @@
         <strong>@if (numerada) {<span class="mesa-palabra">Mesa </span>}@(numerada ? Model.Nombre[5..] : Model.Nombre)</strong>
         @if (ocupada)
         {
-            <span class="mesa-estado">@if (Model.EnPreparacion > 0) {<partial name="_Reloj" />}@Model.Estado</span>
+            <span class="mesa-estado">@Model.Estado</span>
         }
     </span>
 </a>

@@ -53,7 +53,7 @@
         @foreach (var m in Model.Where(Plano.FueraDelPlano))
         {
             <li>
-                <a class="otra-mesa @(m.Pedidos > 0 ? "otra-ocupada" : "")" asp-page="/Pedidos/Mesa" asp-route-codigo="@m.Codigo">
+                <a class="otra-mesa @(m.Pedidos == 0 ? "" : m.EnPreparacion > 0 ? "otra-ocupada" : "otra-ocupada otra-servida")" asp-page="/Pedidos/Mesa" asp-route-codigo="@m.Codigo">
                     <strong>@m.Nombre</strong> <span>@m.Estado</span>
                 </a>
             </li>
