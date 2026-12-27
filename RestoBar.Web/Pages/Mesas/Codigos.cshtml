@@ -25,27 +25,31 @@
                 </select>
             </div>
             <div class="campo">
-                <label asp-for="Direccion">Dirección de esta PC en la red</label>
-                <input asp-for="Direccion" type="url" required maxlength="200" />
+                <label asp-for="Ip">Red de esta PC</label>
+                <select asp-for="Ip">
+                    @foreach (var r in Model.Redes)
+                    {
+                        <option value="@r.Ip">@r.Ip (@r.Conexion)</option>
+                    }
+                </select>
             </div>
             <button class="boton boton-suave">Aplicar</button>
         </div>
-        <span asp-validation-for="Direccion" class="error"></span>
-        <small>Los códigos solo abren en un celular conectado a la misma red que esta PC. Si su dirección cambia, imprímelos otra vez.</small>
+        <small>
+            Los códigos abren <strong>@Model.Servidor</strong> en un celular conectado a la misma red.
+            La dirección se consulta cada vez que abres esta pantalla. Si cambió, imprime los códigos otra vez.
+        </small>
     </form>
-    @if (Model.Servidor?.IsLoopback == true)
+    @if (Model.Redes.Count == 0)
     {
-        <p class="aviso aviso-mal" role="alert">Esa dirección solo abre en esta PC. Escribe su dirección IPv4 en lugar de "localhost".</p>
+        <p class="aviso aviso-mal" role="alert">Esta PC no está conectada a ninguna red. Conéctala al wifi o al router y vuelve a abrir esta pantalla.</p>
     }
-    @if (Model.Servidor != null)
-    {
-        <form method="post" asp-page-handler="Renovar" class="acciones">
-            <input type="hidden" name="Mesa" value="@Model.Mesa" />
-            <input type="hidden" name="Direccion" value="@Model.Direccion" />
-            <button type="button" class="boton" data-imprimir>Imprimir</button>
-            <button class="enlace" data-confirmar="¿Cambiar los códigos? Los que ya están impresos dejarán de servir.">Cambiar los códigos</button>
-        </form>
-    }
+    <form method="post" asp-page-handler="Renovar" class="acciones">
+        <input type="hidden" name="Mesa" value="@Model.Mesa" />
+        <input type="hidden" name="Ip" value="@Model.Ip" />
+        <button type="button" class="boton" data-imprimir>Imprimir</button>
+        <button class="enlace" data-confirmar="¿Cambiar los códigos? Los que ya están impresos dejarán de servir.">Cambiar los códigos</button>
+    </form>
 </div>
 <div class="qr-hoja">
     @foreach (var t in Model.Tarjetas)
@@ -59,8 +63,5 @@
 </div>
 @section Scripts {
     <script src="~/js/confirmar.js" asp-append-version="true"></script>
-    @if (Model.Servidor != null)
-    {
-        <script src="~/js/imprimir.js" asp-append-version="true"></script>
-    }
+    <script src="~/js/imprimir.js" asp-append-version="true"></script>
 }

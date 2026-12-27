@@ -4,6 +4,7 @@
     Layout = "_LayoutCarta";
     ViewData["Title"] = "Nuestro menú";
     bool puedePedir = Model.Mesa != null;
+    var categorias = Model.Productos.Select(p => p.Categoria).Distinct().ToList();
     var invariante = System.Globalization.CultureInfo.InvariantCulture;
 }
 @if (TempData["Mensaje"] is string mensaje)
@@ -40,68 +41,68 @@
         </section>
     </div>
 }
-@* Solo para mirar se actualiza sola. Mientras se pide no, para no borrar lo elegido: el servidor avisa si algo se agotó *@
-@Html.Raw(puedePedir ? "<div>" : "<div data-refrescar>")
-@if (Model.Categorias.Count > 1)
+@if (categorias.Count > 1)
 {
     <nav class="carta-categorias" aria-label="Categorías">
-        @for (int i = 0; i < Model.Categorias.Count; i++)
+        <button type="button" aria-pressed="true">Todos</button>
+        @foreach (string c in categorias)
         {
-            <a href="#categoria-@i">@Model.Categorias[i].Key</a>
+            <button type="button" data-categoria="@c" aria-pressed="false">@c</button>
         }
     </nav>
 }
+@* Solo para mirar se actualiza sola. Mientras se pide no, para no borrar lo elegido: el servidor avisa si algo se agotó *@
+@Html.Raw(puedePedir ? "<div>" : "<div data-refrescar>")
 <form method="post" id="pedido-cliente" autocomplete="off" asp-antiforgery="@puedePedir">
     @if (puedePedir)
     {
         <input type="hidden" name="Envio" value="@Model.Envio" />
     }
-    @if (Model.Categorias.Count == 0)
+    @if (Model.Productos.Count == 0)
     {
         <p class="vacio">Estamos preparando nuestro menú. Pregunta a tu mesero.</p>
     }
-    @for (int i = 0; i < Model.Categorias.Count; i++)
-    {
-        <section class="carta-grupo" id="categoria-@i">
-            <h2>@Model.Categorias[i].Key</h2>
-            <ul>
-                @foreach (var p in Model.Categorias[i])
-                {
-                    bool agotado = p.Quedan == 0;
-                    int cantidad = Model.Cantidades.GetValueOrDefault(p.Codigo) ?? 0;
-                    <li class="carta-plato @(agotado ? "carta-agotado" : "")">
-                        @if (p.RutaFoto != null)
-                        {
-                            <img src="@p.RutaFoto" alt="" width="104" height="104" loading="lazy" />
-                        }
-                        <div>
-                            <h3>@p.Nombre</h3>
-                            @if (p.Descripcion != "")
-                            {
-                                <p>@p.Descripcion</p>
-                            }
-                            <div class="carta-precio">
-                                <strong>@Formato.Dinero(p.Precio)</strong>
-                                @if (agotado)
-                                {
-                                    <em>Agotado por hoy</em>
-                                }
-                                else if (puedePedir)
-                                {
-                                    <div class="contador">
-                                        <button type="button" data-sumar="-1" aria-label="Quitar un @p.Nombre">−</button>
-                                        <input type="number" name="Cantidades[@p.Codigo]" value="@cantidad" min="0" max="@IndexModel.MaximoPorProducto" inputmode="numeric"
-                                               data-precio="@p.Precio.ToString(invariante)" data-nombre="@p.Nombre" aria-label="Cantidad de @p.Nombre" />
-                                        <button type="button" data-sumar="1" aria-label="Agregar un @p.Nombre">+</button>
-                                    </div>
-                                }
-                            </div>
+    <ul class="carta-mosaico">
+        @foreach (var p in Model.Productos)
+        {
+            bool agotado = p.Quedan == 0;
+            int cantidad = Model.Cantidades.GetValueOrDefault(p.Codigo) ?? 0;
+            <li data-categoria="@p.Categoria" class="carta-plato @(agotado ? "carta-agotado" : "") @(cantidad > 0 ? "carta-elegido" : "")">
+                <div class="carta-foto">
+                    @if (p.RutaFoto != null)
+                    {
+                        <img src="@p.RutaFoto" alt="" loading="lazy" />
+                    }
+                    else
+                    {
+                        <h3 class="carta-letrero">@p.Nombre</h3>
+                    }
+                    @if (agotado)
+                    {
+                        <em>Agotado</em>
+                    }
+                    else if (puedePedir)
+                    {
+                        <div class="contador">
+                            <button type="button" data-sumar="-1" aria-label="Quitar un @p.Nombre">−</button>
+                            <input type="number" name="Cantidades[@p.Codigo]" value="@cantidad" min="0" max="@IndexModel.MaximoPorProducto" inputmode="numeric"
+                                   data-precio="@p.Precio.ToString(invariante)" data-nombre="@p.Nombre" aria-label="Cantidad de @p.Nombre" />
+                            <button type="button" data-sumar="1" aria-label="Agregar un @p.Nombre">+</button>
                         </div>
-                    </li>
+                    }
+                </div>
+                @if (p.RutaFoto != null)
+                {
+                    <h3>@p.Nombre</h3>
                 }
-            </ul>
-        </section>
-    }
+                <strong>@Formato.Dinero(p.Precio)</strong>
+                @if (p.Descripcion != "")
+                {
+                    <p>@p.Descripcion</p>
+                }
+            </li>
+        }
+    </ul>
     @if (puedePedir)
     {
         <div class="carta-barra" hidden>
@@ -119,9 +120,11 @@
 </form>
 @Html.Raw("</div>")
 @section Scripts {
+    @* refrescar.js va primero: guarda lo que envió el servidor antes de que mosaico.js lo acomode *@
+    <script src="~/js/refrescar.js" asp-append-version="true"></script>
+    <script src="~/js/mosaico.js" asp-append-version="true"></script>
     @if (puedePedir)
     {
         <script src="~/js/carta.js" asp-append-version="true"></script>
     }
-    <script src="~/js/refrescar.js" asp-append-version="true"></script>
 }

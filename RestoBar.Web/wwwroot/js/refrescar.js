@@ -2,6 +2,9 @@
 // No consulta mientras la pantalla está apagada o en otra pestaña.
 const CADA = 10_000;
 
+// Lo último que envió el servidor. No se compara con lo que hay en pantalla, porque otros scripts lo modifican
+const recibido = [...document.querySelectorAll("[data-refrescar]")].map(bloque => bloque.innerHTML);
+
 async function refrescar() {
     if (document.hidden) return;
     try {
@@ -13,7 +16,10 @@ async function refrescar() {
         const recientes = nueva.querySelectorAll("[data-refrescar]");
         document.querySelectorAll("[data-refrescar]").forEach((actual, i) => {
             if (actual.contains(document.activeElement)) return; // alguien está usando un botón
-            if (recientes[i].innerHTML !== actual.innerHTML) actual.replaceWith(recientes[i]);
+            if (recientes[i].innerHTML === recibido[i]) return;
+            recibido[i] = recientes[i].innerHTML;
+            actual.replaceWith(recientes[i]);
+            document.dispatchEvent(new Event("refrescado"));
         });
     } catch {
         // Sin red por un momento: se intenta otra vez en la próxima vuelta
