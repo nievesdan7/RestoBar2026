@@ -1,0 +1,55 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Pérdidas";
+    ViewData["Marcador"] = "Artículo, motivo, detalle o usuario";
+    ViewData["Vacio"] = "Todavía no hay pérdidas.";
+}
+<div class="titulo titulo-con-accion">
+    <div>
+        <h1>Pérdidas</h1>
+        <p>Lo que se rompió, venció o faltó al contar. Se descuenta del stock.</p>
+    </div>
+    <a class="boton" href="/Mermas/Nueva">Registrar pérdida</a>
+</div>
+<partial name="_Buscador" model="Model.Tabla" />
+@if (Model.Tabla.Total > 0)
+{
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th ordenar="articulo" tabla="Model.Tabla">Qué se perdió</th>
+                <th scope="col" class="numero">Cantidad</th>
+                <th ordenar="motivo" tabla="Model.Tabla">Motivo</th>
+                <th ordenar="fecha" tabla="Model.Tabla">Registrada</th>
+                <th ordenar="estado" tabla="Model.Tabla">Estado</th>
+                <td></td>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var m in Model.Tabla.Filas)
+            {
+                <tr>
+                    <td class="principal">@m.Articulo</td>
+                    <td data-titulo="Cantidad" class="numero">@Formato.Cantidad(m.Cantidad) @Ingrediente.Abreviatura(m.Unidad)</td>
+                    <td data-titulo="Motivo"><span>@MotivoMerma.Todos[m.Motivo]@(m.Detalle != "" ? $": {m.Detalle}" : "")</span></td>
+                    <td data-titulo="Registrada"><span>@m.Fecha.ToString("dd/MM/yyyy HH:mm")<br />@m.Usuario</span></td>
+                    <td data-titulo="Estado"><span class="etiqueta @(m.Valida ? "etiqueta-bien" : "etiqueta-mal")">@(m.Valida ? "Registrada" : "Anulada")</span></td>
+                    <td class="accion">
+                        @if (m.Valida)
+                        {
+                            <form method="post" asp-page-handler="Anular">
+                                <input type="hidden" name="codigo" value="@m.Codigo" />
+                                <button class="enlace" data-confirmar="¿Anular esta pérdida de @m.Articulo? Su stock vuelve.">Anular</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+<partial name="_Paginas" model="Model.Tabla" />
+@section Scripts {
+    <script src="~/js/confirmar.js" asp-append-version="true"></script>
+}

@@ -28,7 +28,7 @@ public class NuevoModel(ProductoRepositorio productos, CategoriaRepositorio cate
 
         if (Datos.PorUnidad)
         {
-            TempData["Mensaje"] = $"{Datos.Nombre} fue creado.";
+            TempData["Mensaje"] = $"{Datos.Nombre} fue creado con stock 0. Para aumentarlo, registra una compra.";
             return RedirectToPage("/Productos/Index");
         }
         TempData["Mensaje"] = $"{Datos.Nombre} fue creado. Ahora agrega los ingredientes de su receta.";

@@ -22,7 +22,7 @@ public class NuevoModel(IngredienteRepositorio ingredientes) : PageModel
             ModelState.AddModelError("", ex.Message);
             return Page();
         }
-        TempData["Mensaje"] = $"{Datos.Nombre} fue creado.";
+        TempData["Mensaje"] = $"{Datos.Nombre} fue creado con stock 0. Para aumentarlo, registra una compra.";
         return RedirectToPage("/Ingredientes/Index");
     }
 }

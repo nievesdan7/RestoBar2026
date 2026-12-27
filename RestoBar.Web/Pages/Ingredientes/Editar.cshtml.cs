@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using RestoBar.Web.Comun;
 using RestoBar.Web.Modulos.Ingredientes;
+using RestoBar.Web.Modulos.Mermas;
 
 namespace RestoBar.Web.Pages.Ingredientes;
 
@@ -9,8 +10,7 @@ public class EditarModel(IngredienteRepositorio ingredientes) : PageModel
 {
     [BindProperty(SupportsGet = true)] public string Codigo { get; set; } = "";
     [BindProperty] public Ingrediente Datos { get; set; } = new();
-    public AjusteStock Ajuste { get; private set; } = new();
-    public string UnidadGuardada { get; private set; } = "";
+    public ArticuloConStock Stock { get; private set; } = null!;
 
     public async Task<IActionResult> OnGetAsync()
     {
@@ -37,20 +37,11 @@ public class EditarModel(IngredienteRepositorio ingredientes) : PageModel
         return RedirectToPage("/Ingredientes/Index");
     }
 
-    public async Task<IActionResult> OnPostStockAsync(AjusteStock ajuste)
-    {
-        string? error = ajuste.Error(soloEnteros: false)
-            ?? (await ingredientes.AjustarStockAsync(Codigo, ajuste) ? null : AjusteStock.Cambio);
-        TempData[error == null ? "Mensaje" : "Error"] = error ?? "El stock fue corregido.";
-        return RedirectToPage(new { Codigo });
-    }
-
-    /// <summary>Lee de la base el stock y la unidad actuales, que se muestran en el ajuste.</summary>
+    /// <summary>Lee de la base el stock y la unidad actuales, que se muestran debajo del formulario.</summary>
     async Task<Ingrediente?> CargarAsync()
     {
         Ingrediente? i = await ingredientes.BuscarAsync(Codigo);
-        Ajuste = new() { Mostrado = i?.Stock ?? 0 };
-        UnidadGuardada = i?.Unidad ?? "";
+        if (i != null) Stock = new($"I:{i.Codigo}", i.Nombre!, i.Unidad!, i.Stock);
         return i;
     }
 }

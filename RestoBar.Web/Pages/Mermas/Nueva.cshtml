@@ -1,0 +1,55 @@
+@page
+@model NuevaModel
+@{
+    ViewData["Title"] = "Registrar pérdida";
+}
+<div class="titulo">
+    <h1>Registrar pérdida</h1>
+    <p>Se descuenta del stock y queda anotado quién la registró y cuándo.</p>
+</div>
+@if (Model.Articulos.Count == 0)
+{
+    <p class="vacio">Nada tiene stock todavía. El stock aumenta al <a href="/Compras/Nueva">registrar una compra</a>.</p>
+}
+else
+{
+    <form method="post" class="formulario">
+        <div asp-validation-summary="ModelOnly" class="aviso aviso-mal" role="alert"></div>
+        <input type="hidden" asp-for="Datos.Envio" />
+        <fieldset>
+            <div class="campo">
+                <label asp-for="Datos.Articulo">Qué se perdió</label>
+                <select asp-for="Datos.Articulo" required>
+                    <option value="">Elige uno</option>
+                    @foreach (var a in Model.Articulos)
+                    {
+                        <option value="@a.Clave">@a.Nombre (hay @Formato.Cantidad(a.Stock) @Ingrediente.Abreviatura(a.Unidad))</option>
+                    }
+                </select>
+                <span asp-validation-for="Datos.Articulo" class="error"></span>
+            </div>
+            <div class="campo">
+                <label asp-for="Datos.Cantidad">Cantidad perdida</label>
+                <input asp-for="Datos.Cantidad" type="number" min="0.01" step="0.01" inputmode="decimal" required aria-describedby="ayuda-cantidad" />
+                <small id="ayuda-cantidad">En la misma unidad del stock: 2 kilos se escriben 2000 gramos.</small>
+                <span asp-validation-for="Datos.Cantidad" class="error"></span>
+            </div>
+            <div class="campo">
+                <label asp-for="Datos.Motivo">Motivo</label>
+                <select asp-for="Datos.Motivo" required asp-items='new SelectList(MotivoMerma.Todos, "Key", "Value")'>
+                    <option value="">Elige uno</option>
+                </select>
+                <span asp-validation-for="Datos.Motivo" class="error"></span>
+            </div>
+            <div class="campo">
+                <label asp-for="Datos.Detalle">Detalle <i>(obligatorio si es otro motivo)</i></label>
+                <input asp-for="Datos.Detalle" maxlength="200" />
+                <span asp-validation-for="Datos.Detalle" class="error"></span>
+            </div>
+        </fieldset>
+        <div class="acciones">
+            <button class="boton">Registrar pérdida</button>
+            <a href="/Mermas">Cancelar</a>
+        </div>
+    </form>
+}

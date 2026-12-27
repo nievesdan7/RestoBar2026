@@ -2,8 +2,6 @@
 @model EditarModel
 @{
     ViewData["Title"] = "Modificar producto";
-    ViewData["Unidad"] = "unidades";
-    ViewData["Paso"] = "1";
 }
 <div class="titulo">
     <h1>Modificar producto</h1>
@@ -15,7 +13,7 @@
 <partial name="_Formulario" model="Model" />
 @if (Model.GuardadoPorUnidad)
 {
-    <partial name="_AjusteStock" for="Ajuste" />
+    <partial name="_Stock" model="Model.Stock" />
 }
 @section Scripts {
     <script src="~/js/foto.js" asp-append-version="true"></script>

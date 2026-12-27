@@ -1,0 +1,13 @@
+@model ArticuloConStock
+@* Cuánto hay, solo para leer. Se usa al modificar un ingrediente o un producto por unidad *@
+<section class="formulario zona-aparte">
+    <h2>Stock</h2>
+    <p>Ahora hay <strong>@Formato.Cantidad(Model.Stock) @Ingrediente.Abreviatura(Model.Unidad)</strong>, que aumenta con las compras y baja con los pedidos y las pérdidas.</p>
+    <div class="acciones">
+        <a class="boton boton-suave" href="/Compras/Nueva">Registrar compra</a>
+        @if (Model.Stock > 0)
+        {
+            <a class="boton boton-suave" asp-page="/Mermas/Nueva" asp-route-articulo="@Model.Clave">Registrar pérdida</a>
+        }
+    </div>
+</section>

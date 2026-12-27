@@ -2,8 +2,6 @@
 @model EditarModel
 @{
     ViewData["Title"] = "Modificar ingrediente";
-    ViewData["Unidad"] = Ingrediente.Abreviatura(Model.UnidadGuardada);
-    ViewData["Paso"] = "0.01";
 }
 <div class="titulo">
     <h1>Modificar ingrediente</h1>
@@ -19,4 +17,4 @@
         <a href="/Ingredientes">Cancelar</a>
     </div>
 </form>
-<partial name="_AjusteStock" for="Ajuste" />
+<partial name="_Stock" model="Model.Stock" />

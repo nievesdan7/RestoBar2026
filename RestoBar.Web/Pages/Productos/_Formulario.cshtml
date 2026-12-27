@@ -42,19 +42,11 @@
         </label>
         <label class="opcion">
             <input asp-for="Datos.PorUnidad" type="radio" value="true" id="por-unidad" />
-            <span><strong>Por unidad</strong> Una gaseosa o una cerveza. Tiene su propio stock.</span>
+            <span><strong>Por unidad</strong> Una gaseosa o una cerveza. Tiene su propio stock, que empieza en 0 y aumenta con cada compra.</span>
         </label>
     </fieldset>
     <fieldset class="solo-por-unidad">
         <legend>Datos del envase</legend>
-        @if (Model.EsNuevo)
-        {
-            <div class="campo">
-                <label asp-for="Datos.Stock">Cuántas hay ahora</label>
-                <input asp-for="Datos.Stock" type="number" min="0" step="1" inputmode="numeric" />
-                <span asp-validation-for="Datos.Stock" class="error"></span>
-            </div>
-        }
         <div class="campo">
             <label asp-for="Datos.Minimo">Avisar cuando queden <i>(opcional)</i></label>
             <input asp-for="Datos.Minimo" type="number" min="0" step="1" inputmode="numeric" />

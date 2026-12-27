@@ -53,7 +53,7 @@ public class ProductoRepositorio(NpgsqlDataSource bd)
         return await cmd.ExecuteScalarAsync() as string;
     }
 
-    /// <summary>Crea el producto y devuelve su código.</summary>
+    /// <summary>Crea el producto, con stock 0, y devuelve su código.</summary>
     public async Task<string> CrearAsync(Producto p, string? foto)
     {
         await using var cn = await bd.OpenConnectionAsync();
@@ -66,11 +66,10 @@ public class ProductoRepositorio(NpgsqlDataSource bd)
             insert into aproduc (papdcodpro, capdnompro, capddespro, fapdcodcat, capdconinv, capdpreven, capdpremin,
                                  capdmarpro, capdvolpro, capdunimed, capdcodbar, capdestpro, capdstopro, capdstomin, capdfotpro)
             values (@codigo, @nombre, @descripcion, @categoria, @porunidad, @precio, @minimo,
-                    @marca, @volumen, @unidad, @barras, @activo, @stock, @stockminimo, @foto)
+                    @marca, @volumen, @unidad, @barras, @activo, 0, @stockminimo, @foto)
             """, cn, tx);
         AgregarDatos(cmd, p);
         cmd.Parameters.AddWithValue("codigo", codigo);
-        cmd.Parameters.AddWithValue("stock", p.PorUnidad ? p.Stock ?? 0 : 0);
         cmd.Parameters.AddWithValue("foto", foto ?? "");
         await cmd.ExecuteNonQueryAsync();
         await tx.CommitAsync();
@@ -111,20 +110,6 @@ public class ProductoRepositorio(NpgsqlDataSource bd)
             await cmd.ExecuteNonQueryAsync();
         }
         await tx.CommitAsync();
-    }
-
-    /// <summary>Devuelve false si el stock ya no era el que se veía en pantalla.</summary>
-    public async Task<bool> AjustarStockAsync(string codigo, AjusteStock ajuste)
-    {
-        await using var cmd = bd.CreateCommand(
-            """
-            update aproduc set capdstopro = @contado
-            where papdcodpro = @codigo and capdstopro = @mostrado and capdconinv
-            """);
-        cmd.Parameters.AddWithValue("codigo", codigo);
-        cmd.Parameters.AddWithValue("contado", (int)ajuste.Contado!.Value);
-        cmd.Parameters.AddWithValue("mostrado", (int)ajuste.Mostrado);
-        return await cmd.ExecuteNonQueryAsync() == 1;
     }
 
     static async Task ComprobarAsync(NpgsqlConnection cn, NpgsqlTransaction tx, Producto p)

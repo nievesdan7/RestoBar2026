@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace RestoBar.Web.Modulos.Productos;
 
@@ -45,9 +46,11 @@ public class Producto : IValidatableObject
     [StringLength(100, ErrorMessage = "Máximo {1} caracteres.")]
     public string? CodigoBarras { get; set; }
 
-    /// <summary>Al crear es el stock inicial. Después solo cambia con ajustes, pedidos y compras.</summary>
-    [Range(0, 9_999_999, ErrorMessage = "Escribe una cantidad de 0 en adelante.")]
-    public int? Stock { get; set; }
+    /// <summary>
+    /// Solo se muestra: empieza en 0 y aumenta con compras. Lo que llegue de un formulario se ignora.
+    /// </summary>
+    [BindNever]
+    public int Stock { get; set; }
 
     /// <summary>El reporte de stock bajo avisa al llegar a esta cantidad.</summary>
     [Range(0, 9_999_999, ErrorMessage = "Escribe una cantidad de 0 en adelante.")]

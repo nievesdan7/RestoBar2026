@@ -278,6 +278,24 @@ Detalle de cada compra; cada línea es un ingrediente o un producto.
 | `cacdfeccre` | timestamp | Sí | Fecha de creación |
 | `cacdsubtot` | numeric(12,2) | Sí | Monto pagado por la línea |
 
+## `amermas`
+
+Mermas: stock que se descontó por roturas, vencimientos o pérdidas.
+
+| Columna | Tipo | Obligatorio | Descripción |
+|---|---|---|---|
+| `pamrcodmer` | varchar(25) | Sí | Código de la merma |
+| `famrcoding` | varchar(25) | No | Ingrediente perdido; vacío si fue un producto. Apunta a `aingred` |
+| `famrcodpro` | varchar(25) | No | Producto por unidad perdido; vacío si fue un ingrediente. Apunta a `aproduc` |
+| `famrcodusu` | varchar(25) | Sí | Usuario que la registró. Apunta a `aususis` |
+| `camrcanmer` | numeric(12,2) | Sí | Cantidad descontada, en la unidad del ingrediente o en unidades del producto |
+| `camrmotmer` | varchar(10) | Sí | Motivo: ROTURA, VENCIDO, CONTEO (se contó y había menos) u OTRO |
+| `camrobsmer` | varchar(200) | Sí | Detalle; obligatorio si el motivo es OTRO |
+| `camrestmer` | boolean | Sí | Estado: true válida, false anulada (su stock volvió) |
+| `camrfeccre` | timestamp | Sí | Fecha de creación |
+| `camrfecmod` | timestamp | Sí | Fecha de última modificación |
+| `camrclaenv` | varchar(36) | Sí | Clave única de cada envío, para no descontar dos veces la misma merma |
+
 ## `anegoci`
 
 Datos del local que salen en los recibos; tiene una sola fila.
