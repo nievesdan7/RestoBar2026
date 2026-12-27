@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Npgsql;
+using RestoBar.Web.Comun;
 
 namespace RestoBar.Web.Pages;
 
@@ -21,10 +22,15 @@ public class ErrorModel(IWebHostEnvironment entorno) : PageModel
         Exception? error = HttpContext.Features.Get<IExceptionHandlerFeature>()?.Error;
         if (error is null) return;
 
-        if (error is PostgresException { SqlState: PostgresErrorCodes.UndefinedTable or PostgresErrorCodes.UndefinedColumn })
+        if (error is ActualizacionException)
+        {
+            Titulo = "No se pudo actualizar la base de datos";
+            Explicacion = error.Message;
+        }
+        else if (error is PostgresException { SqlState: PostgresErrorCodes.UndefinedTable or PostgresErrorCodes.UndefinedColumn })
         {
             Titulo = "Falta actualizar la base de datos";
-            Explicacion = "Ejecuta en pgAdmin, en orden, los scripts de la carpeta BaseDatos que todavía no usaste.";
+            Explicacion = "Ejecuta en pgAdmin los scripts de la carpeta BaseDatos, desde el 02 y en orden. Se pueden repetir sin perder datos.";
         }
         else if (error is PostgresException { SqlState: PostgresErrorCodes.InvalidCatalogName })
         {

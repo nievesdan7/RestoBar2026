@@ -13,7 +13,7 @@
 <partial name="_Cabecera" />
 <body>
     <header class="barra">
-        <a class="marca" href="/">@await Negocio.NombreAsync()</a>
+        <a class="marca" href="/"><img src="~/img/logo.webp" alt="" width="48" height="48" /> <span>@await Negocio.NombreAsync()</span></a>
         @if (conMenu)
         {
             <nav class="menu" aria-label="Principal">

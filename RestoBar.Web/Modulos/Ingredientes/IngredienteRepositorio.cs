@@ -8,7 +8,7 @@ public class IngredienteRepositorio(NpgsqlDataSource bd)
 {
     const string CuantasRecetas = "(select count(*)::int from arecdet d where d.fardcoding = i.paigcoding)";
     const string Seleccion =
-        $"select i.paigcoding, i.caignoming, i.caigunimed, i.caigcaning, i.caigesting, {CuantasRecetas} from aingred i";
+        $"select i.paigcoding, i.caignoming, i.caigunimed, i.caigcaning, i.caigesting, {CuantasRecetas}, i.caigcanmin from aingred i";
 
     static readonly DefinicionTabla tabla = new(
         Consulta: Seleccion,
@@ -41,13 +41,14 @@ public class IngredienteRepositorio(NpgsqlDataSource bd)
 
         await using var cmd = new NpgsqlCommand(
             """
-            insert into aingred (paigcoding, caignoming, caigunimed, caigcaning, caigesting)
-            values (@codigo, @nombre, @unidad, @stock, @activo)
+            insert into aingred (paigcoding, caignoming, caigunimed, caigcaning, caigcanmin, caigesting)
+            values (@codigo, @nombre, @unidad, @stock, @minimo, @activo)
             """, cn, tx);
         cmd.Parameters.AddWithValue("codigo", await Correlativo.SiguienteAsync(cn, tx, "aingred"));
         cmd.Parameters.AddWithValue("nombre", nombre);
         cmd.Parameters.AddWithValue("unidad", i.Unidad!);
         cmd.Parameters.AddWithValue("stock", i.Stock ?? 0);
+        cmd.Parameters.AddWithValue("minimo", i.Minimo ?? 0);
         cmd.Parameters.AddWithValue("activo", i.Activo);
         await cmd.ExecuteNonQueryAsync();
         await tx.CommitAsync();
@@ -78,13 +79,14 @@ public class IngredienteRepositorio(NpgsqlDataSource bd)
 
         await using (var cmd = new NpgsqlCommand(
             """
-            update aingred set caignoming = @nombre, caigunimed = @unidad, caigesting = @activo, caigfecmod = now()
+            update aingred set caignoming = @nombre, caigunimed = @unidad, caigcanmin = @minimo, caigesting = @activo, caigfecmod = now()
             where paigcoding = @codigo
             """, cn, tx))
         {
             cmd.Parameters.AddWithValue("codigo", i.Codigo);
             cmd.Parameters.AddWithValue("nombre", nombre);
             cmd.Parameters.AddWithValue("unidad", i.Unidad!);
+            cmd.Parameters.AddWithValue("minimo", i.Minimo ?? 0);
             cmd.Parameters.AddWithValue("activo", i.Activo);
             await cmd.ExecuteNonQueryAsync();
         }
@@ -116,6 +118,7 @@ public class IngredienteRepositorio(NpgsqlDataSource bd)
         Unidad = r.GetString(2),
         Stock = r.GetDecimal(3),
         Activo = r.GetBoolean(4),
-        Recetas = r.GetInt32(5)
+        Recetas = r.GetInt32(5),
+        Minimo = r.GetDecimal(6)
     };
 }

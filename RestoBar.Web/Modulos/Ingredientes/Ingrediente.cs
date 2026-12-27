@@ -32,6 +32,10 @@ public class Ingrediente
     [Range(0, 9_999_999, ErrorMessage = "Escribe una cantidad de 0 en adelante.")]
     public decimal? Stock { get; set; }
 
+    /// <summary>El reporte de stock bajo avisa al llegar a esta cantidad.</summary>
+    [Range(0, 9_999_999, ErrorMessage = "Escribe una cantidad de 0 en adelante.")]
+    public decimal? Minimo { get; set; }
+
     public bool Activo { get; set; } = true;
     public int Recetas { get; set; }
 }

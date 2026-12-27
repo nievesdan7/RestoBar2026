@@ -7,6 +7,11 @@
     <UserSecretsId>restobar-web-2026</UserSecretsId>
   </PropertyGroup>
 
+  <!-- Los scripts van dentro del programa, que ejecuta los que falten (Comun/ActualizadorBaseDatos.cs) -->
+  <ItemGroup>
+    <EmbeddedResource Include="BaseDatos\*.sql" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="Npgsql" Version="10.0.3" />
   </ItemGroup>

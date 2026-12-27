@@ -1,0 +1,54 @@
+@page
+@model ProductosModel
+@{
+    ViewData["Title"] = "Productos más vendidos";
+    ViewData["Orden"] = Model.PorMonto ? "monto" : "unidades";
+    var r = Model.Rango;
+    string Enlace(string orden) => $"?desde={r.Inicio:yyyy-MM-dd}&hasta={r.Fin:yyyy-MM-dd}&orden={orden}";
+}
+<div class="titulo titulo-con-accion">
+    <div>
+        <h1>Productos más vendidos</h1>
+        <p>Del @r.Inicio.ToString("dd/MM/yyyy") al @r.Fin.ToString("dd/MM/yyyy"), sin contar pedidos cancelados.</p>
+    </div>
+    <button type="button" class="boton boton-suave" data-imprimir>Imprimir</button>
+</div>
+<partial name="_Rango" model="r" />
+@if (Model.Productos.Count == 0)
+{
+    <p class="vacio">No hubo ventas en estas fechas.</p>
+}
+else
+{
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th scope="col">Producto</th>
+                <th scope="col">Categoría</th>
+                <th scope="col" class="numero" aria-sort="@(Model.PorMonto ? null : "descending")"><a href="@Enlace("unidades")">Unidades</a></th>
+                <th scope="col" class="numero" aria-sort="@(Model.PorMonto ? "descending" : null)"><a href="@Enlace("monto")">Vendido</a></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model.Productos)
+            {
+                <tr>
+                    <td class="principal">
+                        @p.Nombre
+                        <span class="proporcion" style="width: @Model.Ancho(p)%"></span>
+                    </td>
+                    <td data-titulo="Categoría">@p.Categoria</td>
+                    <td data-titulo="Unidades" class="numero">@p.Unidades.ToString("N0")</td>
+                    <td data-titulo="Vendido" class="numero">@Formato.Dinero(p.Monto)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    @if (Model.Productos.Count == 50)
+    {
+        <p class="pie suave">Se muestran los primeros 50.</p>
+    }
+}
+@section Scripts {
+    <script src="~/js/imprimir.js" asp-append-version="true"></script>
+}

@@ -12,7 +12,7 @@ public class ProductoRepositorio(NpgsqlDataSource bd)
         select p.papdcodpro, p.capdnompro, p.capddespro, p.fapdcodcat, c.cacpnomcat, p.capdconinv,
                p.capdpreven, p.capdpremin, p.capdmarpro, p.capdvolpro, p.capdunimed, p.capdcodbar,
                p.capdstopro, p.capdestpro, coalesce(length(trim(p.capdfotpro)) > 0, false),
-               exists (select 1 from areceta r where r.farecodpro = p.papdcodpro), p.capdfecmod
+               exists (select 1 from areceta r where r.farecodpro = p.papdcodpro), p.capdfecmod, p.capdstomin
         from aproduc p join acatpro c on c.pacpcodcat = p.fapdcodcat
 
         """;
@@ -58,9 +58,9 @@ public class ProductoRepositorio(NpgsqlDataSource bd)
         await using var cmd = new NpgsqlCommand(
             """
             insert into aproduc (papdcodpro, capdnompro, capddespro, fapdcodcat, capdconinv, capdpreven, capdpremin,
-                                 capdmarpro, capdvolpro, capdunimed, capdcodbar, capdestpro, capdstopro, capdfotpro)
+                                 capdmarpro, capdvolpro, capdunimed, capdcodbar, capdestpro, capdstopro, capdstomin, capdfotpro)
             values (@codigo, @nombre, @descripcion, @categoria, @porunidad, @precio, @minimo,
-                    @marca, @volumen, @unidad, @barras, @activo, @stock, @foto)
+                    @marca, @volumen, @unidad, @barras, @activo, @stock, @stockminimo, @foto)
             """, cn, tx);
         AgregarDatos(cmd, p);
         cmd.Parameters.AddWithValue("codigo", codigo);
@@ -94,6 +94,7 @@ public class ProductoRepositorio(NpgsqlDataSource bd)
             update aproduc set capdnompro = @nombre, capddespro = @descripcion, fapdcodcat = @categoria,
                    capdconinv = @porunidad, capdpreven = @precio, capdpremin = @minimo, capdmarpro = @marca,
                    capdvolpro = @volumen, capdunimed = @unidad, capdcodbar = @barras, capdestpro = @activo,
+                   capdstomin = @stockminimo,
                    capdfotpro = coalesce(@foto, capdfotpro), capdfecmod = now()
             where papdcodpro = @codigo
             """, cn, tx))
@@ -143,6 +144,7 @@ public class ProductoRepositorio(NpgsqlDataSource bd)
         cmd.Parameters.AddWithValue("volumen", p.PorUnidad ? p.Volumen ?? 0 : 0);
         cmd.Parameters.AddWithValue("unidad", p.PorUnidad ? p.UnidadVolumen ?? "" : "");
         cmd.Parameters.AddWithValue("barras", p.PorUnidad ? (p.CodigoBarras ?? "").Trim() : "");
+        cmd.Parameters.AddWithValue("stockminimo", p.PorUnidad ? p.Minimo ?? 0 : 0);
         cmd.Parameters.AddWithValue("activo", p.Activo);
     }
 
@@ -167,7 +169,8 @@ public class ProductoRepositorio(NpgsqlDataSource bd)
             Activo = r.GetBoolean(13),
             TieneFoto = r.GetBoolean(14),
             TieneReceta = r.GetBoolean(15),
-            Modificado = r.GetDateTime(16)
+            Modificado = r.GetDateTime(16),
+            Minimo = r.GetInt32(17)
         };
     }
 }

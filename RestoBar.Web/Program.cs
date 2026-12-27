@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Diagnostics;
 using Npgsql;
 using RestoBar.Web.Comun;
 using RestoBar.Web.Modulos.Categorias;
@@ -15,6 +16,7 @@ using RestoBar.Web.Modulos.Pedidos;
 using RestoBar.Web.Modulos.Productos;
 using RestoBar.Web.Modulos.Proveedores;
 using RestoBar.Web.Modulos.Recetas;
+using RestoBar.Web.Modulos.Reportes;
 using RestoBar.Web.Modulos.Usuarios;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -36,6 +38,8 @@ builder.Services.AddSingleton(_ =>
     });
 });
 
+builder.Services.AddSingleton<ActualizadorBaseDatos>();
+
 // --- Servicios de cada módulo ------------------------------------------
 builder.Services.AddSingleton<UsuarioRepositorio>();
 builder.Services.AddSingleton<ServicioClaves>();
@@ -48,6 +52,7 @@ builder.Services.AddSingleton<PedidoRepositorio>();
 builder.Services.AddSingleton<PagoRepositorio>();
 builder.Services.AddSingleton<ProveedorRepositorio>();
 builder.Services.AddSingleton<CompraRepositorio>();
+builder.Services.AddSingleton<ReporteRepositorio>();
 builder.Services.AddSingleton<NegocioRepositorio>();
 builder.Services.AddSingleton<ImpresoraRepositorio>();
 builder.Services.AddSingleton<ServicioImpresion>();
@@ -80,7 +85,7 @@ builder.Services.AddRazorPages(o =>
     string[] soloAdministrador =
     [
         "/Usuarios", "/Productos", "/Categorias", "/Ingredientes", "/Recetas", "/Mesas",
-        "/Compras", "/Proveedores", "/Negocio", "/Impresoras"
+        "/Compras", "/Proveedores", "/Reportes", "/Negocio", "/Impresoras"
     ];
     foreach (string carpeta in soloAdministrador)
         o.Conventions.AuthorizeFolder(carpeta, "SoloAdministrador");
@@ -125,6 +130,16 @@ var app = builder.Build();
 // CreateScopeForErrors: la página de error empieza de cero, sin repetir la consulta que falló
 app.UseExceptionHandler(new ExceptionHandlerOptions { ExceptionHandlingPath = "/Error", CreateScopeForErrors = true });
 app.UseStaticFiles();
+
+// Antes de atender la primera visita se ejecutan los scripts pendientes de la base de datos.
+// La página de error no lo intenta: se muestra justamente cuando esto falló.
+app.Use(async (http, siguiente) =>
+{
+    if (http.Features.Get<IExceptionHandlerFeature>() is null)
+        await http.RequestServices.GetRequiredService<ActualizadorBaseDatos>().ComprobarAsync();
+    await siguiente();
+});
+
 app.UseRouting();
 app.UseRateLimiter();
 app.UseAuthentication();

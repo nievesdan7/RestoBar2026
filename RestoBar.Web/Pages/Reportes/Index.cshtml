@@ -1,0 +1,82 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Ventas";
+    var r = Model.Rango;
+    var ventas = Model.Ventas;
+    string Fecha(DateOnly f, bool larga = false) => f.ToString(r.PorMes ? larga ? "MMMM yyyy" : "MM/yy" : larga ? "ddd dd/MM/yyyy" : "dd/MM");
+}
+<div class="titulo titulo-con-accion">
+    <div>
+        <h1>Ventas</h1>
+        <p>Del @r.Inicio.ToString("dd/MM/yyyy") al @r.Fin.ToString("dd/MM/yyyy").</p>
+    </div>
+    <button type="button" class="boton boton-suave" data-imprimir>Imprimir</button>
+</div>
+<partial name="_Rango" model="r" />
+<dl class="cifras">
+    <div class="cifra-principal"><dt>Vendido</dt><dd>@Formato.Dinero(Model.Vendido)</dd></div>
+    <div><dt>Pedidos</dt><dd>@Model.Pedidos.ToString("N0")</dd></div>
+    <div><dt>Promedio por pedido</dt><dd>@(Model.Pedidos > 0 ? Formato.Dinero(Model.Vendido / Model.Pedidos) : "–")</dd></div>
+    <div><dt>Cobrado en efectivo</dt><dd>@Formato.Dinero(ventas.Sum(v => v.Efectivo))</dd></div>
+    <div><dt>Cobrado con QR</dt><dd>@Formato.Dinero(ventas.Sum(v => v.Qr))</dd></div>
+</dl>
+@if (Model.Vendido == 0 && ventas.All(v => v.Efectivo + v.Qr == 0))
+{
+    <p class="vacio">No hubo ventas en estas fechas.</p>
+}
+else
+{
+    @if (ventas.Count > 1 && Model.Vendido > 0)
+    {
+        <figure class="formulario grafico">
+            <figcaption>Vendido por @(r.PorMes ? "mes" : "día"), en bolivianos</figcaption>
+            <div class="grafico-area">
+                <div class="grafico-escala" aria-hidden="true">
+                    <span>@Model.Tope.ToString("#,0.##")</span><span>@((Model.Tope / 2).ToString("#,0.##"))</span><span>0</span>
+                </div>
+                <ol class="grafico-barras">
+                    @for (int i = 0; i < ventas.Count; i++)
+                    {
+                        var v = ventas[i];
+                        <li tabindex="0" class="@(i >= ventas.Count / 2 ? "dato-izquierda" : "")" aria-label="@Fecha(v.Fecha, true): @Formato.Dinero(v.Vendido)">
+                            <span class="barra-valor" style="height: @Model.Altura(v)%"></span>
+                            <span class="dato"><b>@Formato.Dinero(v.Vendido)</b> @Fecha(v.Fecha, true)</span>
+                            @if (i % Model.CadaCuantas == 0)
+                            {
+                                <span class="barra-fecha">@Fecha(v.Fecha)</span>
+                            }
+                        </li>
+                    }
+                </ol>
+            </div>
+        </figure>
+    }
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th scope="col">@(r.PorMes ? "Mes" : "Día")</th>
+                <th scope="col" class="numero">Pedidos</th>
+                <th scope="col" class="numero">Vendido</th>
+                <th scope="col" class="numero">Efectivo</th>
+                <th scope="col" class="numero">QR</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var v in ventas.Where(v => v.Pedidos > 0 || v.Efectivo + v.Qr > 0).Reverse())
+            {
+                <tr>
+                    <td class="principal">@Fecha(v.Fecha, true)</td>
+                    <td data-titulo="Pedidos" class="numero">@v.Pedidos</td>
+                    <td data-titulo="Vendido" class="numero">@Formato.Dinero(v.Vendido)</td>
+                    <td data-titulo="Efectivo" class="numero">@Formato.Dinero(v.Efectivo)</td>
+                    <td data-titulo="QR" class="numero">@Formato.Dinero(v.Qr)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+<p class="pie suave">Vendido suma los pedidos tomados en cada fecha, sin los cancelados. Efectivo y QR suman lo cobrado en esa fecha, aunque el pedido sea de antes. Por eso pueden no coincidir.</p>
+@section Scripts {
+    <script src="~/js/imprimir.js" asp-append-version="true"></script>
+}

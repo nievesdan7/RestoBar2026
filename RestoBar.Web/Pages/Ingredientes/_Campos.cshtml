@@ -9,3 +9,9 @@
     <select asp-for="Unidad" asp-items='new SelectList(Ingrediente.Unidades, "Key", "Value")'></select>
     <span asp-validation-for="Unidad" class="error"></span>
 </div>
+<div class="campo">
+    <label asp-for="Minimo">Avisar cuando queden <i>(opcional)</i></label>
+    <input asp-for="Minimo" type="number" min="0" step="0.01" inputmode="decimal" aria-describedby="ayuda-minimo" />
+    <small id="ayuda-minimo">En la misma unidad. Sale en Reportes, en Stock bajo.</small>
+    <span asp-validation-for="Minimo" class="error"></span>
+</div>

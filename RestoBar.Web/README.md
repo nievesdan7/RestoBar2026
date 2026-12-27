@@ -5,7 +5,7 @@ Página web del restobar para PC y celular. Está hecha con C# (ASP.NET Core, .N
 ## Instalar por primera vez
 
 1. **Visual Studio.** Abre *Visual Studio Installer > Modificar* y marca **Desarrollo de ASP.NET y web**.
-2. **Base de datos.** En pgAdmin crea una base de datos llamada `restobarweb`. Haz clic derecho sobre ella, elige *Query Tool*, abre `BaseDatos/01_estructura.sql` y ejecútalo. Después haz lo mismo con `02_mesas_y_pedidos.sql`, `03_negocio_e_impresoras.sql` y `04_compras.sql`, en ese orden. Tu base anterior, `restobar2026`, no se toca.
+2. **Base de datos.** En pgAdmin crea una base de datos vacía llamada `restobarweb`. No hace falta ejecutar ningún script: la página crea las tablas la primera vez que se abre. Tu base anterior, `restobar2026`, no se toca.
 3. **Proyecto.** Abre `RestoBar.Web/RestoBar.Web.slnx` en Visual Studio.
 4. **Contraseña de PostgreSQL.** Clic derecho en el proyecto `RestoBar.Web`, *Administrar secretos de usuario*, y pega esto con tu contraseña:
 
@@ -19,6 +19,10 @@ Página web del restobar para PC y celular. Está hecha con C# (ASP.NET Core, .N
 5. **Ejecutar.** Presiona F5. Se abre `http://localhost:5080` y te pide crear al administrador.
 
 **Si el servidor se apaga solo al elegir una foto** ("localhost rechazó la conexión"), ejecuta con Ctrl+F5 en lugar de F5. Es un problema conocido entre Visual Studio y Brave, y no pierde lo que ya guardaste.
+
+## Actualizar
+
+Haz *Pull* y presiona F5. Si la nueva versión trae cambios en la base de datos, la página los aplica sola en la primera visita, sin borrar lo que ya cargaste. Si algo falla, muestra qué script fue y por qué.
 
 ## Entrar desde el celular
 
@@ -34,7 +38,7 @@ La conexión dentro del local usa HTTP, sin cifrar. Por eso el wifi del personal
 
 | Carpeta | Qué contiene |
 |---|---|
-| `BaseDatos/` | Scripts de la base de datos, numerados en el orden en que se ejecutan |
+| `BaseDatos/` | Scripts de la base de datos, numerados. La página ejecuta en orden los que falten |
 | `docs/` | Diccionario de datos: qué significa cada tabla y columna |
 | `Modulos/` | Lógica y consultas SQL, una carpeta por módulo |
 | `Pages/` | Pantallas. Cada `.cshtml` es lo que se ve y su `.cshtml.cs` es lo que hace |
@@ -42,11 +46,13 @@ La conexión dentro del local usa HTTP, sin cifrar. Por eso el wifi del personal
 | `wwwroot/css/tema.css` | Colores, letras y bordes de toda la página |
 | `Program.cs` | Arranque: conexión, permisos y orden de cada solicitud |
 
-**Cambiar el estilo:** edita `wwwroot/css/tema.css`. El nombre del local se cambia en la página, en *Ajustes > Local*.
+**Cambiar el estilo:** colores, letras y texturas están en `wwwroot/css/tema.css`. El logo es `wwwroot/img/logo.webp`: reemplázalo por otro con el mismo nombre. El nombre del local se cambia en la página, en *Ajustes > Local*.
 
 **Agregar un módulo:** crea su carpeta en `Modulos/` y en `Pages/`, agrega su línea en `Comun/CatalogoModulos.cs` para que salga en el menú, y declara su permiso en `Program.cs`.
 
-**Agregar una tabla:** define en el repositorio del módulo su consulta, dónde busca y cómo ordena (`DefinicionTabla`). La página usa `_Buscador`, `<th ordenar="...">` y `_Paginas`. `Modulos/Categorias/` y `Pages/Categorias/` son el ejemplo más corto.
+**Cambiar la base de datos:** agrega un script nuevo en `BaseDatos/` con el número siguiente. No edites los anteriores, porque ya se ejecutaron. Debe poder repetirse sin dañar nada (`IF NOT EXISTS`, `ON CONFLICT DO NOTHING`) e ir entre `BEGIN` y `COMMIT`.
+
+**Mostrar datos en una tabla:** define en el repositorio del módulo su consulta, dónde busca y cómo ordena (`DefinicionTabla`). La página usa `_Buscador`, `<th ordenar="...">` y `_Paginas`. `Modulos/Categorias/` y `Pages/Categorias/` son el ejemplo más corto.
 
 ## Cargar la carta
 
@@ -59,7 +65,7 @@ Nada se borra: se inhabilita. Así los pedidos antiguos conservan sus productos.
 
 ## Atender una mesa
 
-1. **Mesas:** toca una mesa y pulsa *Nuevo pedido*. Las ocupadas se ven en verde con lo que deben.
+1. **Mesas:** toca una mesa y pulsa *Nuevo pedido*. Las ocupadas se ven en naranja con lo que deben.
 2. **Cocina:** muestra lo que está en preparación y se actualiza sola. Al servirlo, pulsa *Entregado*.
 3. **Cobrar:** en la mesa elige efectivo o QR. Para dividir la cuenta, cobra una parte y después el resto.
 
@@ -76,6 +82,16 @@ Un producto que se prepara pero no tiene receta también se puede pedir, y en es
 Un plato que *Se prepara* no aparece en la lista, porque lo que se compra son sus ingredientes.
 
 **Si la registraste mal**, ábrela y pulsa *Anular compra*: resta lo que había sumado. Si ya se vendió una parte y el stock no alcanza para restarlo, no se puede anular. En ese caso corrige el stock desde el ingrediente o el producto.
+
+## Reportes
+
+Solo los ve el administrador.
+
+- **Ventas:** total por día, gráfico y lo cobrado en efectivo y con QR. Si eliges más de dos meses, se agrupa por mes.
+- **Más vendidos:** por unidades o por monto.
+- **Stock bajo:** lo agotado y lo que llegó a su mínimo. El mínimo se escribe en *Avisar cuando queden*, al modificar un ingrediente o un producto por unidad.
+
+Los dos primeros se pueden imprimir o guardar en PDF. Cada día termina a las 6:00 de la mañana siguiente: un pedido del domingo a la 1:00 cuenta para la noche del sábado. Esa hora se cambia en `Modulos/Reportes/Rango.cs`, en `Cierre`.
 
 ## Imprimir comandas y recibos
 
@@ -134,3 +150,9 @@ Si el navegador agrega la fecha y la dirección de la página en los bordes, des
 **¿Qué es ESC/POS?** El lenguaje de las impresoras térmicas. Son bytes: por ejemplo, 27 y 64 la reinician, y 29 y 86 cortan el papel. La página los envía desde la PC servidor por la red (puerto 9100) o por la cola de impresión de Windows.
 
 **¿El recibo es una factura?** No, y lo dice al final. Una factura legal requiere conectarse con Impuestos Nacionales, que está fuera de este proyecto.
+
+**¿Cómo sabe la página qué scripts faltan?** Anota en `xactbas` cada script que ejecuta. En la primera visita después de iniciar compara esa lista con los archivos de `BaseDatos/` y ejecuta los que faltan (`Comun/ActualizadorBaseDatos.cs`). Cada script va en una transacción: si falla, no deja cambios a medias.
+
+**¿Por qué lo vendido y lo cobrado pueden ser distintos?** Porque un pedido se puede tomar hoy y pagar mañana, o pagar en partes. Lo vendido sale de `apedido` y lo cobrado de `apagos`, cada uno en su fecha. Se suman por separado (`ReporteRepositorio.VentasAsync`): si se unieran directamente, un pedido con dos pagos contaría doble.
+
+**¿Con qué está hecho el gráfico?** Con HTML y CSS, sin librerías. Cada barra es un elemento cuya altura es un porcentaje, y por eso funciona sin internet.
