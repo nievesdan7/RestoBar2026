@@ -44,8 +44,13 @@ formulario.addEventListener("click", e => {
     actualizar();
 });
 formulario.addEventListener("input", actualizar);
+formulario.addEventListener("change", e => {
+    if (!entradas.includes(e.target)) return;
+    e.target.value = Math.min(e.target.max, Math.max(0, Math.trunc(e.target.value))); // escrita a mano
+    actualizar();
+});
 
-const abrir = () => { if (formulario.reportValidity()) resumen.showModal(); };
+const abrir = () => resumen.showModal();
 document.getElementById("ver-pedido").addEventListener("click", abrir);
 resumen.addEventListener("click", e => {
     if (e.target.closest("[data-cerrar]")) resumen.close();

@@ -29,7 +29,7 @@ public class IndexModel(PedidoRepositorio pedidos, MesaRepositorio mesas, Impres
     /// <summary>Null si se entró sin QR o si su clave ya no sirve: la carta solo se mira.</summary>
     public Mesa? Mesa { get; private set; }
     public List<Pedido> Pedidos { get; private set; } = [];
-    public List<IGrouping<string, ProductoEnCarta>> Categorias { get; private set; } = [];
+    public List<ProductoEnCarta> Productos { get; private set; } = [];
 
     public async Task OnGetAsync()
     {
@@ -57,7 +57,7 @@ public class IndexModel(PedidoRepositorio pedidos, MesaRepositorio mesas, Impres
         catch (SinStockException)
         {
             // El detalle nombra ingredientes y cantidades del depósito, que no son para el cliente
-            var faltan = Categorias.SelectMany(c => c).Where(p => p.Quedan < elegidos.GetValueOrDefault(p.Codigo)).Select(p => p.Nombre).ToList();
+            var faltan = Productos.Where(p => p.Quedan < elegidos.GetValueOrDefault(p.Codigo)).Select(p => p.Nombre).ToList();
             ModelState.AddModelError("", faltan.Count > 0
                 ? $"Ya no alcanza para lo que pediste de: {string.Join(", ", faltan)}. Elige menos u otro producto."
                 : "No alcanza para todo tu pedido junto. Elige menos u otro producto.");
@@ -74,7 +74,7 @@ public class IndexModel(PedidoRepositorio pedidos, MesaRepositorio mesas, Impres
 
     async Task CargarAsync()
     {
-        Categorias = [.. (await pedidos.CartaAsync()).GroupBy(p => p.Categoria)];
+        Productos = await pedidos.CartaAsync();
         if (Clave != null) Mesa = await mesas.BuscarPorClaveAsync(Clave);
         if (Mesa != null) Pedidos = await pedidos.AbiertosDeMesaAsync(Mesa.Codigo);
     }
