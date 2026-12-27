@@ -19,6 +19,18 @@
             <input asp-for="Datos.Capacidad" type="number" min="1" max="100" inputmode="numeric" required />
             <span asp-validation-for="Datos.Capacidad" class="error"></span>
         </div>
+        <div class="campo-ancho">
+            <span class="rotulo" id="tipo">Tipo de mesa</span>
+            <div class="tipos-mesa" role="radiogroup" aria-labelledby="tipo">
+                @foreach (var (valor, nombre) in RestoBar.Web.Modulos.Mesas.TipoMesa.Todos)
+                {
+                    <label class="opcion">
+                        <partial name="_DibujoMesa" model="valor" />
+                        <span><input type="radio" asp-for="Datos.Tipo" value="@valor" id="tipo-@valor" /> @nombre</span>
+                    </label>
+                }
+            </div>
+        </div>
         <label class="casilla"><input asp-for="Datos.Activa" /> Habilitada</label>
     </fieldset>
     <div class="acciones">

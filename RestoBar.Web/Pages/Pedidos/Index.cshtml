@@ -13,28 +13,29 @@
     {
         <p class="vacio">No hay mesas habilitadas.</p>
     }
-    <ul class="sala">
-        @foreach (var m in Model.Mesas)
-        {
-            <li>
-                <a class="mesa @(m.Pedidos > 0 ? "mesa-ocupada" : "")" asp-page="/Pedidos/Mesa" asp-route-codigo="@m.Codigo">
-                    <strong>@m.Nombre</strong>
-                    @if (m.Pedidos == 0)
-                    {
-                        <span>Libre</span>
-                    }
-                    else
-                    {
+    else
+    {
+        <partial name="_Salon" model="new Salon(Model.Mesas)" />
+    }
+    @if (ocupadas > 0)
+    {
+        @* En el celular los carteles del salón solo muestran el número, así que el detalle va abajo *@
+        <ul class="cuentas" aria-label="Cuentas abiertas">
+            @foreach (var m in Model.Mesas.Where(m => m.Pedidos > 0))
+            {
+                <li>
+                    <a asp-page="/Pedidos/Mesa" asp-route-codigo="@m.Codigo">
+                        <strong>@m.Nombre</strong>
                         <span>@(m.Debe > 0 ? Formato.Dinero(m.Debe) : "Pagada")</span>
                         @if (m.EnPreparacion > 0)
                         {
                             <em>En preparación</em>
                         }
-                    }
-                </a>
-            </li>
-        }
-    </ul>
+                    </a>
+                </li>
+            }
+        </ul>
+    }
 </div>
 @section Scripts {
     <script src="~/js/refrescar.js" asp-append-version="true"></script>

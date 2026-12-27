@@ -1,0 +1,121 @@
+@using RestoBar.Web.Modulos.Mesas
+@model Salon
+@* El salón en vista isométrica. Los muebles y adornos salen de wwwroot/img/mesas.svg; el tamaño, de Salon.cs.
+   Encima del dibujo, cada mesa es un enlace. *@
+@{
+    double w = Model.Ancho, d = Model.Fondo, h = Salon.AltoPared;
+    const string dibujos = "/img/mesas.svg#";
+    const int zocalo = 48;
+    string[] adornosDerecha = ["logo", "ventana", "cuadro"], adornosIzquierda = ["pizarra", "ventana", "cuadro"];
+    int barras = Model.Mesas.Count(m => m.Fila == 0 && m.Mesa.Tipo == TipoMesa.Barra);
+}
+<div class="salon-marco">
+<div class="salon" style="aspect-ratio: @Salon.N(Model.AnchoDibujo) / @Salon.N(Model.AltoDibujo); min-width: @((Model.Columnas + Model.Filas) * 44)px">
+    <svg viewBox="@Salon.N(Model.Izquierda) @Salon.N(Model.Arriba) @Salon.N(Model.AnchoDibujo) @Salon.N(Model.AltoDibujo)" aria-hidden="true">
+        @* Piso de tablas *@
+        <path fill="#a87643" d="@Salon.Contorno((0, d, 0), (w, d, 0), (w, d, -10), (0, d, -10))" />
+        <path fill="#8a5c31" d="@Salon.Contorno((w, 0, 0), (w, d, 0), (w, d, -10), (w, 0, -10))" />
+        <path fill="#e2b67b" d="@Salon.Contorno((0, 0, 0), (w, 0, 0), (w, d, 0), (0, d, 0))" />
+        @for (int y = 0, i = 0; y < d; y += 17, i++)
+        {
+            double hasta = Math.Min(y + 17, d), corte = (i * 197 + 60) % w;
+            <path fill="@(i % 2 == 0 ? "#dcad70" : "#e6bd85")" stroke="#c4925a" stroke-width=".7" d="@Salon.Contorno((0, y, 0), (corte, y, 0), (corte, hasta, 0), (0, hasta, 0))" />
+            <path fill="@(i % 3 == 0 ? "#e2b67b" : "#d9a868")" stroke="#c4925a" stroke-width=".7" d="@Salon.Contorno((corte, y, 0), (w, y, 0), (w, hasta, 0), (corte, hasta, 0))" />
+        }
+        @* Paredes: claras arriba, zócalo de madera abajo *@
+        <path fill="#f0d9b0" d="@Salon.Contorno((0, 0, 0), (w, 0, 0), (w, 0, h), (0, 0, h))" />
+        <path fill="#dcbf8f" d="@Salon.Contorno((0, 0, 0), (0, d, 0), (0, d, h), (0, 0, h))" />
+        <path fill="#6b4330" d="@Salon.Contorno((0, 0, 0), (w, 0, 0), (w, 0, zocalo), (0, 0, zocalo))" />
+        <path fill="#54331f" d="@Salon.Contorno((0, 0, 0), (0, d, 0), (0, d, zocalo), (0, 0, zocalo))" />
+        @for (int x = 20; x < w; x += 20)
+        {
+            <path stroke="#54331f" d="@Salon.Contorno((x, 0, 0), (x, 0, zocalo))" />
+        }
+        @for (int y = 20; y < d; y += 20)
+        {
+            <path stroke="#432617" d="@Salon.Contorno((0, y, 0), (0, y, zocalo))" />
+        }
+        <path fill="#8a5a3e" d="@Salon.Contorno((0, 0, zocalo), (w, 0, zocalo), (w, 0, zocalo + 4), (0, 0, zocalo + 4))" />
+        <path fill="#6b4330" d="@Salon.Contorno((0, 0, zocalo), (0, d, zocalo), (0, d, zocalo + 4), (0, 0, zocalo + 4))" />
+        <path fill="#8a5a3e" d="@Salon.Contorno((-8, -8, h), (w, -8, h), (w, 0, h), (0, 0, h), (0, d, h), (-8, d, h))" />
+        <path fill="#54331f" d="@Salon.Contorno((w, -8, -10), (w, 0, -10), (w, 0, h), (w, -8, h))" />
+        <path fill="#6b4330" d="@Salon.Contorno((-8, d, -10), (0, d, -10), (0, d, h), (-8, d, h))" />
+
+        @for (int c = 0; c < Model.Columnas; c++)
+        {
+            string adorno = c < barras ? "estante" : adornosDerecha[(c - barras) % adornosDerecha.Length];
+            var lugar = Salon.Punto(Salon.Pasillo - 10 + c * Salon.Lugar, 0);
+            if (adorno == "logo")
+            {
+                <g transform="@Salon.Mover(lugar) matrix(.866 .5 0 1 0 0)">
+                    <image href="/img/logo.webp" x="15" y="-142" width="90" height="90" />
+                </g>
+            }
+            else
+            {
+                <use href="@dibujos@adorno" transform="@Salon.Mover(lugar)" />
+            }
+        }
+        @for (int f = 0; f < Model.Filas; f++)
+        {
+            <use href="@dibujos@(adornosIzquierda[f % adornosIzquierda.Length])" transform="@Salon.Mover(Salon.Punto(0, Salon.Pasillo - 10 + f * Salon.Lugar)) scale(-1 1)" />
+        }
+
+        @* Macetas junto a las paredes, entre un lugar y otro *@
+        @for (int c = 2; c < Model.Columnas; c += 2)
+        {
+            <use href="@(dibujos)maceta" transform="@Salon.Mover(Salon.Punto(Salon.Pasillo - 10 + c * Salon.Lugar, 14))" />
+        }
+        @for (int f = 1; f < Model.Filas; f += 2)
+        {
+            <use href="@(dibujos)maceta" transform="@Salon.Mover(Salon.Punto(14, Salon.Pasillo - 10 + f * Salon.Lugar))" />
+        }
+
+        @* Muebles: primero los del fondo, para que los de adelante los tapen *@
+        @foreach (var m in Model.Mesas.Where(m => m.Mesa.Pedidos > 0))
+        {
+            <path class="alfombra" transform="@Salon.Mover(Salon.Esquina(m.Columna, m.Fila))" d="@Salon.Contorno((-7, -7, 0), (107, -7, 0), (107, 107, 0), (-7, 107, 0))" />
+        }
+        @for (int suma = 0; suma <= Model.Columnas + Model.Filas - 2; suma++)
+        {
+            foreach (var m in Model.Mesas.Where(m => m.Columna + m.Fila == suma))
+            {
+                string tipo = m.Mesa.Tipo.ToLowerInvariant();
+                <g transform="@Salon.Mover(Salon.Esquina(m.Columna, m.Fila))">
+                    <use href="@dibujos@tipo" />
+                    @if (m.Mesa.Pedidos > 0)
+                    {
+                        <use href="@dibujos@(tipo)-servida" />
+                    }
+                </g>
+            }
+            foreach (var l in Model.Libres.Where(l => l.Columna + l.Fila == suma))
+            {
+                <use href="@dibujos@(l == Model.Libres[^1] ? "caja" : "plantas")" transform="@Salon.Mover(Salon.Esquina(l.Columna, l.Fila))" />
+            }
+        }
+    </svg>
+    <ul>
+        @foreach (var m in Model.Mesas)
+        {
+            var mesa = m.Mesa;
+            string estado = mesa.Pedidos == 0 ? "Libre" : mesa.Debe > 0 ? Formato.Dinero(mesa.Debe) : "Pagada";
+            bool numerada = mesa.Nombre.StartsWith("Mesa ");
+            <li style="@Model.Zona(m)">
+                <a class="mesa @(mesa.Pedidos > 0 ? "mesa-ocupada" : "")" asp-page="/Pedidos/Mesa" asp-route-codigo="@mesa.Codigo" title="@mesa.Nombre"
+                   aria-label="@mesa.Nombre @estado@(mesa.EnPreparacion > 0 ? ", en preparación" : "")">
+                    <span class="mesa-zona"></span>
+                    <span class="mesa-cartel">
+                        <strong>@if (numerada) {<span class="mesa-palabra">Mesa </span>}@(numerada ? mesa.Nombre[5..] : mesa.Nombre)</strong>
+                        <span class="mesa-estado">@estado</span>
+                        @if (mesa.EnPreparacion > 0)
+                        {
+                            <em class="mesa-estado">En preparación</em>
+                        }
+                    </span>
+                </a>
+            </li>
+        }
+    </ul>
+</div>
+</div>

@@ -1,0 +1,6 @@
+@model string
+@* Dibujo de un tipo de mesa. Los muebles están en wwwroot/img/mesas.svg *@
+<svg class="dibujo-mesa" viewBox="-96 -38 192 146" aria-hidden="true">
+    <use href="/img/mesas.svg#piso" />
+    <use href="/img/mesas.svg#@Model.ToLowerInvariant()" />
+</svg>
