@@ -1,10 +1,11 @@
 @model string
 @* Dibujo de un tipo de mesa. Los muebles están en wwwroot/img/local.svg *@
 @{
+    string dibujo = Versiones.AddFileVersionToPath(Context.Request.PathBase, "/img/local.svg") + "#";
     string tipo = Model.ToLowerInvariant();
 }
 <svg class="dibujo-mesa" viewBox="-104 -78 208 146" aria-hidden="true">
-    <use href="/img/local.svg#pisito" />
-    <use href="/img/local.svg#@(tipo)-sombra" />
-    <use href="/img/local.svg#@tipo" />
+    <use href="@(dibujo)pisito" />
+    <use href="@dibujo@(tipo)-sombra" />
+    <use href="@dibujo@tipo" />
 </svg>

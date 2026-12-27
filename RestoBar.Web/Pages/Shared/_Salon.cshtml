@@ -5,9 +5,10 @@
    El lugar de cada mesa está en Plano.cs.
    Los letreros usan Html.Raw porque Razor se queda con las etiquetas "text"; son textos fijos de Plano.cs. *@
 @{
-    const string dibujo = "/img/local.svg#";
+    // Con versión: si el dibujo cambia, el navegador no usa el que tenía guardado
+    string dibujo = Versiones.AddFileVersionToPath(Context.Request.PathBase, "/img/local.svg") + "#";
     string vista = $"{Plano.N(Plano.Izquierda)} {Plano.N(Plano.Arriba)} {Plano.N(Plano.Ancho)} {Plano.N(Plano.Alto)}";
-    var (logoX, logoY) = Plano.Punto(110, 0, 100);
+    var (logoX, logoY) = Plano.Punto(135, 0, 90);
     var barra = Model.FirstOrDefault(m => m.Tipo == TipoMesa.Barra);
 }
 <nav class="salon" aria-label="Mesas" style="aspect-ratio: @Plano.N(Plano.Ancho) / @Plano.N(Plano.Alto)">

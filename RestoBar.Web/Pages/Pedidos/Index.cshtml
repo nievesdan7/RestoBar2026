@@ -7,7 +7,12 @@
 <div data-refrescar>
     <div class="titulo">
         <h1>Mesas</h1>
-        <p>@ocupadas @(ocupadas == 1 ? "lugar ocupado" : "lugares ocupados") de @Model.Mesas.Count.</p>
+        <p>@ocupadas @(ocupadas == 1 ? "lugar ocupado" : "lugares ocupados") de @Model.Mesas.Count.
+            @if (Model.Mesas.Any(m => m.EnPreparacion > 0))
+            {
+                <span class="leyenda"><partial name="_Reloj" /> En preparación</span>
+            }
+        </p>
     </div>
     @if (Model.Mesas.Count == 0)
     {
