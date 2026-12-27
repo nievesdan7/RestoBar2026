@@ -42,7 +42,7 @@ La conexión dentro del local usa HTTP, sin cifrar. Por eso el wifi del personal
 | `docs/` | Diccionario de datos: qué significa cada tabla y columna |
 | `Modulos/` | Lógica y consultas SQL, una carpeta por módulo |
 | `Pages/` | Pantallas. Cada `.cshtml` es lo que se ve y su `.cshtml.cs` es lo que hace |
-| `Comun/` | Lo que comparten los módulos: roles, menú, tablas, ajuste de stock y generador de códigos |
+| `Comun/` | Lo que comparten los módulos: roles, menú, tablas y generador de códigos |
 | `wwwroot/css/tema.css` | Colores, letras y bordes de toda la página |
 | `Program.cs` | Arranque: conexión, permisos y orden de cada solicitud |
 
@@ -57,9 +57,10 @@ La conexión dentro del local usa HTTP, sin cifrar. Por eso el wifi del personal
 ## Cargar la carta
 
 1. **Categorías:** por ejemplo Platos y Bebidas.
-2. **Ingredientes:** con su unidad (gramos, mililitros o unidades) y cuánto hay.
+2. **Ingredientes:** con su unidad (gramos, mililitros o unidades).
 3. **Productos:** elige *Se prepara* para un plato o cóctel, o *Por unidad* para una gaseosa o cerveza.
 4. **Recetas:** al crear un producto que se prepara, se abre su receta para agregar los ingredientes de **una** unidad.
+5. **Stock:** todo empieza en 0 y solo aumenta con una compra. Lo que ya tenías al empezar se carga como una compra a un proveedor llamado, por ejemplo, *Inventario inicial*. Si no sabes cuánto costó, escribe 0 en lo pagado.
 
 Nada se borra: se inhabilita. Así los pedidos antiguos conservan sus productos.
 
@@ -93,7 +94,13 @@ Un producto que se prepara pero no tiene receta también se puede pedir, y en es
 
 Un plato que *Se prepara* no aparece en la lista, porque lo que se compra son sus ingredientes.
 
-**Si la registraste mal**, ábrela y pulsa *Anular compra*: resta lo que había sumado. Si ya se vendió una parte y el stock no alcanza para restarlo, no se puede anular. En ese caso corrige el stock desde el ingrediente o el producto.
+**Si la registraste mal**, ábrela y pulsa *Anular compra*: resta lo que había sumado. Si ya se vendió una parte y el stock no alcanza para restarlo, no se puede anular. En ese caso registra lo que sobra como una pérdida.
+
+## Registrar una pérdida
+
+Cuando algo se rompe, se vence o falta al contar, en *Compras > Pérdidas* pulsa *Registrar pérdida*. Elige qué fue, la cantidad y el motivo. Se descuenta del stock y queda en la lista con la fecha y quién la registró. Solo el administrador puede hacerlo.
+
+Si la escribiste mal, pulsa *Anular* en la lista: el stock vuelve y la pérdida queda como anulada.
 
 ## Reportes
 
@@ -135,7 +142,7 @@ Si el navegador agrega la fecha y la dirección de la página en los bordes, des
 
 **¿Cómo se descuenta el stock?** Hay dos casos. Un producto *Por unidad* tiene su propio stock (`capdstopro`). Uno que *Se prepara* no tiene: descuenta los ingredientes de su receta. El sistema impide que un producto sea las dos cosas a la vez. Si no alcanza, el pedido no se guarda y se avisa qué falta.
 
-**¿Por qué el stock no está en el formulario de modificar?** Si alguien cambia un precio mientras se vende, guardaría también un stock viejo. Por eso se corrige aparte, y el cambio se rechaza si el stock se movió mientras tanto.
+**¿Por qué el stock no está en el formulario de modificar?** Si alguien cambia un precio mientras se vende, guardaría también un stock viejo. Además, el stock solo debe aumentar con una compra, para que siempre se sepa de dónde salió. Lo que se pierde se registra aparte, con su motivo y quién lo anotó (`amermas`).
 
 **¿Cómo se ordena una tabla sin riesgo de inyección SQL?** Una columna no se puede enviar como parámetro, así que lo que llega en la dirección solo sirve para elegir entre las opciones escritas en el código (`Comun/Tabla.cs`).
 

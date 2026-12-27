@@ -10,6 +10,7 @@ using RestoBar.Web.Modulos.Categorias;
 using RestoBar.Web.Modulos.Compras;
 using RestoBar.Web.Modulos.Impresion;
 using RestoBar.Web.Modulos.Ingredientes;
+using RestoBar.Web.Modulos.Mermas;
 using RestoBar.Web.Modulos.Mesas;
 using RestoBar.Web.Modulos.Negocio;
 using RestoBar.Web.Modulos.Pedidos;
@@ -52,6 +53,7 @@ builder.Services.AddSingleton<PedidoRepositorio>();
 builder.Services.AddSingleton<PagoRepositorio>();
 builder.Services.AddSingleton<ProveedorRepositorio>();
 builder.Services.AddSingleton<CompraRepositorio>();
+builder.Services.AddSingleton<MermaRepositorio>();
 builder.Services.AddSingleton<ReporteRepositorio>();
 builder.Services.AddSingleton<NegocioRepositorio>();
 builder.Services.AddSingleton<ImpresoraRepositorio>();
@@ -86,7 +88,7 @@ builder.Services.AddRazorPages(o =>
     string[] soloAdministrador =
     [
         "/Usuarios", "/Productos", "/Categorias", "/Ingredientes", "/Recetas", "/Mesas",
-        "/Compras", "/Proveedores", "/Reportes", "/Negocio", "/Impresoras"
+        "/Compras", "/Proveedores", "/Mermas", "/Reportes", "/Negocio", "/Impresoras"
     ];
     foreach (string carpeta in soloAdministrador)
         o.Conventions.AuthorizeFolder(carpeta, "SoloAdministrador");

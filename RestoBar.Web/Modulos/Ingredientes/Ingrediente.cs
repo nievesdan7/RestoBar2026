@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace RestoBar.Web.Modulos.Ingredientes;
 
@@ -28,9 +29,11 @@ public class Ingrediente
     [AllowedValues("GR", "ML", "UN", ErrorMessage = "Elige una unidad de la lista.")]
     public string? Unidad { get; set; } = "GR";
 
-    /// <summary>Al crear es el stock inicial. Después solo cambia con ajustes, pedidos y compras.</summary>
-    [Range(0, 9_999_999, ErrorMessage = "Escribe una cantidad de 0 en adelante.")]
-    public decimal? Stock { get; set; }
+    /// <summary>
+    /// Solo se muestra: empieza en 0 y aumenta con compras. Lo que llegue de un formulario se ignora.
+    /// </summary>
+    [BindNever]
+    public decimal Stock { get; set; }
 
     /// <summary>El reporte de stock bajo avisa al llegar a esta cantidad.</summary>
     [Range(0, 9_999_999, ErrorMessage = "Escribe una cantidad de 0 en adelante.")]

@@ -27,7 +27,7 @@
             {
                 <tr>
                     <td class="principal">@i.Nombre</td>
-                    <td data-titulo="Stock" class="numero">@Formato.Cantidad(i.Stock!.Value) @Ingrediente.Abreviatura(i.Unidad!)</td>
+                    <td data-titulo="Stock" class="numero">@Formato.Cantidad(i.Stock) @Ingrediente.Abreviatura(i.Unidad!)</td>
                     <td data-titulo="Recetas" class="numero">@i.Recetas</td>
                     <td data-titulo="Estado"><partial name="_Estado" model="i.Activo" /></td>
                     <td class="accion"><a asp-page="/Ingredientes/Editar" asp-route-codigo="@i.Codigo" aria-label="Modificar @i.Nombre">Modificar</a></td>

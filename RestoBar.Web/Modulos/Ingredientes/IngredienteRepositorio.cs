@@ -42,12 +42,11 @@ public class IngredienteRepositorio(NpgsqlDataSource bd)
         await using var cmd = new NpgsqlCommand(
             """
             insert into aingred (paigcoding, caignoming, caigunimed, caigcaning, caigcanmin, caigesting)
-            values (@codigo, @nombre, @unidad, @stock, @minimo, @activo)
+            values (@codigo, @nombre, @unidad, 0, @minimo, @activo)
             """, cn, tx);
         cmd.Parameters.AddWithValue("codigo", await Correlativo.SiguienteAsync(cn, tx, "aingred"));
         cmd.Parameters.AddWithValue("nombre", nombre);
         cmd.Parameters.AddWithValue("unidad", i.Unidad!);
-        cmd.Parameters.AddWithValue("stock", i.Stock ?? 0);
         cmd.Parameters.AddWithValue("minimo", i.Minimo ?? 0);
         cmd.Parameters.AddWithValue("activo", i.Activo);
         await cmd.ExecuteNonQueryAsync();
@@ -91,20 +90,6 @@ public class IngredienteRepositorio(NpgsqlDataSource bd)
             await cmd.ExecuteNonQueryAsync();
         }
         await tx.CommitAsync();
-    }
-
-    /// <summary>Devuelve false si el stock ya no era el que se veía en pantalla.</summary>
-    public async Task<bool> AjustarStockAsync(string codigo, AjusteStock ajuste)
-    {
-        await using var cmd = bd.CreateCommand(
-            """
-            update aingred set caigcaning = @contado, caigfecmod = now()
-            where paigcoding = @codigo and caigcaning = @mostrado
-            """);
-        cmd.Parameters.AddWithValue("codigo", codigo);
-        cmd.Parameters.AddWithValue("contado", ajuste.Contado!.Value);
-        cmd.Parameters.AddWithValue("mostrado", ajuste.Mostrado);
-        return await cmd.ExecuteNonQueryAsync() == 1;
     }
 
     static Task ComprobarNombreAsync(NpgsqlConnection cn, NpgsqlTransaction tx, string nombre, string codigo) =>

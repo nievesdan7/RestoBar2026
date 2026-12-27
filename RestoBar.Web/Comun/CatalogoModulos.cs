@@ -46,12 +46,13 @@ public static class CatalogoModulos
                 new("Recetas", "/Recetas")
             ]
         },
-        new("Compras", "Registrar compras y reponer el stock.", "/Compras", Roles.Administrador)
+        new("Compras", "Registrar compras y pérdidas de stock.", "/Compras", Roles.Administrador)
         {
             Secciones =
             [
                 new("Compras", "/Compras"),
-                new("Proveedores", "/Proveedores")
+                new("Proveedores", "/Proveedores"),
+                new("Pérdidas", "/Mermas")
             ]
         },
         new("Reportes", "Ventas por día, productos más vendidos y stock bajo.", "/Reportes", Roles.Administrador)

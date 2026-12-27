@@ -155,11 +155,8 @@ legend { margin-bottom: .75rem; padding: 0; font: 400 1.6rem/1.2 var(--letra-tit
 .foto { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
 .foto img { border-radius: var(--redondeo); object-fit: cover; }
 .formulario > .casilla { margin-bottom: 1rem; }
-.ajuste { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem; }
-.ajuste .campo { flex: 1 1 220px; max-width: 360px; }
 .tabla-receta { margin: .75rem 0 1.25rem; }
 .tabla-receta input { max-width: 9rem; }
-.zona-aparte h2 + .ajuste { margin-top: 1rem; }
 .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
 .zona-aparte { margin-top: 1rem; }
 .zona-aparte p { margin: .4rem 0 1rem; color: var(--texto-suave); }
@@ -476,8 +473,6 @@ legend { margin-bottom: .75rem; padding: 0; font: 400 1.6rem/1.2 var(--letra-tit
     .ingreso-panel { align-self: start; padding: 1.75rem 1.5rem; }
 
     .pestanas a { flex: 1 0 auto; justify-content: center; padding: 0 .4rem; font-size: .95rem; }
-    .ajuste .campo { max-width: none; flex-basis: 100%; }
-    .ajuste .boton { width: 100%; }
 
     .tabla, .tabla tbody { display: block; background: none; overflow: visible; }
     .tabla thead { display: block; border: 0; overflow-x: auto; }
@@ -491,6 +486,7 @@ legend { margin-bottom: .75rem; padding: 0; font: 400 1.6rem/1.2 var(--letra-tit
     .tabla tbody td { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .2rem 0; text-align: right; }
     .tabla td[data-titulo]::before { content: attr(data-titulo); color: var(--texto-suave); }
     .tabla .principal { padding-bottom: .5rem; font-size: 1.1rem; text-align: left; }
+    .tabla .accion form { width: 100%; }
     .tabla .accion a, .tabla .accion .enlace { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: .5rem; border: 1px solid var(--borde); border-radius: var(--redondeo); text-decoration: none; }
     .tabla-receta thead { display: none; }
     .tabla-receta tbody tr, .tabla-receta tbody tr + tr { padding: .75rem 0; border-top: 1px solid var(--borde); border-radius: 0; margin: 0; }
