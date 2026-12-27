@@ -183,11 +183,11 @@ Mesas del local.
 
 | Columna | Tipo | Obligatorio | Descripción |
 |---|---|---|---|
-| `pamscodmes` | varchar(10) | Sí | Código de la mesa, por ejemplo M1 |
+| `pamscodmes` | varchar(10) | Sí | Código de la mesa: M1, M2... o BARRA. De M1 a M14 tienen su lugar en el plano |
 | `camsnommes` | varchar(50) | Sí | Nombre visible, por ejemplo Mesa 1 |
-| `camscapmes` | integer | Sí | Cantidad de personas que entran |
+| `camscapmes` | integer | Sí | Cantidad de personas que entran. Depende del tipo |
 | `camsestmes` | boolean | Sí | Estado: true en uso, false fuera de uso |
-| `camstipmes` | varchar(10) | Sí | Tipo de mesa, para su dibujo: REDONDA, SILLONES, ESQUINA o BARRA |
+| `camstipmes` | varchar(12) | Sí | Tipo de mesa, para su dibujo: CUADRADA, RECTANGULAR, REDONDA o BARRA |
 
 ## `apedido`
 

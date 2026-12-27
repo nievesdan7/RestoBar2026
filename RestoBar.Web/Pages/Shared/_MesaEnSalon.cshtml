@@ -1,0 +1,36 @@
+@using RestoBar.Web.Modulos.Mesas
+@model MesaEnSala
+@* Una mesa sobre el dibujo del local: el mueble, que se eleva al señalarlo, y su cartel. La barra no se mueve. *@
+@{
+    bool ocupada = Model.Pedidos > 0, numerada = Model.Nombre.StartsWith("Mesa ");
+    string tipo = Model.Tipo.ToLowerInvariant();
+}
+<a class="mesa @(ocupada ? "mesa-ocupada" : "") @(Model.Tipo == TipoMesa.Barra ? "mesa-barra" : "")" style="@Plano.Zona(Model)"
+   asp-page="/Pedidos/Mesa" asp-route-codigo="@Model.Codigo" title="@Model.Nombre"
+   aria-label="@Model.Nombre @Model.Estado@(Model.EnPreparacion > 0 ? ", en preparación" : "")">
+    <span class="mesa-zona"></span>
+    @if (Model.Tipo != TipoMesa.Barra)
+    {
+        <svg class="mueble" viewBox="-91.8 -60 183.6 104" aria-hidden="true">
+            <use href="/img/local.svg#@(tipo)-sombra" />
+            <g>
+                <use href="/img/local.svg#@tipo" />
+                @if (ocupada)
+                {
+                    <use href="/img/local.svg#@(tipo)-servida" />
+                }
+            </g>
+        </svg>
+    }
+    <span class="mesa-cartel">
+        <strong>@if (numerada) {<span class="mesa-palabra">Mesa </span>}@(numerada ? Model.Nombre[5..] : Model.Nombre)</strong>
+        @if (ocupada)
+        {
+            <span class="mesa-estado">@Model.Estado</span>
+        }
+        @if (Model.EnPreparacion > 0)
+        {
+            <em class="mesa-estado">En preparación</em>
+        }
+    </span>
+</a>

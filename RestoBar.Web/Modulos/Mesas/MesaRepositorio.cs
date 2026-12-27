@@ -31,7 +31,7 @@ public class MesaRepositorio(NpgsqlDataSource bd)
         return await r.ReadAsync() ? Leer(r) : null;
     }
 
-    /// <summary>Nombre para la siguiente mesa: si la última es la 10, propone "Mesa 11".</summary>
+    /// <summary>Nombre para la siguiente mesa: si la última es la 14, propone "Mesa 15".</summary>
     public async Task<string> SiguienteNombreAsync()
     {
         await using var cmd = bd.CreateCommand(SiguienteNumero);
@@ -45,7 +45,6 @@ public class MesaRepositorio(NpgsqlDataSource bd)
     public async Task GuardarAsync(Mesa m)
     {
         string nombre = m.Nombre!.Trim();
-        if (!TipoMesa.Todos.Any(t => t.Valor == m.Tipo)) throw new ReglaException("Elige el tipo de mesa.");
         await using var cn = await bd.OpenConnectionAsync();
         await using var tx = await cn.BeginTransactionAsync();
 
@@ -55,6 +54,9 @@ public class MesaRepositorio(NpgsqlDataSource bd)
 
         bool nueva = m.Codigo == "";
         string codigo = m.Codigo;
+        bool barra = codigo == TipoMesa.Barra;
+        var tipo = TipoMesa.Todos.FirstOrDefault(t => t.Valor == m.Tipo);
+        if (tipo.Valor == null && !barra) throw new ReglaException("Elige el tipo de mesa.");
         if (nueva)
         {
             await using var cmd = new NpgsqlCommand(SiguienteNumero, cn, tx);
@@ -72,14 +74,14 @@ public class MesaRepositorio(NpgsqlDataSource bd)
 
         await using (var cmd = new NpgsqlCommand(nueva
             ? "insert into amesas (pamscodmes, camsnommes, camscapmes, camsestmes, camstipmes) values (@codigo, @nombre, @capacidad, @activa, @tipo)"
-            : "update amesas set camsnommes = @nombre, camscapmes = @capacidad, camsestmes = @activa, camstipmes = @tipo where pamscodmes = @codigo",
+            : "update amesas set camsnommes = @nombre, camscapmes = coalesce(@capacidad, camscapmes), camsestmes = @activa, camstipmes = @tipo where pamscodmes = @codigo",
             cn, tx))
         {
             cmd.Parameters.AddWithValue("codigo", codigo);
             cmd.Parameters.AddWithValue("nombre", nombre);
-            cmd.Parameters.AddWithValue("capacidad", m.Capacidad!.Value);
+            cmd.Parameters.AddWithValue("capacidad", NpgsqlTypes.NpgsqlDbType.Integer, barra ? DBNull.Value : tipo.Personas);
             cmd.Parameters.AddWithValue("activa", m.Activa);
-            cmd.Parameters.AddWithValue("tipo", m.Tipo);
+            cmd.Parameters.AddWithValue("tipo", barra ? TipoMesa.Barra : tipo.Valor!);
             await cmd.ExecuteNonQueryAsync();
         }
         await tx.CommitAsync();

@@ -1,5 +1,6 @@
 @page "{codigo?}"
 @model EditarModel
+@using RestoBar.Web.Modulos.Mesas
 @{
     ViewData["Title"] = Model.EsNueva ? "Nueva mesa" : "Modificar mesa";
 }
@@ -14,23 +15,21 @@
             <input asp-for="Datos.Nombre" required maxlength="50" />
             <span asp-validation-for="Datos.Nombre" class="error"></span>
         </div>
-        <div class="campo">
-            <label asp-for="Datos.Capacidad">Para cuántas personas</label>
-            <input asp-for="Datos.Capacidad" type="number" min="1" max="100" inputmode="numeric" required />
-            <span asp-validation-for="Datos.Capacidad" class="error"></span>
-        </div>
-        <div class="campo-ancho">
-            <span class="rotulo" id="tipo">Tipo de mesa</span>
-            <div class="tipos-mesa" role="radiogroup" aria-labelledby="tipo">
-                @foreach (var (valor, nombre) in RestoBar.Web.Modulos.Mesas.TipoMesa.Todos)
-                {
-                    <label class="opcion">
-                        <partial name="_DibujoMesa" model="valor" />
-                        <span><input type="radio" asp-for="Datos.Tipo" value="@valor" id="tipo-@valor" /> @nombre</span>
-                    </label>
-                }
+        @if (Model.Codigo != TipoMesa.Barra)
+        {
+            <div class="campo-ancho">
+                <span class="rotulo" id="tipo">Tipo de mesa</span>
+                <div class="tipos-mesa" role="radiogroup" aria-labelledby="tipo">
+                    @foreach (var (valor, nombre, personas) in TipoMesa.Todos)
+                    {
+                        <label class="opcion">
+                            <partial name="_DibujoMesa" model="valor" />
+                            <span><input type="radio" asp-for="Datos.Tipo" value="@valor" id="tipo-@valor" /> @nombre, para @personas</span>
+                        </label>
+                    }
+                </div>
             </div>
-        </div>
+        }
         <label class="casilla"><input asp-for="Datos.Activa" /> Habilitada</label>
     </fieldset>
     <div class="acciones">
