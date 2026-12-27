@@ -54,6 +54,15 @@ public static class CatalogoModulos
                 new("Proveedores", "/Proveedores")
             ]
         },
+        new("Reportes", "Ventas por día, productos más vendidos y stock bajo.", "/Reportes", Roles.Administrador)
+        {
+            Secciones =
+            [
+                new("Ventas", "/Reportes"),
+                new("Más vendidos", "/Reportes/Productos"),
+                new("Stock bajo", "/Reportes/Stock")
+            ]
+        },
         new("Ajustes", "Usuarios, datos del local e impresoras.", "/Usuarios", Roles.Administrador)
         {
             Secciones =

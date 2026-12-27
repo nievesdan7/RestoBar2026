@@ -83,6 +83,16 @@ Un plato que *Se prepara* no aparece en la lista, porque lo que se compra son su
 
 **Si la registraste mal**, ábrela y pulsa *Anular compra*: resta lo que había sumado. Si ya se vendió una parte y el stock no alcanza para restarlo, no se puede anular. En ese caso corrige el stock desde el ingrediente o el producto.
 
+## Reportes
+
+Solo los ve el administrador.
+
+- **Ventas:** total por día, gráfico y lo cobrado en efectivo y con QR. Si eliges más de dos meses, se agrupa por mes.
+- **Más vendidos:** por unidades o por monto.
+- **Stock bajo:** lo agotado y lo que llegó a su mínimo. El mínimo se escribe en *Avisar cuando queden*, al modificar un ingrediente o un producto por unidad.
+
+Los dos primeros se pueden imprimir o guardar en PDF. El día cambia a medianoche: un pedido de la 1 de la mañana cuenta para el día nuevo.
+
 ## Imprimir comandas y recibos
 
 **Datos del local.** En *Ajustes > Local* el administrador escribe nombre, dirección, teléfono, NIT y el mensaje final. Lo que quede vacío no sale en el recibo.
@@ -142,3 +152,7 @@ Si el navegador agrega la fecha y la dirección de la página en los bordes, des
 **¿El recibo es una factura?** No, y lo dice al final. Una factura legal requiere conectarse con Impuestos Nacionales, que está fuera de este proyecto.
 
 **¿Cómo sabe la página qué scripts faltan?** Anota en `xactbas` cada script que ejecuta. En la primera visita después de iniciar compara esa lista con los archivos de `BaseDatos/` y ejecuta los que faltan (`Comun/ActualizadorBaseDatos.cs`). Cada script va en una transacción: si falla, no deja cambios a medias.
+
+**¿Por qué lo vendido y lo cobrado pueden ser distintos?** Porque un pedido se puede tomar hoy y pagar mañana, o pagar en partes. Lo vendido sale de `apedido` y lo cobrado de `apagos`, cada uno en su fecha. Se suman por separado (`ReporteRepositorio.VentasAsync`): si se unieran directamente, un pedido con dos pagos contaría doble.
+
+**¿Con qué está hecho el gráfico?** Con HTML y CSS, sin librerías. Cada barra es un elemento cuya altura es un porcentaje, y por eso funciona sin internet.

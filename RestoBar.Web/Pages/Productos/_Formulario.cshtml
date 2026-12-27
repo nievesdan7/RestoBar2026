@@ -56,6 +56,11 @@
             </div>
         }
         <div class="campo">
+            <label asp-for="Datos.Minimo">Avisar cuando queden <i>(opcional)</i></label>
+            <input asp-for="Datos.Minimo" type="number" min="0" step="1" inputmode="numeric" />
+            <span asp-validation-for="Datos.Minimo" class="error"></span>
+        </div>
+        <div class="campo">
             <label asp-for="Datos.Marca">Marca <i>(opcional)</i></label>
             <input asp-for="Datos.Marca" maxlength="100" />
             <span asp-validation-for="Datos.Marca" class="error"></span>

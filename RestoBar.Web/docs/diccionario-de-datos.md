@@ -63,6 +63,7 @@ Productos que se venden: platos y bebidas.
 | `capdfeccre` | timestamp | No | Fecha de creación |
 | `capdfecmod` | timestamp | No | Fecha de última modificación |
 | `fapdcodcat` | varchar(25) | Sí | Categoría del producto. Apunta a `acatpro` |
+| `capdstomin` | integer | Sí | Avisar cuando el stock llegue a esta cantidad; 0 avisa solo al agotarse |
 
 ## `aperson`
 
@@ -148,6 +149,7 @@ Ingredientes de cocina y su stock.
 | `caigesting` | boolean | Sí | Estado: true habilitado, false inhabilitado |
 | `caigfeccre` | timestamp | Sí | Fecha de creación |
 | `caigfecmod` | timestamp | Sí | Fecha de última modificación |
+| `caigcanmin` | numeric(12,2) | Sí | Avisar cuando el stock llegue a esta cantidad; 0 avisa solo al agotarse |
 
 ## `areceta`
 

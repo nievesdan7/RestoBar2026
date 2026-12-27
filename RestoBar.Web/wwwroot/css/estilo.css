@@ -248,6 +248,40 @@ legend { margin-bottom: .75rem; padding: 0; font: 700 1.25rem/1.2 var(--letra-ti
 #agregar { margin-top: 1rem; }
 #compra .enviar { margin-top: 1rem; }
 
+/* Reportes */
+.rango { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.rapidos { display: flex; flex-wrap: wrap; gap: .5rem; }
+.rapidos a { display: flex; align-items: center; min-height: 44px; padding: 0 .9rem; border: 1px solid var(--borde); border-radius: var(--redondeo); background: var(--superficie); color: inherit; text-decoration: none; }
+.rapidos a[aria-current] { border-color: var(--marca); box-shadow: inset 0 0 0 1px var(--marca); font-weight: 600; }
+.fechas { display: flex; align-items: flex-end; gap: .75rem; }
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem 1.5rem; margin: 0 0 1.25rem; padding: 1.25rem 1.5rem; border-radius: var(--redondeo); background: var(--superficie); }
+.cifras dt { color: var(--texto-suave); font-size: .9rem; }
+.cifras dd { margin: 0; font-size: 1.25rem; font-weight: 600; }
+.cifra-principal dd { font-size: 1.6rem; line-height: 1.2; }
+.grafico { margin: 0 0 1.25rem; }
+.grafico figcaption { margin-bottom: 1.25rem; font-weight: 600; }
+.grafico-area { display: flex; gap: .6rem; height: 200px; margin-bottom: 1.75rem; }
+.grafico-escala { display: flex; flex-direction: column; justify-content: space-between; margin: -.6rem 0; color: var(--texto-suave); font-size: .8rem; line-height: 1.2rem; text-align: right; }
+.grafico-barras {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--texto-suave);
+    background: linear-gradient(var(--borde) 1px, transparent 1px) 0 0 / 100% 50%;
+}
+.grafico-barras li { position: relative; display: flex; flex: 1; align-items: flex-end; justify-content: center; min-width: 0; padding: 0 1px; }
+.barra-valor { width: 100%; max-width: 32px; border-radius: 4px 4px 0 0; background: var(--marca); }
+.grafico-barras li:hover .barra-valor, .grafico-barras li:focus .barra-valor { background: var(--marca-fuerte); }
+.barra-fecha { position: absolute; top: calc(100% + .35rem); left: 50%; transform: translateX(-50%); color: var(--texto-suave); font-size: .8rem; white-space: nowrap; }
+.dato { position: absolute; z-index: 1; bottom: 100%; left: 0; display: none; padding: .4rem .7rem; border: 1px solid var(--borde); border-radius: 8px; background: var(--superficie); font-size: .875rem; white-space: nowrap; pointer-events: none; }
+.dato b { display: block; font-size: 1rem; }
+.dato-izquierda .dato { left: auto; right: 0; }
+.grafico-barras li:hover .dato, .grafico-barras li:focus .dato { display: block; }
+.proporcion { display: block; height: 6px; margin-top: .35rem; border-radius: 0 4px 4px 0; background: var(--marca); }
+
 /* Comandas y recibos: 72 mm es lo que imprime una térmica de 80 mm */
 .ticket-botones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
 .ticket { width: 72mm; max-width: 100%; padding: 4mm; background: #fff; color: #000; font: 11pt/1.35 var(--letra-texto); overflow-wrap: anywhere; }
@@ -262,9 +296,10 @@ legend { margin-bottom: .75rem; padding: 0; font: 700 1.25rem/1.2 var(--letra-ti
 @media print {
     @page { margin: 4mm; }
     body { background: none; }
-    .barra, .pestanas, .aviso, .ticket-botones { display: none !important; }
+    .barra, .pestanas, .aviso, .ticket-botones, .rango, [data-imprimir] { display: none !important; }
     .contenido { max-width: none; margin: 0; padding: 0; }
     .ticket { padding: 0; }
+    .barra-valor, .proporcion { print-color-adjust: exact; }
 }
 
 /* Pantalla de ingreso */
@@ -288,6 +323,8 @@ legend { margin-bottom: .75rem; padding: 0; font: 700 1.25rem/1.2 var(--letra-ti
         padding-bottom: env(safe-area-inset-bottom);
         background: var(--marca);
     }
+    /* Con 6 opciones no entran todas: Inicio sale, porque el nombre del local también lleva ahí */
+    .menu a:first-child:nth-last-child(n+6) { display: none; }
     .menu a { flex: 1 1 auto; justify-content: center; padding: 0 .25rem; font-size: .95rem; min-height: 58px; border-bottom: 0; border-top: 3px solid transparent; }
     .formulario { padding: 1.1rem; }
     .acciones .boton { flex: 1 1 100%; }
@@ -319,6 +356,13 @@ legend { margin-bottom: .75rem; padding: 0; font: 700 1.25rem/1.2 var(--letra-ti
     .paginas-botones .boton { flex: 1; }
     .sala { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: .6rem; }
     .mesa { padding: .65rem .7rem; }
+    .tabla .principal:has(.proporcion) { display: block; }
+    .fechas { flex-wrap: wrap; width: 100%; }
+    .fechas .boton { width: 100%; }
+    .fechas label { flex: 1; min-width: 0; }
+    .fechas input { padding: 0 .5rem; }
+    .cifras { grid-template-columns: 1fr 1fr; padding: 1.1rem; }
+    .cifra-principal { grid-column: 1 / -1; }
     .linea-compra { grid-template-columns: 1fr 1fr; }
     .linea-articulo { grid-column: 1 / -1; }
     .enviar { bottom: calc(61px + env(safe-area-inset-bottom)); }

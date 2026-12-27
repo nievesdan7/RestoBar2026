@@ -1,0 +1,43 @@
+@page
+@model StockModel
+@{
+    ViewData["Title"] = "Stock bajo";
+}
+<div class="titulo titulo-con-accion">
+    <div>
+        <h1>Stock bajo</h1>
+        <p>Lo que se agotó o llegó a su mínimo. El mínimo se escribe al modificar cada artículo.</p>
+    </div>
+    <a class="boton" href="/Compras/Nueva">Nueva compra</a>
+</div>
+@if (Model.Articulos.Count == 0)
+{
+    <p class="vacio">Nada por reponer.</p>
+}
+else
+{
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th scope="col">Artículo</th>
+                <th scope="col">Estado</th>
+                <th scope="col" class="numero">Hay</th>
+                <th scope="col" class="numero">Mínimo</th>
+                <td></td>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var a in Model.Articulos)
+            {
+                string unidad = Ingrediente.Abreviatura(a.Unidad);
+                <tr>
+                    <td class="principal">@a.Nombre</td>
+                    <td data-titulo="Estado"><span class="etiqueta @(a.Hay <= 0 ? "etiqueta-mal" : "etiqueta-espera")">@(a.Hay <= 0 ? "Agotado" : "Bajo")</span></td>
+                    <td data-titulo="Hay" class="numero">@Formato.Cantidad(a.Hay) @unidad</td>
+                    <td data-titulo="Mínimo" class="numero">@(a.Minimo > 0 ? $"{Formato.Cantidad(a.Minimo)} {unidad}" : "Sin mínimo")</td>
+                    <td class="accion"><a href="/@(a.EsIngrediente ? "Ingredientes" : "Productos")/Editar/@a.Codigo" aria-label="Modificar @a.Nombre">Modificar</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

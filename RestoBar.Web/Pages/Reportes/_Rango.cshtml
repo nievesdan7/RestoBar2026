@@ -1,0 +1,23 @@
+@model Rango
+@* Rangos de un toque y fechas a mano. Conserva el orden elegido, si la página lo tiene. *@
+@{
+    string orden = ViewData["Orden"] is string o ? $"&orden={o}" : "";
+}
+<div class="rango">
+    <nav class="rapidos" aria-label="Período">
+        @foreach (var (nombre, desde, hasta) in Rango.Rapidos())
+        {
+            <a href="?desde=@desde.ToString("yyyy-MM-dd")&hasta=@hasta.ToString("yyyy-MM-dd")@orden"
+               aria-current="@(desde == Model.Inicio && hasta == Model.Fin ? "true" : null)">@nombre</a>
+        }
+    </nav>
+    <form class="fechas">
+        @if (ViewData["Orden"] is string valor)
+        {
+            <input type="hidden" name="orden" value="@valor" />
+        }
+        <label>Desde <input type="date" name="desde" value="@Model.Inicio.ToString("yyyy-MM-dd")" required /></label>
+        <label>Hasta <input type="date" name="hasta" value="@Model.Fin.ToString("yyyy-MM-dd")" required /></label>
+        <button class="boton boton-suave">Ver</button>
+    </form>
+</div>
